@@ -26,5 +26,8 @@ jobs:
           test -s frontend/index.html
           test -s frontend/styles.css
           test -s frontend/config.js
+          test -s player/index.html
+          test -s player/player.css
+          test -s player/player.js
           grep -q 'PRYNCE SPORT' frontend/index.html
           grep -q 'matchesEndpoint' frontend/config.js
