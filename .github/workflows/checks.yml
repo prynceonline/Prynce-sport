@@ -20,7 +20,9 @@ jobs:
         with:
           node-version: '22'
       - name: Check frontend JavaScript syntax
-        run: node --check frontend/app.js
+        run: |
+          node --check frontend/app.js
+          node --check player/player.js
       - name: Check required frontend files
         run: |
           test -s frontend/index.html
