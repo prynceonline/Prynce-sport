@@ -26,6 +26,17 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install and vendor Shaka Player
+        run: |
+          npm install --prefix /tmp/prynce-sport-build --no-save shaka-player@5.4.0
+          mkdir -p frontend/vendor
+          cp /tmp/prynce-sport-build/node_modules/shaka-player/dist/shaka-player.ui.js frontend/vendor/shaka-player.ui.js
+          cp /tmp/prynce-sport-build/node_modules/shaka-player/dist/controls.min.css frontend/vendor/controls.min.css
+          cp /tmp/prynce-sport-build/node_modules/shaka-player/LICENSE frontend/vendor/SHAKA-PLAYER-LICENSE.txt
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
