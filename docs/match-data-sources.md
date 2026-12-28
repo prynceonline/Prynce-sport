@@ -1,18 +1,25 @@
 # Match data sources
 
-## OpenLigaDB — first public feed
+## OpenLigaDB — public football competition directory and fixtures
 
-- Coverage currently integrated: German Bundesliga 1 (league shortcut `bl1`) only.
-- API: https://api.openligadb.de/getmatchdata/bl1/{season}
-- Authentication: no API key is required for public endpoints.
-- Data: fixture date/time, teams, match completion flag and reported match results.
-- Licence: OpenLigaDB publishes its data under ODbL 1.0; preserve attribution and review the licence before redistributing derived databases.
-- Rate limit: the API documentation states 60 requests per minute per IP and asks consumers to poll sparingly. PRYNCE SPORT caches the season response in session storage for five minutes to avoid repeated page-load requests.
-- Important limitation: this source does not establish authorised video/broadcast access and this integration does not claim reliable in-play live-score updates. A match not marked finished is shown as "Scheduled / result pending", not automatically as LIVE.
+- Competition discovery: `GET https://api.openligadb.de/getavailableleagues/{season}`.
+- Fixture feed: `GET https://api.openligadb.de/getmatchdata/{leagueShortcut}/{leagueSeason}`.
+- Authentication: no API key is required for these public endpoints.
+- Current implementation: the frontend discovers competition entries for the current calendar-year season, lets the visitor choose a competition, and loads that competition's season fixtures. It caches the league directory and each selected competition's fixture response in session storage for five minutes.
+- Data fields used: competition name/shortcut, season, scheduled UTC kickoff, teams, match completion flag and reported match results.
+- The integration currently displays fixtures/results for the next and previous seven days. It does not infer a LIVE state from an unfinished match.
+- Coverage: OpenLigaDB is a community-maintained football data source with many leagues and seasons. Coverage is not universal and does not guarantee the English Premier League, UEFA Champions League, Ghana Premier League or every global league. The app only offers competitions actually returned by the provider directory.
+- Licence: OpenLigaDB publishes its data under ODbL 1.0. Preserve attribution and review the licence before redistributing derived databases.
+- Usage limits: the official API documentation states a limit of 60 requests per minute per IP and asks consumers to poll sparingly. The frontend caches responses for five minutes; production should add server-side caching and use the provider's last-change endpoint before polling full fixture data repeatedly.
+- This data feed provides sports data only. It does not grant any broadcast, video or streaming rights.
 
-Official documentation: https://api.openligadb.de/
-Project sample documentation: https://github.com/OpenLigaDB/OpenLigaDB-Samples
+Official API documentation: https://api.openligadb.de/
+Official project examples: https://github.com/OpenLigaDB/OpenLigaDB-Samples
+League directory endpoint: https://api.openligadb.de/getavailableleagues/2026
+Fixture endpoint example: https://api.openligadb.de/getmatchdata/bl1/2026
 
-## Planned expansion
+## Planned provider expansion
 
-Add other leagues and sports only after checking each provider's coverage, terms, attribution, rate limits, CORS/server-side requirements and freshness. Keep provider credentials on a server-side function; never put private API keys in frontend JavaScript. Ghana Premier League, English Premier League, UEFA competitions and other global competitions are not yet connected by this first feed.
+Evaluate a separate licensed or open-data provider for leagues and sports not present in OpenLigaDB. Before adding one, document permitted use and attribution, competition coverage, freshness, rate limits, CORS/server-side requirements, pricing and data redistribution terms. Keep provider credentials on a server-side function; never put private API keys in frontend JavaScript.
+
+Ghana Premier League, comprehensive English Premier League and UEFA competitions, basketball and tennis feeds are not confirmed by this integration. Broadcast availability remains a separate rights-verification workflow.
