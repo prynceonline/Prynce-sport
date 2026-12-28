@@ -8,7 +8,7 @@ const APP_SHELL = [
   "./app.js",
   "./player.js",
   "./vendor/shaka-player.ui.js",
-  "./vendor/controls.min.css",
+  "./vendor/controls.css",
   "./config.js",
   "./pwa.js",
   "./manifest.webmanifest",
