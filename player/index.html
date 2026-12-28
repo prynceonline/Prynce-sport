@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#160b2c">
+  <title>PRYNCE SPORT — Match player</title>
+  <link rel="stylesheet" href="../frontend/styles.css">
+  <link rel="stylesheet" href="./player.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.15.14/shaka-player.compiled.js"></script>
+  <script defer src="./player.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="../frontend/"><span class="brand-mark">P</span><span>PRYNCE <b>SPORT</b></span></a><a href="../frontend/" class="back">← Match centre</a></header>
+  <main class="player-wrap">
+    <p class="eyebrow">OFFICIAL BROADCAST PLAYER</p>
+    <h1>Watch the match</h1>
+    <p class="player-intro">Playback is available only for authorised free broadcasts. Stream access restrictions are never bypassed.</p>
+    <div class="video-shell"><video id="video" controls playsinline preload="metadata"></video><div id="player-state" role="status">Choose a verified broadcast source to begin.</div></div>
+    <section class="source-panel">
+      <label for="stream-url">Authorised HLS or DASH stream URL</label>
+      <input id="stream-url" type="url" inputmode="url" placeholder="https://official-broadcaster.example/live.m3u8" autocomplete="off">
+      <button id="play-button" type="button">Load authorised stream</button>
+      <p id="player-error" role="alert"></p>
+      <small>Only enter a URL supplied by the broadcaster or rights holder for free viewing in your territory. DRM, subscriptions and geo-restrictions are not circumvented.</small>
+    </section>
+  </main>
+</body>
+</html>
