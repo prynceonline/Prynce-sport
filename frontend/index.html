@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160b2c">
+  <meta name="description" content="Discover sports fixtures, competitions and authorised free broadcasts with PRYNCE SPORT.">
+  <title>PRYNCE SPORT — Global match centre</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="PRYNCE SPORT home"><span class="brand-mark">P</span><span>PRYNCE <b>SPORT</b></span></a>
+    <nav aria-label="Main navigation"><a href="#matches">Matches</a><a href="#competitions">Competitions</a><a href="#about">About</a></nav>
+    <span class="region">GHANA · GLOBAL</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE WORLD GAME. ONE DESTINATION.</p>
+        <h1>Find your match.<br><em>Feel every moment.</em></h1>
+        <p class="intro">Explore fixtures, leagues and verified free-to-watch broadcasts from Ghana and around the world.</p>
+        <a class="primary" href="#matches">Explore matches <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="ball">⚽</div><span class="art-label">PLAY<br>YOUR<br>WORLD</span></div>
+    </section>
+    <section class="section" id="matches">
+      <div class="section-heading"><div><p class="eyebrow">MATCH CENTRE</p><h2>Discover the action</h2></div><span class="status"><i></i> Live data connection pending</span></div>
+      <div class="filters" aria-label="Match filters">
+        <label>Sport<select id="sport"><option value="all">All sports</option><option>Football</option><option>Basketball</option><option>Tennis</option></select></label>
+        <label>Region<select id="region"><option value="all">Worldwide</option><option>Ghana</option><option>Europe</option><option>Africa</option><option>Americas</option><option>Asia</option></select></label>
+        <label>Competition<select id="competition"><option value="all">All competitions</option><option>Ghana Premier League</option><option>Premier League</option><option>UEFA Champions League</option></select></label>
+      </div>
+      <div class="empty-state"><div class="empty-icon">◷</div><h3>Match data is being connected</h3><p>Fixtures and live scores will appear here after a reliable data provider is configured. No invented matches or scores.</p></div>
+    </section>
+    <section class="section competition-section" id="competitions"><p class="eyebrow">FOLLOW THE COMPETITIONS</p><h2>From Ghana to the world</h2><div class="competition-grid"><article><span>🇬🇭</span><h3>Ghana</h3><p>Local leagues and national competitions</p></article><article><span>🌍</span><h3>Europe</h3><p>Major leagues and continental tournaments</p></article><article><span>🌎</span><h3>Worldwide</h3><p>Discover competitions across every region</p></article></div></section>
+    <section class="notice" id="about"><b>Watch responsibly.</b> Broadcast links will be listed only when free access is authorised by the broadcaster or rights holder. Availability can vary by country and competition.</section>
+  </main>
+  <footer><span>© <span id="year"></span> PRYNCE SPORT</span><span>Built for fans. Connected to the world.</span></footer>
+  <script src="./app.js"></script>
+</body>
+</html>
