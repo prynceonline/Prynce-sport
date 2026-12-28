@@ -1,0 +1,35 @@
+name: PRYNCE SPORT frontend checks
+
+on:
+  pull_request:
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-checks.yml"
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate JavaScript syntax
+        run: |
+          node --check frontend/app.js
+          node --check frontend/player.js
+          node --check frontend/pwa.js
+      - name: Validate PWA assets and player screen
+        run: |
+          test -s frontend/index.html
+          test -s frontend/player.html
+          test -s frontend/player.css
+          test -s frontend/manifest.webmanifest
+          test -s frontend/sw.js
+          grep -q 'manifest.webmanifest' frontend/index.html
+          grep -q 'shaka-player@5.4.0' frontend/player.html
