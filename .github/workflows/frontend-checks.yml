@@ -32,4 +32,4 @@ jobs:
           test -s frontend/manifest.webmanifest
           test -s frontend/sw.js
           grep -q 'manifest.webmanifest' frontend/index.html
-          grep -q 'shaka-player@5.4.0' frontend/player.html
+          grep -q './vendor/shaka-player.ui.js' frontend/player.html
