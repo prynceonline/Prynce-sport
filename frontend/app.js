@@ -3,9 +3,17 @@
 document.getElementById("year").textContent = String(new Date().getFullYear());
 
 const filters = ["sport", "region", "competition"].map((id) => document.getElementById(id));
-const statusNode = document.querySelector(".status");
+const statusNode = document.querySelector("#matches .status");
 const matchArea = document.querySelector(".empty-state");
 const endpoint = window.PRYNCE_CONFIG?.matchesEndpoint?.trim();
+const OPENLIGA_SEASON = new Date().getFullYear();
+const OPENLIGA_URL = `https://api.openligadb.de/getmatchdata/bl1/${OPENLIGA_SEASON}`;
+const CACHE_KEY = "prynce-sport-openligadb-bl1-v1";
+const CACHE_TTL_MS = 5 * 60 * 1000;
+
+function setStatus(message) {
+  statusNode.lastChild.textContent = " " + message;
+}
 
 function showMessage(title, message, statusText) {
   matchArea.replaceChildren();
@@ -14,13 +22,60 @@ function showMessage(title, message, statusText) {
   const paragraph = document.createElement("p");
   paragraph.textContent = message;
   matchArea.append(heading, paragraph);
-  statusNode.lastChild.textContent = " " + statusText;
+  setStatus(statusText);
 }
 
-function renderMatches(matches) {
+function latestScore(match) {
+  const results = Array.isArray(match.matchResults) ? match.matchResults : [];
+  if (!results.length) return null;
+  const result = results.reduce((latest, item) =>
+    !latest || Number(item.resultOrderID || 0) > Number(latest.resultOrderID || 0) ? item : latest, null);
+  if (result.result == null || result.result == undefined) return null;
+  return { home: result.pointsTeam1, away: result.pointsTeam2 };
+}
+
+function normaliseOpenLigaMatch(match) {
+  const score = latestScore(match);
+  const kickoff = match.matchDateTimeUTC || match.matchDateTime || null;
+  return {
+    home: match.team1?.teamName || "Home team",
+    away: match.team2?.teamName || "Away team",
+    competition: match.leagueName || "German Bundesliga",
+    country: "Germany",
+    kickoff_at: kickoff,
+    status: match.matchIsFinished ? "Finished" : "Scheduled / result pending",
+    home_score: score?.home ?? null,
+    away_score: score?.away ?? null
+  };
+}
+
+async function getOpenLigaMatches() {
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+    if (cached && Date.now() - cached.savedAt < CACHE_TTL_MS && Array.isArray(cached.matches)) {
+      return cached.matches;
+    }
+  } catch (_) {
+    // Ignore unavailable or malformed browser storage and fetch fresh data.
+  }
+
+  const response = await fetch(OPENLIGA_URL, { headers: { Accept: "application/json" } });
+  if (!response.ok) throw new Error("OpenLigaDB returned HTTP " + response.status);
+  const data = await response.json();
+  if (!Array.isArray(data)) throw new Error("OpenLigaDB returned an unexpected response");
+  const matches = data.map(normaliseOpenLigaMatch);
+  try {
+    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), matches }));
+  } catch (_) {
+    // Storage is optional; the live page still works without it.
+  }
+  return matches;
+}
+
+function renderMatches(matches, providerName) {
   matchArea.replaceChildren();
   if (!matches.length) {
-    showMessage("No matches found", "There are no fixtures for these filters and dates from the connected provider.", "Provider connected");
+    showMessage("No Bundesliga fixtures in this date window", "The connected source returned no matches for the selected dates. Try again later.", providerName);
     return;
   }
   const list = document.createElement("div");
@@ -42,39 +97,50 @@ function renderMatches(matches) {
     list.append(card);
   });
   matchArea.append(list);
-  statusNode.lastChild.textContent = " " + matches.length + " fixtures loaded";
+  setStatus(matches.length + " Bundesliga fixtures · " + providerName);
+}
+
+function filterMatches(matches) {
+  const selectedSport = document.getElementById("sport").value;
+  const selectedRegion = document.getElementById("region").value;
+  const selectedCompetition = document.getElementById("competition").value;
+  const now = Date.now();
+  const from = now - 7 * 24 * 60 * 60 * 1000;
+  const to = now + 7 * 24 * 60 * 60 * 1000;
+  return matches.filter((match) => {
+    const date = match.kickoff_at ? new Date(match.kickoff_at).getTime() : NaN;
+    const dateOK = Number.isFinite(date) && date >= from && date <= to;
+    const regionOK = selectedRegion === "all" || selectedRegion === "Europe";
+    const competitionOK = selectedCompetition === "all" ||
+      (selectedCompetition === "Bundesliga" && /bundesliga/i.test(match.competition));
+    const sportOK = selectedSport === "all" || selectedSport === "Football";
+    return dateOK && regionOK && competitionOK && sportOK;
+  });
 }
 
 async function loadMatches() {
-  if (!endpoint) {
-    showMessage("Match data connection not configured", "The match-data API is prepared, but a Supabase project and provider credentials must be configured before real fixtures can load.", "Setup required");
-    return;
-  }
-  statusNode.lastChild.textContent = " Connecting…";
+  setStatus("Connecting…");
   try {
-    const url = new URL(endpoint);
-    const today = new Date().toISOString().slice(0, 10);
-    url.searchParams.set("dateFrom", today);
-    url.searchParams.set("dateTo", today);
-    const response = await fetch(url, { headers: { Accept: "application/json" } });
-    if (!response.ok) throw new Error("Match provider returned HTTP " + response.status);
-    const payload = await response.json();
-    if (!Array.isArray(payload.matches)) throw new Error("Unexpected match-data response");
-    const selectedSport = document.getElementById("sport").value;
-    const selectedRegion = document.getElementById("region").value;
-    const selectedCompetition = document.getElementById("competition").value;
-    const matches = payload.matches.filter((match) => {
-      const competition = String(match.competition || "").toLowerCase();
-      const country = String(match.country || "").toLowerCase();
-      const regionOK = selectedRegion === "all" ||
-        (selectedRegion === "Ghana" ? country.includes("ghana") : selectedRegion === "Europe" ? /europe|england|germany|spain|italy|france/.test(country) : country.includes(selectedRegion.toLowerCase()));
-      const competitionOK = selectedCompetition === "all" || competition.includes(selectedCompetition.toLowerCase());
-      const sportOK = selectedSport === "all" || selectedSport === "Football";
-      return regionOK && competitionOK && sportOK;
-    });
-    renderMatches(matches);
+    let matches;
+    let providerName;
+    if (endpoint) {
+      const url = new URL(endpoint);
+      const today = new Date().toISOString().slice(0, 10);
+      url.searchParams.set("dateFrom", today);
+      url.searchParams.set("dateTo", today);
+      const response = await fetch(url, { headers: { Accept: "application/json" } });
+      if (!response.ok) throw new Error("Configured match provider returned HTTP " + response.status);
+      const payload = await response.json();
+      if (!Array.isArray(payload.matches)) throw new Error("Configured provider returned an unexpected response");
+      matches = payload.matches;
+      providerName = "Configured provider";
+    } else {
+      matches = await getOpenLigaMatches();
+      providerName = "OpenLigaDB";
+    }
+    renderMatches(filterMatches(matches), providerName);
   } catch (error) {
-    showMessage("Match data temporarily unavailable", error.message + ". Please try again later.", "Connection error");
+    showMessage("Match data temporarily unavailable", error.message + ". The page will not display invented scores. Please try again later.", "Connection error");
   }
 }
 
