@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#160b2c">
   <meta name="description" content="Discover fixtures, competitions and official sports broadcasters with PRYNCE SPORT.">
   <title>PRYNCE SPORT — Global match centre</title>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css">\n  <link rel="manifest" href="./manifest.webmanifest">\n  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="./" aria-label="PRYNCE SPORT home"><span class="brand-mark">P</span><span>PRYNCE <b>SPORT</b></span></a>
-    <nav aria-label="Main navigation"><a href="#watch">Sports TV</a><a href="#matches">Matches</a><a href="#competitions">Competitions</a><a href="#about">About</a></nav>
+    <nav aria-label="Main navigation"><a href="#watch">Sports TV</a><a href="./player.html">Player</a><a href="#matches">Matches</a><a href="#competitions">Competitions</a><a href="#about">About</a></nav>\n    <button class="install-app" id="install-app" type="button" hidden>Install app</button>
     <span class="region">GHANA · GLOBAL</span>
   </header>
   <main>
@@ -19,14 +19,14 @@
       <div class="hero-copy">
         <p class="eyebrow">THE WORLD GAME. ONE DESTINATION.</p>
         <h1>Find your match.<br><em>Feel every moment.</em></h1>
-        <p class="intro">Explore fixtures, leagues and verified free-to-watch broadcasts from Ghana and around the world.</p>
-        <a class="primary" href="#watch">Open Sports TV <span aria-hidden="true">→</span></a>
+        <p class="intro">Explore fixtures, leagues and broadcaster-authorised sports services from Ghana and around the world.</p>
+        <a class="primary" href="./player.html">Open Sports Player <span aria-hidden="true">→</span></a> <a class="secondary-link" href="#watch">Browse sports services</a>
       </div>
       <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="ball">⚽</div><span class="art-label">PLAY<br>YOUR<br>WORLD</span></div>
     </section>
 
     <section class="section sports-tv" id="watch">
-      <div class="section-heading"><div><p class="eyebrow">OFFICIAL SPORTS CHANNELS</p><h2>PRYNCE SPORT TV</h2><p class="section-intro">Start with these sports services. Open the official app or website to see what is live in Ghana.</p></div><span class="status"><i class="ready-dot"></i> 3 services connected</span></div>
+      <div class="section-heading"><div><p class="eyebrow">OFFICIAL SPORTS CHANNELS</p><h2>PRYNCE SPORT TV</h2><p class="section-intro">Start with these sports services. Open the official app or website to see what is live in Ghana.</p></div><span class="status"><i class="ready-dot"></i> 3 official services listed</span></div>
       <div class="tv-grid">
         <article class="tv-card tv-featured">
           <div class="tv-card-top"><span class="tv-number">01</span><span class="tv-tag free-tag">FREE APP · SELECTED LIVE STREAMS</span></div>
@@ -56,7 +56,7 @@
           <p class="availability-note">Some streams are free-to-air; others are pay-per-view or territory-limited. Check the match's Watch tab.</p>
         </article>
       </div>
-      <div class="tv-footnote"><strong>PRYNCE SPORT access guide:</strong> These are official external services, not channels hosted by PRYNCE. We do not bypass subscriptions, geo-restrictions, logins or DRM. Always check the event's price and Ghana availability before watching.</div>
+      <div class="player-promo"><div><p class="eyebrow">ONE PLAYER · HLS + DASH</p><h3>Watch in the PRYNCE SPORT player</h3><p>Open the player for broadcaster-authorised streams compatible with your browser.</p></div><a class="primary" href="./player.html">Launch player →</a></div>\n      <div class="tv-footnote"><strong>PRYNCE SPORT access guide:</strong> These are official external services, not channels hosted by PRYNCE. We do not bypass subscriptions, geo-restrictions, logins or DRM. Always check the event's price and Ghana availability before watching.</div>
     </section>
 
     <section class="section" id="matches">
@@ -71,8 +71,8 @@
     <section class="section competition-section" id="competitions"><p class="eyebrow">FOLLOW THE COMPETITIONS</p><h2>From Ghana to the world</h2><div class="competition-grid"><article><span>🇬🇭</span><h3>Ghana</h3><p>Local leagues and national competitions</p></article><article><span>🌍</span><h3>Europe</h3><p>Major leagues and continental tournaments</p></article><article><span>🌎</span><h3>Worldwide</h3><p>Discover competitions across every region</p></article></div></section>
     <section class="notice" id="about"><b>Watch responsibly.</b> Broadcast links will be listed only when free access is authorised by the broadcaster or rights holder. Availability can vary by country and competition.</section>
   </main>
-  <footer><span>© <span id="year"></span> PRYNCE SPORT</span><span>Built for fans. Connected to the world.</span></footer>
+  <footer><span>© <span id="year"></span> PRYNCE SPORT</span><span id="install-status">Built for fans. Connected to the world.</span></footer>
   <script src="./config.js"></script>
-  <script src="./app.js"></script>
+  <script src="./app.js"></script>\n  <script src="./pwa.js"></script>
 </body>
 </html>
