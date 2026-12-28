@@ -88,16 +88,20 @@ create index if not exists broadcast_sources_active_idx on public.broadcast_sour
 
 -- Read-only public catalogue. Writes must be performed by trusted backend jobs.
 do $$
-declare t text;
+declare
+  t text;
 begin
   foreach t in array array['sports','countries','competitions','teams','fixtures','broadcast_sources'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('drop policy if exists %I on public.%I', t || '_public_read', t);
-    execute format('create policy %I on public.%I for select to anon, authenticated using (true)', t || '_public_read', t);
+    if t = 'broadcast_sources' then
+      execute 'create policy broadcast_sources_public_read on public.broadcast_sources for select to anon, authenticated using (active = true and rights_verified = true and access_type in (''FREE_TO_AIR'', ''FREE_OFFICIAL_STREAM''))';
+    else
+      execute format('create policy %I on public.%I for select to anon, authenticated using (true)', t || '_public_read', t);
+    end if;
   end loop;
-end $;
+end $$;
 
--- Supabase changed new-project Data API exposure defaults in 2026.
 -- Explicit grants make the intended read-only public catalogue accessible.
 grant usage on schema public to anon, authenticated, service_role;
 grant select on public.sports, public.countries, public.competitions, public.teams, public.fixtures, public.broadcast_sources to anon, authenticated;
