@@ -95,4 +95,10 @@ begin
     execute format('drop policy if exists %I on public.%I', t || '_public_read', t);
     execute format('create policy %I on public.%I for select to anon, authenticated using (true)', t || '_public_read', t);
   end loop;
-end $$;
+end $;
+
+-- Supabase changed new-project Data API exposure defaults in 2026.
+-- Explicit grants make the intended read-only public catalogue accessible.
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.sports, public.countries, public.competitions, public.teams, public.fixtures, public.broadcast_sources to anon, authenticated;
+grant all on public.sports, public.countries, public.competitions, public.teams, public.fixtures, public.broadcast_sources to service_role;
