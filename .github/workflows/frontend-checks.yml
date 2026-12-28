@@ -1,0 +1,32 @@
+name: PRYNCE SPORT frontend checks
+
+on:
+  pull_request:
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-checks.yml"
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate JavaScript syntax
+        run: |
+          node --check frontend/app.js
+          node --check frontend/player.js
+      - name: Verify player assets exist
+        run: |
+          test -s frontend/index.html
+          test -s frontend/player.html
+          test -s frontend/player.css
