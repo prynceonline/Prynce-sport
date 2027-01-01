@@ -42,7 +42,7 @@ jobs:
           test -s frontend/manifest.webmanifest
           test -s frontend/sw.js
           grep -q 'manifest.webmanifest' frontend/index.html
-          grep -q 'Accra_Sports_Stadium' frontend/index.html
+          grep -q 'alt="Accra Sports Stadium in Ghana"' frontend/index.html
           grep -q 'artwork-credits.html' frontend/index.html
           grep -q 'static.wixstatic.com/media' frontend/index.html
           grep -q 'static.wixstatic.com/media' frontend/live.html
