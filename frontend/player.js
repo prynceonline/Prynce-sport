@@ -1,5 +1,16 @@
 "use strict";
 
+const officialFrame = document.getElementById("sportytv-live-player");
+const officialStatus = document.getElementById("official-player-status");
+if (officialFrame && officialStatus) {
+  officialFrame.addEventListener("load", () => {
+    officialStatus.textContent = "Official SportyTV player loaded · waiting for a live event. If no event appears, check the official schedule.";
+  });
+  officialFrame.addEventListener("error", () => {
+    officialStatus.textContent = "The official live player could not load here. Open SportyTV's official live schedule.";
+  });
+}
+
 document.getElementById("year").textContent = String(new Date().getFullYear());
 
 const video = document.getElementById("sports-video");
