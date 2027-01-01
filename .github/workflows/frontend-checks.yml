@@ -53,6 +53,10 @@ jobs:
           grep -q 'creativecommons.org/licenses/by-sa/4.0' frontend/artwork-credits.html
           grep -q 'width="960" height="540"' frontend/index.html
           grep -q 'shaka-player@5.4.0/dist/shaka-player.ui.js' frontend/player.html
+          grep -q 'id="cinema-screen"' frontend/player.html
+          grep -q 'id="fullscreen-player"' frontend/player.html
+          grep -q 'requestFullscreen' frontend/player.js
+          grep -q 'PLAYING · SportyTV' frontend/player.js
           grep -q 'data-load-sportytv' frontend/live.html
           grep -q 'UCwu87p766uwEyzG1p8dEMlg' frontend/live.js
 
