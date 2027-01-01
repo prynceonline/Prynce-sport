@@ -30,6 +30,8 @@ jobs:
           node --check frontend/player.js
           node --check frontend/pwa.js
           node --check frontend/live.js
+          node --check frontend/service-worker.js
+          grep -q 'service-worker.js' frontend/pwa.js
       - name: Validate PWA assets and live player screens
         run: |
           test -s frontend/index.html
@@ -40,7 +42,7 @@ jobs:
           test -s frontend/player.html
           test -s frontend/player.css
           test -s frontend/manifest.json
-          test -s frontend/sw.js
+          test -s frontend/service-worker.js
           grep -q 'manifest.json' frontend/index.html
           grep -q 'alt="Accra Sports Stadium in Ghana"' frontend/index.html
           grep -q 'artwork-credits.html' frontend/index.html
