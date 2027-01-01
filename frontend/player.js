@@ -32,16 +32,16 @@ function attachOfficialPlayerMonitor() {
   if (!officialFrame || !window.YT || !window.YT.Player) return;
   new YT.Player(officialFrame, {
     events: {
-      onReady: () => setOfficialStatus("OFFICIAL VIDEO READY · muted autoplay requested. If it does not start, press play. Status changes to PLAYING only after confirmation."),
+      onReady: () => setOfficialStatus("LIVE CHANNEL READY · muted autoplay requested. If it does not start, press play. Status changes to PLAYING only after confirmation."),
       onStateChange: (event) => {
         const states = window.YT.PlayerState;
-        if (event.data === states.PLAYING) setOfficialStatus("PLAYING · SportyTV official Al Nassr vs Al Hilal video. Use the video controls to unmute.");
+        if (event.data === states.PLAYING) setOfficialStatus("PLAYING · SportyTV official SportyTV live channel video. Use the video controls to unmute.");
         else if (event.data === states.BUFFERING) setOfficialStatus("BUFFERING · waiting for SportyTV video data.");
         else if (event.data === states.PAUSED) setOfficialStatus("PAUSED · press play to continue.");
         else if (event.data === states.ENDED) setOfficialStatus("BROADCAST ENDED · open SportyTV's official schedule for the next event.");
         else if (event.data === states.CUED) setOfficialStatus("VIDEO CUED · press play when the broadcaster makes it available.");
       },
-      onError: (event) => setOfficialStatus("OFFICIAL VIDEO UNAVAILABLE · YouTube player error " + event.data + ". The broadcaster may restrict embedding, territory or availability. Open the official match video or schedule.")
+      onError: (event) => setOfficialStatus("LIVE CHANNEL UNAVAILABLE · YouTube player error " + event.data + ". The broadcaster may restrict embedding, territory or availability. Open the official match video or schedule.")
     }
   });
 }
