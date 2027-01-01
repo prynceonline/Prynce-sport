@@ -25,6 +25,8 @@ jobs:
       - name: Validate JavaScript syntax
         run: |
           node --check frontend/app.js
+          grep -q 'match-scoreboard' frontend/app.js
+          grep -q 'match-card-matchup' frontend/styles.css
           node --check frontend/player.js
           node --check frontend/pwa.js
           node --check frontend/live.js
