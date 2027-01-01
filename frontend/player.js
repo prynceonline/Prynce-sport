@@ -1,3 +1,26 @@
+
+const cinemaPlayer = document.getElementById("cinema-player");
+const fullscreenButton = document.getElementById("fullscreen-player");
+
+async function enterCinemaMode() {
+  try {
+    if (cinemaPlayer && !document.fullscreenElement && cinemaPlayer.requestFullscreen) {
+      await cinemaPlayer.requestFullscreen();
+      if (screen.orientation && screen.orientation.lock) {
+        try { await screen.orientation.lock("landscape"); } catch (_) { /* optional */ }
+      }
+    } else if (document.fullscreenElement && document.exitFullscreen) {
+      await document.exitFullscreen();
+    }
+  } catch (_) {
+    setOfficialStatus("Full screen is not available here. Use the video player's own full-screen control.");
+  }
+}
+if (fullscreenButton) fullscreenButton.addEventListener("click", enterCinemaMode);
+document.addEventListener("fullscreenchange", () => {
+  if (fullscreenButton) fullscreenButton.textContent = document.fullscreenElement ? "⛶ Exit full screen" : "⛶ Full screen";
+});
+
 const officialFrame = document.getElementById("sportytv-live-player");
 const officialStatus = document.getElementById("official-player-status");
 
@@ -9,10 +32,10 @@ function attachOfficialPlayerMonitor() {
   if (!officialFrame || !window.YT || !window.YT.Player) return;
   new YT.Player(officialFrame, {
     events: {
-      onReady: () => setOfficialStatus("Official match video is ready. Press play in the video; this status changes to PLAYING only after the player confirms playback."),
+      onReady: () => setOfficialStatus("OFFICIAL VIDEO READY · muted autoplay requested. If it does not start, press play. Status changes to PLAYING only after confirmation."),
       onStateChange: (event) => {
         const states = window.YT.PlayerState;
-        if (event.data === states.PLAYING) setOfficialStatus("PLAYING · SportyTV official Al Nassr vs Al Hilal video.");
+        if (event.data === states.PLAYING) setOfficialStatus("PLAYING · SportyTV official Al Nassr vs Al Hilal video. Use the video controls to unmute.");
         else if (event.data === states.BUFFERING) setOfficialStatus("BUFFERING · waiting for SportyTV video data.");
         else if (event.data === states.PAUSED) setOfficialStatus("PAUSED · press play to continue.");
         else if (event.data === states.ENDED) setOfficialStatus("BROADCAST ENDED · open SportyTV's official schedule for the next event.");
