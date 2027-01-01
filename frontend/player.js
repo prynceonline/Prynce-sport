@@ -4,10 +4,10 @@ const officialFrame = document.getElementById("sportytv-live-player");
 const officialStatus = document.getElementById("official-player-status");
 if (officialFrame && officialStatus) {
   officialFrame.addEventListener("load", () => {
-    officialStatus.textContent = "Official SportyTV player loaded · waiting for a live event. If no event appears, check the official schedule.";
+    officialStatus.textContent = "Official Al Nassr vs Al Hilal video loaded · waiting for the broadcaster to start or permit playback. Use the official schedule if unavailable.";
   });
   officialFrame.addEventListener("error", () => {
-    officialStatus.textContent = "The official live player could not load here. Open SportyTV's official live schedule.";
+    officialStatus.textContent = "The official match player could not load here. Open SportyTV's official match video or live schedule.";
   });
 }
 
