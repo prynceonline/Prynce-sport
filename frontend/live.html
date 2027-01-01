@@ -1,1 +1,91 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10071d"><meta name="description" content="Watch official live sports broadcasts on PRYNCE SPORT."><title>PRYNCE SPORT LIVE — Official Sports TV</title><link rel="stylesheet" href="./styles.css"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon.svg" type="image/svg+xml"><style>.live-page{min-height:100vh;background:#090611}.live-wrap{width:min(1160px,calc(100% - 28px));margin:auto;padding:34px 0 70px}.live-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}.live-head h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.05em;margin:8px 0}.live-head h1 em{font-style:normal;color:#c29aff}.live-head p{color:#bcb4ca;max-width:680px;line-height:1.6}.live-badge{display:inline-flex;align-items:center;gap:8px;color:#ffb5c5;font-size:11px;font-weight:900;letter-spacing:.13em}.live-pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff466b;box-shadow:0 0 12px #ff466b;animation:pulse 1.3s infinite}@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}.broadcast-frame{position:relative;aspect-ratio:16/9;background:#050308;border:1px solid #49315e;border-radius:20px;overflow:hidden;box-shadow:0 25px 90px #0009}.broadcast-frame iframe{width:100%;height:100%;border:0}.broadcast-info{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:17px 2px;color:#bcb4ca;font-size:13px}.broadcast-info strong{color:white}.live-actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 28px}.live-actions a{display:inline-flex;align-items:center;justify-content:center;padding:13px 17px;border-radius:11px;background:linear-gradient(110deg,#8d48e9,#5a2aa6);color:white;text-decoration:none;font-size:13px;font-weight:800}.live-actions a.secondary{background:#21152f;border:1px solid #49365f}.live-note{padding:18px;border:1px solid #49365f;border-radius:14px;background:#171020;color:#bcb4ca;font-size:12px;line-height:1.7}.live-note strong{color:#fff}.source-title{margin:30px 0 10px;font-size:20px}.live-foot{display:flex;justify-content:space-between;gap:16px;color:#a99eb8;font-size:12px;padding:22px 0;border-top:1px solid #30223f;margin-top:30px}@media(max-width:650px){.live-head{display:block}.broadcast-info{display:block;line-height:1.7}.live-foot{display:block;line-height:1.8}}</style></head><body class="live-page"><header class="topbar"><a class="brand" href="./index.html"><span class="brand-mark">P</span><span>PRYNCE <b>SPORT</b></span></a><nav><a href="./index.html">Home</a><a href="./player.html">Player</a><a href="./index.html#matches">Matches</a></nav><a class="install-app" href="./index.html">Install app</a></header><main class="live-wrap"><div class="live-head"><div><div class="live-badge"><span class="live-pulse"></span> OFFICIAL LIVE CHANNEL</div><h1>PRYNCE SPORT <em>LIVE</em></h1><p>Live broadcast window from SportyTV's verified official channel. YouTube displays the current public live broadcast when the broadcaster has one available for embedding.</p></div></div><div class="broadcast-frame"><iframe src="https://www.youtube.com/embed/live_stream?channel=UCwu87p766uwEyzG1p8dEMlg&amp;autoplay=1&amp;mute=1&amp;playsinline=1" title="SportyTV official live broadcast" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="broadcast-info"><span><strong>Source:</strong> SportyTV · verified official broadcaster</span><span>Playback depends on a currently active public broadcast and YouTube availability.</span></div><div class="live-actions"><a href="https://www.youtube.com/@sportytvafrica/streams" target="_blank" rel="noopener noreferrer">Open official live streams ↗</a><a class="secondary" href="https://play.google.com/store/apps/details?gl=gh&amp;hl=en&amp;id=com.sporty.android" target="_blank" rel="noopener noreferrer">Get SportyTV Android app ↗</a><a class="secondary" href="./player.html">Open PRYNCE HLS/DASH player</a></div><div class="live-note"><strong>Live status:</strong> This page does not invent a match feed. If SportyTV has no public live event at this moment, the embedded window may show no live video. SportyTV confirms a free 24/7 channel in Ghana via DTT and MultiTV, with selected live streaming in its app; individual match availability depends on rights and schedule. PRYNCE SPORT does not unlock subscriptions or geo-restricted streams.</div><h2 class="source-title">Other official Ghana live coverage</h2><div class="live-actions"><a class="secondary" href="https://gpl.com.gh/watch" target="_blank" rel="noopener noreferrer">Ghana Premier League watch guide ↗</a><a class="secondary" href="https://online.ghanafa.org/watch-live" target="_blank" rel="noopener noreferrer">GFA official live channel ↗</a></div><div class="live-foot"><span>© <span id="year"></span> PRYNCE SPORT</span><span>Official sources only · Ghana-first sports streaming hub</span></div></main><script>document.getElementById("year").textContent=String(new Date().getFullYear());</script><script src="./pwa.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10071d">
+  <meta name="description" content="Find official live sports broadcasts and free-to-watch events with PRYNCE SPORT.">
+  <title>PRYNCE SPORT LIVE — Official Sports TV</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./live.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <script defer src="./live.js"></script>
+</head>
+<body class="live-page">
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="PRYNCE SPORT home"><span class="brand-mark">P</span><span>PRYNCE <b>SPORT</b></span></a>
+    <nav aria-label="Main navigation"><a href="./index.html">Home</a><a href="./player.html">Player</a><a href="./index.html#matches">Matches</a></nav>
+    <a class="install-app" href="./index.html">Install app</a>
+  </header>
+  <main class="live-wrap">
+    <section class="live-hero">
+      <div>
+        <p class="live-kicker"><span class="live-dot"></span> GHANA FIRST · GLOBAL SPORTS</p>
+        <h1>THE LIVE <em>ARENA</em></h1>
+        <p>Find official sports channels, current live broadcasts and authorised ways to watch from Ghana and around the world.</p>
+        <div class="hero-actions"><a class="live-primary" href="#channels">Explore live channels ↓</a><a class="live-secondary" href="./player.html">Open sports player</a></div>
+      </div>
+      <div class="arena-art" aria-hidden="true"><div class="arena-ring"></div><div class="arena-ball">⚽</div><span>YOUR GAME<br>YOUR WORLD</span></div>
+    </section>
+
+    <section class="watch-panel" aria-labelledby="watch-title">
+      <div class="section-topline"><div><p class="live-eyebrow">OFFICIAL BROADCAST WINDOW</p><h2 id="watch-title">Watch SportyTV live</h2></div><span class="live-state" id="stream-state">READY · LOAD WHEN YOU CHOOSE</span></div>
+      <div class="video-stage" id="video-stage">
+        <div class="video-placeholder" id="video-placeholder">
+          <div class="placeholder-mark">P<span>▶</span></div>
+          <strong>Your live sports screen</strong>
+          <span>Tap “Load live channel” to connect. Video is not loaded automatically, saving mobile data.</span>
+          <button class="live-primary" id="load-sportytv" type="button">Load SportyTV live channel</button>
+        </div>
+        <iframe id="sportytv-frame" title="SportyTV official live broadcast" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+      </div>
+      <div class="broadcast-meta"><span><strong>Broadcast partner:</strong> SportyTV · official verified channel</span><a href="https://www.youtube.com/@sportytvafrica/streams" target="_blank" rel="noopener noreferrer">Open live streams directly ↗</a></div>
+      <p class="broadcast-note">The embedded window can play only when SportyTV has an active public YouTube stream available for embedding. If no live event is running, open the official live-stream page or use the SportyTV app. Match availability and rights vary by event and territory.</p>
+    </section>
+
+    <section class="channel-section" id="channels">
+      <div class="section-topline"><div><p class="live-eyebrow">BROADCASTER DIRECTORY</p><h2>Choose where to watch</h2><p class="section-intro">Official destinations only. Check the event's watch terms and Ghana availability before pressing play.</p></div></div>
+      <div class="channel-grid">
+        <article class="channel-card featured-channel">
+          <div class="channel-brand sporty-brand">Sporty<span>TV</span></div><span class="channel-tag">GHANA · LIVE CHANNEL</span>
+          <h3>SportyTV</h3><p>Official sports channel with football and multi-sport coverage. The broadcaster lists its Ghana linear channel availability and official live streams.</p>
+          <div class="channel-actions"><button type="button" class="channel-button" data-load-sportytv>Watch here</button><a href="https://sporty.com/about-us/index.html" target="_blank" rel="noopener noreferrer">Coverage details ↗</a></div>
+        </article>
+        <article class="channel-card">
+          <div class="channel-brand fifa-brand">FIFA<span>+</span></div><span class="channel-tag">FREE CONTENT · MARKET DEPENDENT</span>
+          <h3>FIFA+ on DAZN</h3><p>Selected live competitions, replays, highlights, documentaries and football archive content where available.</p>
+          <div class="channel-actions"><a class="channel-button" href="https://www.dazn.com/fifaplus" target="_blank" rel="noopener noreferrer">Open FIFA+ ↗</a></div>
+        </article>
+        <article class="channel-card">
+          <div class="channel-brand one-brand">one<span>football</span></div><span class="channel-tag">FREE + PAID EVENTS</span>
+          <h3>OneFootball</h3><p>Selected live match offers, highlights and scores. Some events are free; others are paid or territory-restricted.</p>
+          <div class="channel-actions"><a class="channel-button" href="https://onefootball.com/" target="_blank" rel="noopener noreferrer">Open OneFootball ↗</a></div>
+        </article>
+        <article class="channel-card ghana-card">
+          <div class="channel-brand gpl-brand">GPL</div><span class="channel-tag">GHANA · OFFICIAL WATCH GUIDE</span>
+          <h3>Ghana Premier League</h3><p>Find the current authorised TV, streaming and radio partners for local league matches.</p>
+          <div class="channel-actions"><a class="channel-button" href="https://gpl.com.gh/watch" target="_blank" rel="noopener noreferrer">GPL watch guide ↗</a></div>
+        </article>
+        <article class="channel-card ghana-card">
+          <div class="channel-brand gfa-brand">GFA</div><span class="channel-tag">GHANA · FOOTBALL</span>
+          <h3>Ghana Football Association</h3><p>Official federation video and live coverage destination. Event availability varies.</p>
+          <div class="channel-actions"><a class="channel-button" href="https://online.ghanafa.org/watch-live" target="_blank" rel="noopener noreferrer">GFA live ↗</a></div>
+        </article>
+        <article class="channel-card ghana-card">
+          <div class="channel-brand max-brand">MAX</div><span class="channel-tag">GHANA · BROADCASTER</span>
+          <h3>Max TV Ghana</h3><p>Official broadcaster destination. Check its current schedule and rights for each match.</p>
+          <div class="channel-actions"><a class="channel-button" href="https://max.com.gh/" target="_blank" rel="noopener noreferrer">Open Max TV ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="watch-help">
+      <div><p class="live-eyebrow">NO FALSE LIVE LINKS</p><h2>We show the real way to watch.</h2><p>PRYNCE SPORT does not invent match streams, copy unauthorised channel links or bypass subscriptions, DRM, logins or regional restrictions. If an authorised free stream cannot be confirmed, we send you to the official broadcaster instead.</p></div>
+      <a class="live-primary" href="./player.html">Open HLS / DASH player →</a>
+    </section>
+  </main>
+  <footer class="live-footer"><span>© <span id="year"></span> PRYNCE SPORT</span><span>Official sources · Ghana-first · Mobile-ready</span></footer>
+  <script src="./pwa.js"></script>
+</body>
+</html>
