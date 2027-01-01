@@ -3,93 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#160b2c">
-  <meta name="description" content="Discover fixtures, competitions and official sports broadcasters with PRYNCE SPORT.">
-  <title>PRYNCE SPORT — Global match centre</title>
+  <meta name="theme-color" content="#120b20">
+  <meta name="description" content="PRYNCE SPORT — Ghana-first live sports TV, match centre and official broadcaster directory.">
+  <title>PRYNCE SPORT — The Matchday Destination</title>
+  <link rel="preconnect" href="https://thumb.wikimedia.org">
   <link rel="stylesheet" href="./styles.css">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 </head>
-<body>
+<body class="sports-home">
   <header class="topbar">
     <a class="brand" href="./" aria-label="PRYNCE SPORT home"><span class="brand-mark">P</span><span>PRYNCE <b>SPORT</b></span></a>
-    <nav aria-label="Main navigation"><a href="./live.html">LIVE TV</a><a href="#watch">Sports TV</a><a href="./player.html">Player</a><a href="#matches">Matches</a><a href="#competitions">Competitions</a><a href="#about">About</a></nav>
+    <nav aria-label="Main navigation"><a href="./live.html">LIVE TV</a><a href="#watch">Watch</a><a href="#matches">Scores & fixtures</a><a href="#competitions">Competitions</a></nav>
     <button class="install-app" id="install-app" type="button" hidden>Install app</button>
     <span class="region">GHANA · GLOBAL</span>
   </header>
+
   <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">THE WORLD GAME. ONE DESTINATION.</p>
-        <h1>Find your match.<br><em>Feel every moment.</em></h1>
-        <p class="intro">Explore fixtures, leagues and broadcaster-authorised sports services from Ghana and around the world.</p>
-        <a class="primary" href="./live.html">Watch LIVE TV <span aria-hidden="true">→</span></a> <a class="secondary-link" href="./player.html">Open sports player</a> <a class="secondary-link" href="#watch">Browse sports services</a>
+    <section class="editorial-hero">
+      <div class="editorial-copy">
+        <p class="eyebrow"><span class="eyebrow-rule"></span> THE HOME OF THE GAME</p>
+        <h1>Every match.<br><em>Every moment.</em></h1>
+        <p class="editorial-intro">Your front row seat to football and sport — from the Ghana Premier League to the biggest stages in the world.</p>
+        <div class="editorial-actions"><a class="primary" href="./live.html">Explore live sports TV <span aria-hidden="true">↗</span></a><a class="editorial-link" href="#matches">Explore fixtures <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-proof"><span>GHANA FIRST</span><i></i><span>OFFICIAL WATCH LINKS</span><i></i><span>MOBILE READY</span></div>
       </div>
-      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="ball">⚽</div><span class="art-label">PLAY<br>YOUR<br>WORLD</span></div>
+      <figure class="editorial-photo">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Accra_Sports_Stadium%2C_Ghana_1.jpg/960px-Accra_Sports_Stadium%2C_Ghana_1.jpg" alt="Accra Sports Stadium in Ghana" width="960" height="540" fetchpriority="high">
+        <figcaption><span>ACCRA · GHANA</span><span>THE GAME STARTS HERE</span></figcaption>
+      </figure>
+      <div class="hero-bottomline"><span>BUILT FOR THE FANS</span><span>01 / 04</span></div>
     </section>
 
-    <section class="live-feature" aria-labelledby="live-feature-title"><div class="live-feature-copy"><p class="eyebrow">OFFICIAL SPORTS BROADCAST</p><h2 id="live-feature-title">Watch the action live.</h2><p>Open the official SportyTV live channel. When a live broadcast is available to Ghana, it plays here; otherwise use the broadcaster's app to see current live events.</p><a class="primary" href="./live.html">Enter live arena →</a></div><div class="live-feature-screen"><div class="screen-glow"></div><span class="screen-ball">⚽</span><span class="screen-label">PRYNCE SPORT LIVE</span></div></section><section class="section sports-tv" id="watch">
-      <div class="section-heading"><div><p class="eyebrow">OFFICIAL SPORTS CHANNELS</p><h2>PRYNCE SPORT TV</h2><p class="section-intro">Start with these sports services. Open the official app or website to see what is live in Ghana.</p></div><span class="status"><i class="ready-dot"></i> 3 official services listed</span></div>
-      <div class="tv-grid">
-        <article class="tv-card tv-featured">
-          <div class="tv-card-top"><span class="tv-number">01</span><span class="tv-tag free-tag">FREE APP · SELECTED LIVE STREAMS</span></div>
-          <div class="tv-logo sporty-logo">Sporty<span>TV</span></div>
-          <h3>SportyTV</h3>
-          <p class="tv-description">Our first stop for Ghana. Free football videos, highlights, scores and selected live coverage in supported regions, including Ghana.</p>
-          <div class="league-chips"><span>Premier League</span><span>Serie A</span><span>Bundesliga</span><span>Multi-sport</span></div>
-          <div class="tv-actions"><a class="tv-button tv-button-primary" href="https://play.google.com/store/apps/details?gl=gh&amp;hl=en&amp;id=com.sporty.android" target="_blank" rel="noopener noreferrer">Install Android app ↗</a><a class="tv-text-link" href="https://sporty.com/" target="_blank" rel="noopener noreferrer">Official website ↗</a></div>
-          <p class="availability-note">Live match selection varies by territory and rights. The app is free; check each event in the app.</p>
-        </article>
-        <article class="tv-card">
-          <div class="tv-card-top"><span class="tv-number">02</span><span class="tv-tag">FREE ACCESS · SIGN-UP</span></div>
-          <div class="tv-logo fifa-logo">FIFA<span>+</span></div>
-          <h3>FIFA+ on DAZN</h3>
-          <p class="tv-description">International football, selected live competitions, replays, highlights, documentaries and the FIFA archive.</p>
-          <div class="league-chips"><span>Global football</span><span>Youth</span><span>Women's football</span><span>Replays</span></div>
-          <div class="tv-actions"><a class="tv-button" href="https://www.dazn.com/fifaplus" target="_blank" rel="noopener noreferrer">Watch FIFA+ ↗</a><a class="tv-text-link" href="https://www.dazn.com/" target="_blank" rel="noopener noreferrer">Open DAZN ↗</a></div>
-          <p class="availability-note">FIFA+ is free on DAZN in supported markets. Competition availability can vary by country.</p>
-        </article>
-        <article class="tv-card">
-          <div class="tv-card-top"><span class="tv-number">03</span><span class="tv-tag">FREE + PAID EVENTS</span></div>
-          <div class="tv-logo one-logo">one<span>football</span></div>
-          <h3>OneFootball</h3>
-          <p class="tv-description">Discover live match offers, selected free broadcasts, highlights, scores and football coverage from partner competitions.</p>
-          <div class="league-chips"><span>Live matches</span><span>Highlights</span><span>Global football</span></div>
-          <div class="tv-actions"><a class="tv-button" href="https://onefootball.com/" target="_blank" rel="noopener noreferrer">Open OneFootball ↗</a><a class="tv-text-link" href="https://onefootballsupport.zendesk.com/hc/en-us/articles/4410490583185-From-where-can-I-watch-the-match" target="_blank" rel="noopener noreferrer">How to watch ↗</a></div>
-          <p class="availability-note">Some streams are free-to-air; others are pay-per-view or territory-limited. Check the match's Watch tab.</p>
-        </article>
-      </div>
-      <section class="ghana-broadcasts" aria-labelledby="ghana-broadcast-title">
-        <div class="ghana-broadcast-heading">
-          <p class="eyebrow">GHANA · LOCAL FOOTBALL</p>
-          <h3 id="ghana-broadcast-title">Follow the Ghana Premier League</h3>
-          <p>Use the league's own watch guide to find the current authorised TV and streaming coverage. Free-to-air TV coverage and online match passes are not the same thing.</p>
-        </div>
-        <div class="ghana-broadcast-links">
-          <a href="https://gpl.com.gh/watch" target="_blank" rel="noopener noreferrer"><b>GPL official watch guide</b><span>Current TV, streaming and radio partners ↗</span></a>
-          <a href="https://tv3ghana.com/" target="_blank" rel="noopener noreferrer"><b>TV3 Ghana</b><span>Free-to-air broadcast partner ↗</span></a>
-          <a href="https://onuatv.com/" target="_blank" rel="noopener noreferrer"><b>Onua TV</b><span>Ghana Premier League broadcast partner ↗</span></a>
-          <a href="https://max.com.gh/" target="_blank" rel="noopener noreferrer"><b>Max TV</b><span>Ghana broadcast partner ↗</span></a>
-          <a href="https://adesaplus.com/" target="_blank" rel="noopener noreferrer"><b>Adesa+</b><span>Official digital match streaming · check pass price ↗</span></a>
-        </div>
-      </section>
-      <div class="player-promo"><div><p class="eyebrow">ONE PLAYER · HLS + DASH</p><h3>Watch in the PRYNCE SPORT player</h3><p>Open the player for broadcaster-authorised streams compatible with your browser.</p></div><a class="primary" href="./player.html">Launch player →</a></div>
-      <div class="tv-footnote"><strong>PRYNCE SPORT access guide:</strong> These are official external services, not channels hosted by PRYNCE. We do not bypass subscriptions, geo-restrictions, logins or DRM. Always check the event's price and Ghana availability before watching.</div>
+    <section class="matchday-strip" aria-label="Explore PRYNCE SPORT">
+      <a href="./live.html"><span class="strip-number">01</span><span><b>LIVE SPORTS TV</b><small>Official broadcast destinations</small></span><span class="strip-arrow">↗</span></a>
+      <a href="#matches"><span class="strip-number">02</span><span><b>MATCH CENTRE</b><small>Fixtures and verified results</small></span><span class="strip-arrow">↗</span></a>
+      <a href="#competitions"><span class="strip-number">03</span><span><b>COMPETITIONS</b><small>Follow your leagues</small></span><span class="strip-arrow">↗</span></a>
     </section>
 
-    <section class="section" id="matches">
-      <div class="section-heading"><div><p class="eyebrow">MATCH CENTRE</p><h2>Discover the action</h2></div><span class="status"><i></i> Free Bundesliga data connected · global feeds pending</span></div>
+    <section class="editorial-section" id="watch">
+      <div class="editorial-heading">
+        <div><p class="eyebrow">WATCH THE GAME</p><h2>Where the action lives.</h2><p>Official broadcasters and rights-holder destinations. Choose a service to check its current live schedule and Ghana availability.</p></div>
+        <a class="section-link" href="./live.html">View all watch options ↗</a>
+      </div>
+      <div class="broadcast-grid">
+        <article class="broadcast-card broadcast-card-main">
+          <a class="broadcast-image" href="./live.html" aria-label="Open PRYNCE SPORT live arena">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Spectators_in_a_sports_stadium_observing_a_football_match1.jpg/960px-Spectators_in_a_sports_stadium_observing_a_football_match1.jpg" alt="Football supporters watching a match in a stadium" width="960" height="480" loading="lazy" decoding="async">
+            <span class="image-index">01 / GHANA</span>
+          </a>
+          <div class="broadcast-body"><p class="card-overline">GHANA · SPORTS CHANNEL</p><h3>SportyTV</h3><p>Start with the official SportyTV destination for football, multi-sport coverage, highlights and selected live events.</p><a href="https://www.youtube.com/@sportytvafrica/streams" target="_blank" rel="noopener noreferrer">Official live streams ↗</a></div>
+        </article>
+        <article class="broadcast-card">
+          <a class="broadcast-image" href="https://www.dazn.com/fifaplus" target="_blank" rel="noopener noreferrer" aria-label="Open FIFA Plus on DAZN">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Football_match_at_Singapore_stadium.JPG/960px-Football_match_at_Singapore_stadium.JPG" alt="Football match taking place in a large stadium" width="960" height="540" loading="lazy" decoding="async">
+            <span class="image-index">02 / GLOBAL</span>
+          </a>
+          <div class="broadcast-body"><p class="card-overline">GLOBAL FOOTBALL</p><h3>FIFA+ on DAZN</h3><p>Selected live competitions, replays, highlights and football archive content where available.</p><a href="https://www.dazn.com/fifaplus" target="_blank" rel="noopener noreferrer">Open official service ↗</a></div>
+        </article>
+        <article class="broadcast-card">
+          <a class="broadcast-image" href="https://onefootball.com/" target="_blank" rel="noopener noreferrer" aria-label="Open OneFootball">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Playing_in_action_on_a_football_pitch.jpg/1024px-Playing_in_action_on_a_football_pitch.jpg" alt="Football players competing on a pitch in Nigeria" width="1024" height="576" loading="lazy" decoding="async">
+            <span class="image-index">03 / MATCHDAY</span>
+          </a>
+          <div class="broadcast-body"><p class="card-overline">FOOTBALL · LIVE OFFERS</p><h3>OneFootball</h3><p>Find selected live match offers, free coverage, highlights and scores from partner competitions.</p><a href="https://onefootball.com/" target="_blank" rel="noopener noreferrer">Open official service ↗</a></div>
+        </article>
+      </div>
+      <div class="broadcast-footnote">These are independent official services, not channels hosted by PRYNCE SPORT. Free access, paid events and territory rights differ by match. We do not bypass subscriptions, DRM, logins or regional restrictions.</div>
+    </section>
+
+    <section class="ghana-feature">
+      <div class="ghana-feature-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Accra_Sports_Stadium%2C_Ghana_1.jpg/960px-Accra_Sports_Stadium%2C_Ghana_1.jpg" alt="Accra Sports Stadium" width="960" height="540" loading="lazy" decoding="async"></div>
+      <div class="ghana-feature-copy"><p class="eyebrow">OUR HOME GAME</p><h2>Ghana is<br>in the game.</h2><p>Follow the local game with official league and broadcaster destinations. Find the current authorised coverage before matchday.</p><div class="ghana-links"><a href="https://gpl.com.gh/watch" target="_blank" rel="noopener noreferrer"><b>Ghana Premier League</b><span>Official watch guide ↗</span></a><a href="https://ghanafa.org/" target="_blank" rel="noopener noreferrer"><b>Ghana Football Association</b><span>Official football news ↗</span></a><a href="https://max.com.gh/" target="_blank" rel="noopener noreferrer"><b>Max TV Ghana</b><span>Broadcaster schedule ↗</span></a></div></div>
+    </section>
+
+    <section class="editorial-section match-centre" id="matches">
+      <div class="editorial-heading">
+        <div><p class="eyebrow">THE MATCH CENTRE</p><h2>Stay close to the game.</h2><p>Choose a sport, region and competition. Fixtures and scores appear only when returned by the connected data source.</p></div>
+        <span class="status"><i class="ready-dot"></i> Feed connection pending</span>
+      </div>
       <div class="filters" aria-label="Match filters">
         <label>Sport<select id="sport"><option value="all">All sports</option><option>Football</option><option>Basketball</option><option>Tennis</option></select></label>
         <label>Region<select id="region"><option value="all">All available regions</option></select></label>
-        <label>Competition<select id="competition"><option value="all">Loading competition directory…</option></select></label>
+        <label>Competition<select id="competition"><option value="all">Discovering competitions…</option></select></label>
       </div>
-      <div class="empty-state"><div class="empty-icon">◷</div><h3>Match data is being connected</h3><p>Competition choices are discovered from the OpenLigaDB public directory. Fixture coverage depends on leagues maintained by that community source; other global leagues and confirmed in-play scores are not guaranteed. No invented matches or scores.</p></div>
+      <div class="empty-state"><div class="empty-icon">◷</div><h3>Match data is connecting</h3><p>Competition choices are discovered from the OpenLigaDB public directory. Coverage depends on leagues maintained by that community source. No invented matches or scores are displayed.</p></div>
     </section>
-    <section class="section competition-section" id="competitions"><p class="eyebrow">FOLLOW THE COMPETITIONS</p><h2>From Ghana to the world</h2><div class="competition-grid"><article><span>🇬🇭</span><h3>Ghana</h3><p>Local leagues and national competitions</p></article><article><span>🌍</span><h3>Europe</h3><p>Major leagues and continental tournaments</p></article><article><span>🌎</span><h3>Worldwide</h3><p>Discover competitions across every region</p></article></div></section>
-    <section class="notice" id="about"><b>Watch responsibly.</b> Broadcast links will be listed only when free access is authorised by the broadcaster or rights holder. Availability can vary by country and competition.</section>
+
+    <section class="competition-section" id="competitions">
+      <div class="editorial-heading"><div><p class="eyebrow">FOLLOW YOUR PASSION</p><h2>One world. Many games.</h2></div></div>
+      <div class="competition-grid">
+        <a class="competition-tile" href="#matches"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Accra_Sports_Stadium%2C_Ghana_1.jpg/960px-Accra_Sports_Stadium%2C_Ghana_1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><span><small>01 · HOME</small><b>Ghana</b><em>Local leagues and national teams</em></span></a>
+        <a class="competition-tile" href="#matches"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Football_match_at_Singapore_stadium.JPG/960px-Football_match_at_Singapore_stadium.JPG" alt="" width="960" height="540" loading="lazy" decoding="async"><span><small>02 · EUROPE</small><b>Europe</b><em>Domestic leagues and continental football</em></span></a>
+        <a class="competition-tile" href="#matches"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Playing_in_action_on_a_football_pitch.jpg/1024px-Playing_in_action_on_a_football_pitch.jpg" alt="" width="1024" height="576" loading="lazy" decoding="async"><span><small>03 · WORLD</small><b>Worldwide</b><em>Discover the global game</em></span></a>
+      </div>
+    </section>
+
+    <section class="editorial-notice"><b>Real sport. Real sources.</b><span>PRYNCE SPORT separates official watch links from live scores and fixture data. No fabricated broadcasts, scores or rights claims.</span><a href="./artwork-credits.html">Photography credits ↗</a></section>
   </main>
-  <footer><span>© <span id="year"></span> PRYNCE SPORT</span><span id="install-status">Built for fans. Connected to the world.</span></footer>
+
+  <footer class="sports-footer"><a class="brand" href="./"><span class="brand-mark">P</span><span>PRYNCE <b>SPORT</b></span></a><span>Ghana first · Global sports · Built for fans</span><span>© <span id="year"></span> PRYNCE SPORT</span><span id="install-status">Connected to the world.</span></footer>
   <script src="./config.js"></script>
   <script src="./app.js"></script>
   <script src="./pwa.js"></script>
