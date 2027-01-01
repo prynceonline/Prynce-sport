@@ -1,11 +1,8 @@
 name: Deploy PRYNCE SPORT website
 
+# Wix is the production host. GitHub Pages is optional and must be enabled by a repository admin.
+# Keep this deployment manual so a missing Pages configuration cannot turn a healthy Wix release red.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "frontend/**"
-      - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
 permissions:
