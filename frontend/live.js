@@ -13,7 +13,7 @@ function loadSportyTV() {
       channel: SPORTYTV_CHANNEL_ID,
       autoplay: "1",
       mute: "1",
-      playsinline: "1
+      playsinline: "1"
     });
     frame.src = "https://www.youtube.com/embed/live_stream?" + query.toString();
   }
