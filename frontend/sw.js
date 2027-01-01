@@ -13,7 +13,7 @@ const APP_SHELL = [
   "./player.js",
   "./config.js",
   "./pwa.js",
-  "./manifest.webmanifest",
+  "./manifest.json",
   "./icons/icon.svg"
 ];
 
