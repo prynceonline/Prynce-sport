@@ -56,8 +56,12 @@ jobs:
           grep -q 'id="cinema-screen"' frontend/player.html
           grep -q 'id="fullscreen-player"' frontend/player.html
           grep -q 'requestFullscreen' frontend/player.js
-          grep -q 'PLAYING · SportyTV' frontend/player.js
-          grep -q 'embed/live_stream?channel=UCwu87p766uwEyzG1p8dEMlg' frontend/player.html
+          grep -q 'PLAYING · video playback confirmed' frontend/player.js
+          grep -q 'id="sports-video"' frontend/player.html
+          grep -q 'id="provider-title"' frontend/player.html
+          grep -q 'dstv.com/en-gh/new-dstv-packages/stream/sports' frontend/player.html
+          grep -q 'fotmob.com/en-GB/tv-guide/gh' frontend/player.html
+          ! grep -q 'youtube.com/embed/live_stream' frontend/player.html
           grep -q 'data-load-sportytv' frontend/live.html
           grep -q 'UCwu87p766uwEyzG1p8dEMlg' frontend/live.js
 
