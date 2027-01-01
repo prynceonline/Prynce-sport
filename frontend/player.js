@@ -1,14 +1,40 @@
-"use strict";
-
 const officialFrame = document.getElementById("sportytv-live-player");
 const officialStatus = document.getElementById("official-player-status");
-if (officialFrame && officialStatus) {
-  officialFrame.addEventListener("load", () => {
-    officialStatus.textContent = "Official Al Nassr vs Al Hilal video loaded · waiting for the broadcaster to start or permit playback. Use the official schedule if unavailable.";
+
+function setOfficialStatus(message) {
+  if (officialStatus) officialStatus.textContent = message;
+}
+
+function attachOfficialPlayerMonitor() {
+  if (!officialFrame || !window.YT || !window.YT.Player) return;
+  new YT.Player(officialFrame, {
+    events: {
+      onReady: () => setOfficialStatus("Official match video is ready. Press play in the video; this status changes to PLAYING only after the player confirms playback."),
+      onStateChange: (event) => {
+        const states = window.YT.PlayerState;
+        if (event.data === states.PLAYING) setOfficialStatus("PLAYING · SportyTV official Al Nassr vs Al Hilal video.");
+        else if (event.data === states.BUFFERING) setOfficialStatus("BUFFERING · waiting for SportyTV video data.");
+        else if (event.data === states.PAUSED) setOfficialStatus("PAUSED · press play to continue.");
+        else if (event.data === states.ENDED) setOfficialStatus("BROADCAST ENDED · open SportyTV's official schedule for the next event.");
+        else if (event.data === states.CUED) setOfficialStatus("VIDEO CUED · press play when the broadcaster makes it available.");
+      },
+      onError: (event) => setOfficialStatus("OFFICIAL VIDEO UNAVAILABLE · YouTube player error " + event.data + ". The broadcaster may restrict embedding, territory or availability. Open the official match video or schedule.")
+    }
   });
-  officialFrame.addEventListener("error", () => {
-    officialStatus.textContent = "The official match player could not load here. Open SportyTV's official match video or live schedule.";
-  });
+}
+
+if (officialFrame) {
+  setOfficialStatus("CONNECTING · loading SportyTV's official match video.");
+  window.onYouTubeIframeAPIReady = attachOfficialPlayerMonitor;
+  if (window.YT && window.YT.Player) {
+    attachOfficialPlayerMonitor();
+  } else {
+    const api = document.createElement("script");
+    api.src = "https://www.youtube.com/iframe_api";
+    api.async = true;
+    api.onerror = () => setOfficialStatus("PLAYER STATUS MONITOR UNAVAILABLE · use the video controls or open the official stream directly.");
+    document.head.append(api);
+  }
 }
 
 document.getElementById("year").textContent = String(new Date().getFullYear());
