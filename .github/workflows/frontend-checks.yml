@@ -57,6 +57,7 @@ jobs:
           grep -q 'id="fullscreen-player"' frontend/player.html
           grep -q 'requestFullscreen' frontend/player.js
           grep -q 'PLAYING · SportyTV' frontend/player.js
+          grep -q 'embed/live_stream?channel=UCwu87p766uwEyzG1p8dEMlg' frontend/player.html
           grep -q 'data-load-sportytv' frontend/live.html
           grep -q 'UCwu87p766uwEyzG1p8dEMlg' frontend/live.js
 
