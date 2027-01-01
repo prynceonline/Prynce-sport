@@ -41,7 +41,13 @@ function attachOfficialPlayerMonitor() {
         else if (event.data === states.ENDED) setOfficialStatus("BROADCAST ENDED · open SportyTV's official schedule for the next event.");
         else if (event.data === states.CUED) setOfficialStatus("VIDEO CUED · press play when the broadcaster makes it available.");
       },
-      onError: (event) => setOfficialStatus("LIVE CHANNEL UNAVAILABLE · YouTube player error " + event.data + ". The broadcaster may restrict embedding, territory or availability. Open the official match video or schedule.")
+      onError: (event) => {
+        if (event.data === 150 || event.data === 101) {
+          setOfficialStatus("EMBED BLOCKED · YouTube error " + event.data + ". This broadcast cannot play inside this embedded screen in the current test. Open SportyTV's official live channel or Android app.");
+        } else {
+          setOfficialStatus("LIVE CHANNEL UNAVAILABLE · YouTube player error " + event.data + ". Availability, territory or broadcaster settings may prevent playback. Open SportyTV's official live channel or app.");
+        }
+      }
     }
   });
 }
