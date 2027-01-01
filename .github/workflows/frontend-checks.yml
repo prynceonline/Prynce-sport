@@ -11,6 +11,9 @@ on:
       - "frontend/**"
       - ".github/workflows/frontend-checks.yml"
 
+permissions:
+  contents: read
+
 jobs:
   syntax:
     runs-on: ubuntu-latest
@@ -22,14 +25,34 @@ jobs:
       - name: Validate JavaScript syntax
         run: |
           node --check frontend/app.js
+          grep -q 'match-scoreboard' frontend/app.js
+          grep -q 'match-card-matchup' frontend/styles.css
           node --check frontend/player.js
           node --check frontend/pwa.js
-      - name: Validate PWA assets and player screen
+          node --check frontend/live.js
+          node --check frontend/service-worker.js
+          grep -q 'service-worker.js' frontend/pwa.js
+      - name: Validate PWA assets and live player screens
         run: |
           test -s frontend/index.html
+          test -s frontend/live.html
+          test -s frontend/live.css
+          test -s frontend/live.js
+          test -s frontend/artwork-credits.html
           test -s frontend/player.html
           test -s frontend/player.css
-          test -s frontend/manifest.webmanifest
-          test -s frontend/sw.js
-          grep -q 'manifest.webmanifest' frontend/index.html
-          grep -q './vendor/shaka-player.ui.js' frontend/player.html
+          test -s frontend/manifest.json
+          test -s frontend/service-worker.js
+          grep -q 'manifest.json' frontend/index.html
+          grep -q 'alt="Accra Sports Stadium in Ghana"' frontend/index.html
+          grep -q 'artwork-credits.html' frontend/index.html
+          grep -q 'static.wixstatic.com/media' frontend/index.html
+          grep -q 'static.wixstatic.com/media' frontend/live.html
+          grep -q 'shaka-player@5.4.0/dist/shaka-player.ui.js' frontend/player.html
+          ! grep -q './vendor/shaka-player.ui.js' frontend/player.html
+          grep -q 'creativecommons.org/licenses/by-sa/4.0' frontend/artwork-credits.html
+          grep -q 'width="960" height="540"' frontend/index.html
+          grep -q 'shaka-player@5.4.0/dist/shaka-player.ui.js' frontend/player.html
+          grep -q 'data-load-sportytv' frontend/live.html
+          grep -q 'UCwu87p766uwEyzG1p8dEMlg' frontend/live.js
+

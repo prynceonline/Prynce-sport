@@ -1,16 +1,20 @@
-const CACHE_NAME = "prynce-sport-shell-v1";
+const CACHE_NAME = "prynce-sport-shell-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./player.html",
   "./live.html",
+  "./artwork-credits.html",
   "./styles.css",
+  "./live.css",
   "./player.css",
   "./app.js",
+  "./live.js",
   "./player.js",
   "./config.js",
   "./pwa.js",
-  "./manifest.webmanifest",
+  "./service-worker.js",
+  "./manifest.json",
   "./icons/icon.svg"
 ];
 

@@ -8,7 +8,7 @@
   <title>PRYNCE SPORT TV — Player</title>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./player.css">
-  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shaka-player@5.4.0/dist/controls.css">
   <script defer src="https://cdn.jsdelivr.net/npm/shaka-player@5.4.0/dist/shaka-player.ui.js"></script>
@@ -17,7 +17,7 @@
 <body class="player-page">
   <header class="topbar">
     <a class="brand" href="./index.html" aria-label="PRYNCE SPORT home"><span class="brand-mark">P</span><span>PRYNCE <b>SPORT</b></span></a>
-    <nav aria-label="Main navigation"><a href="./index.html#watch">Sports TV</a><a href="./index.html#matches">Matches</a><a href="./index.html#competitions">Competitions</a></nav>
+    <nav aria-label="Main navigation"><a href="./live.html">Live TV</a><a href="./index.html#watch">Sports TV</a><a href="./index.html#matches">Matches</a><a href="./index.html#competitions">Competitions</a></nav>
     <a class="install-app player-install" href="./index.html">Install app from home screen</a>
   </header>
   <main class="player-main">
@@ -28,7 +28,7 @@
     </section>
     <section class="player-shell" aria-label="Video player">
       <div class="video-container" data-shaka-player-container>
-        <video class="video" id="sports-video" playsinline controls></video>
+        <video class="video" id="sports-video" playsinline controls preload="none"></video>
         <div class="video-placeholder" id="video-placeholder">
           <div class="placeholder-ball">⚽</div>
           <strong>YOUR SPORTS SCREEN</strong>
@@ -60,7 +60,7 @@
       </div>
       <p class="fine-print">PRYNCE SPORT does not host or rebroadcast these services. Availability, sign-in and pricing are controlled by each broadcaster and vary by country and event.</p>
     </section>
-    <a class="back-link" href="./index.html">← Back to PRYNCE SPORT</a>
+    <a class="back-link" href="./live.html">← Back to PRYNCE SPORT LIVE</a>
   </main>
   <footer><span>© <span id="year"></span> PRYNCE SPORT</span><span>Built for fans. Connected to the world.</span></footer>
   <script src="./pwa.js"></script>

@@ -63,17 +63,62 @@ function renderMatches(matches, providerName) {
   matches.forEach((match) => {
     const card = document.createElement("article");
     card.className = "match-card";
+
+    const header = document.createElement("div");
+    header.className = "match-card-header";
     const competition = document.createElement("p");
     competition.className = "match-competition";
     competition.textContent = match.competition;
-    const teams = document.createElement("h3");
-    teams.textContent = match.home + "  vs  " + match.away;
-    const detail = document.createElement("p");
-    detail.className = "match-detail";
-    const date = match.kickoff_at ? new Date(match.kickoff_at).toLocaleString() : "Kick-off time unavailable";
-    const score = match.home_score == null || match.away_score == null ? "" : " · " + match.home_score + "–" + match.away_score;
-    detail.textContent = date + " · " + match.status + score;
-    card.append(competition, teams, detail);
+    const state = document.createElement("span");
+    state.className = "match-state";
+    state.textContent = match.status === "Finished" ? "FULL TIME" : "FIXTURE";
+    header.append(competition, state);
+
+    const matchup = document.createElement("div");
+    matchup.className = "match-card-matchup";
+    const home = document.createElement("div");
+    home.className = "match-team";
+    const homeName = document.createElement("strong");
+    homeName.textContent = match.home;
+    home.append(homeName);
+
+    const scoreboard = document.createElement("div");
+    scoreboard.className = "match-scoreboard";
+    scoreboard.setAttribute("aria-label", match.home_score == null || match.away_score == null
+      ? "Match fixture"
+      : "Score " + match.home_score + " to " + match.away_score);
+    const score = document.createElement("strong");
+    score.textContent = match.home_score == null || match.away_score == null
+      ? "VS"
+      : match.home_score + " – " + match.away_score;
+    scoreboard.append(score);
+
+    const away = document.createElement("div");
+    away.className = "match-team match-team-away";
+    const awayName = document.createElement("strong");
+    awayName.textContent = match.away;
+    away.append(awayName);
+    matchup.append(home, scoreboard, away);
+
+    const footer = document.createElement("div");
+    footer.className = "match-card-footer";
+    const date = document.createElement("time");
+    date.className = "match-detail";
+    if (match.kickoff_at) {
+      const kickoff = new Date(match.kickoff_at);
+      if (!Number.isNaN(kickoff.getTime())) date.dateTime = kickoff.toISOString();
+      date.textContent = Number.isNaN(kickoff.getTime())
+        ? "Kick-off time unavailable"
+        : kickoff.toLocaleString();
+    } else {
+      date.textContent = "Kick-off time unavailable";
+    }
+    const resultState = document.createElement("span");
+    resultState.className = "match-result-state";
+    resultState.textContent = match.status;
+    footer.append(date, resultState);
+
+    card.append(header, matchup, footer);
     list.append(card);
   });
   matchArea.append(list);
