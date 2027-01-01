@@ -42,6 +42,7 @@ jobs:
           grep -q 'manifest.webmanifest' frontend/index.html
           grep -q 'Accra_Sports_Stadium' frontend/index.html
           grep -q 'artwork-credits.html' frontend/index.html
+          grep -q 'creativecommons.org/licenses/by-sa/4.0' frontend/artwork-credits.html
           grep -q 'width="960" height="540"' frontend/index.html
           grep -q './vendor/shaka-player.ui.js' frontend/player.html
           grep -q 'data-load-sportytv' frontend/live.html
