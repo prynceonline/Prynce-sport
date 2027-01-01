@@ -35,7 +35,7 @@ function attachOfficialPlayerMonitor() {
       onReady: () => setOfficialStatus("LIVE CHANNEL READY · muted autoplay requested. If it does not start, press play. Status changes to PLAYING only after confirmation."),
       onStateChange: (event) => {
         const states = window.YT.PlayerState;
-        if (event.data === states.PLAYING) setOfficialStatus("PLAYING · SportyTV official SportyTV live channel video. Use the video controls to unmute.");
+        if (event.data === states.PLAYING) setOfficialStatus("PLAYING · SportyTV official live broadcast. Use the video controls to unmute.");
         else if (event.data === states.BUFFERING) setOfficialStatus("BUFFERING · waiting for SportyTV video data.");
         else if (event.data === states.PAUSED) setOfficialStatus("PAUSED · press play to continue.");
         else if (event.data === states.ENDED) setOfficialStatus("BROADCAST ENDED · open SportyTV's official schedule for the next event.");
