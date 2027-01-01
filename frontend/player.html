@@ -12,15 +12,11 @@
 <nav aria-label="Main navigation"><a href="./live.html">Live TV</a><a href="./index.html#watch">Sports TV</a><a href="./index.html#matches">Matches</a></nav>
 <a class="install-app player-install" href="./index.html">Install app from home screen</a></header>
 <main class="player-main">
-<section class="player-heading"><p class="eyebrow">OFFICIAL MATCH BROADCAST</p><h1>AL NASSR <em>VS AL HILAL</em></h1>
-<p>Matchday spotlight: Al Nassr vs Al Hilal · Saudi Pro League · 1 January 2027 · 16:30 Ghana time. The player opens SportyTV's match-specific published video; broadcast start and territory availability are controlled by the rights holder.</p></section>
-<section class="player-shell" aria-label="Official SportyTV live player">
-<div class="video-container" style="position:relative;display:block;overflow:hidden">
-<iframe id="sportytv-live-player" title="SportyTV official live broadcast"
-src="https://www.youtube.com/embed/l-ywd4zN_YA?autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=1&amp;rel=0&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fheadless-orvvdsitnbd-prynceonline-140c.wix-site-host.com"
-style="display:block;width:100%;height:100%;min-height:240px;aspect-ratio:16/9;border:0"
-allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>
-<div class="player-status" id="official-player-status" role="status" aria-live="polite">Connecting to the official SportyTV match video. Playback begins only when the broadcaster makes the stream available.</div></section>
+<section class="cinema-player" id="cinema-player" aria-label="Full-screen live sports viewing screen">
+<div class="cinema-player-top"><div><p class="eyebrow">PRYNCE SPORT · LIVE ARENA</p><h1>AL NASSR <em>VS AL HILAL</em></h1><p class="cinema-subtitle">Official SportyTV match video · Saudi Pro League · 1 January 2027</p></div><div class="cinema-actions"><button class="tv-button tv-button-primary" id="fullscreen-player" type="button" aria-label="Enter full screen">⛶ Full screen</button><a class="tv-button tv-button-secondary" href="https://www.youtube.com/watch?v=l-ywd4zN_YA" target="_blank" rel="noopener noreferrer">Open official video ↗</a></div></div>
+<div class="cinema-screen" id="cinema-screen"><iframe id="sportytv-live-player" title="SportyTV official Al Nassr vs Al Hilal match broadcast" src="https://www.youtube.com/embed/l-ywd4zN_YA?autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=1&amp;rel=0&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fheadless-orvvdsitnbd-prynceonline-140c.wix-site-host.com" allow="autoplay; encrypted-media; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe><div class="cinema-screen-corner">OFFICIAL BROADCAST · SPORTYTV</div></div>
+<div class="cinema-player-bottom"><div class="player-status" id="official-player-status" role="status" aria-live="polite">CONNECTING · loading SportyTV's official match video. Autoplay is muted where browser policy requires it.</div><p class="cinema-hint">Press play in the video if autoplay is blocked. Use the video volume control to unmute. Full screen expands the match screen; on supported phones, landscape mode is requested.</p></div>
+</section>
 <section class="official-services"><p class="eyebrow">BROADCASTER CONTROL</p><h2>If no live event is available</h2>
 <p class="fine-print">The broadcaster controls its schedule, territory and stream availability. If no event appears, open the official schedule. PRYNCE SPORT does not fabricate streams or bypass restrictions.</p>
 <div class="official-service-grid">
