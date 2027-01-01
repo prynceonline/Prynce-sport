@@ -39,9 +39,9 @@ jobs:
           test -s frontend/artwork-credits.html
           test -s frontend/player.html
           test -s frontend/player.css
-          test -s frontend/manifest.webmanifest
+          test -s frontend/manifest.json
           test -s frontend/sw.js
-          grep -q 'manifest.webmanifest' frontend/index.html
+          grep -q 'manifest.json' frontend/index.html
           grep -q 'alt="Accra Sports Stadium in Ghana"' frontend/index.html
           grep -q 'artwork-credits.html' frontend/index.html
           grep -q 'static.wixstatic.com/media' frontend/index.html
