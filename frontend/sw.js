@@ -4,6 +4,7 @@ const APP_SHELL = [
   "./index.html",
   "./player.html",
   "./live.html",
+  "./artwork-credits.html",
   "./styles.css",
   "./live.css",
   "./player.css",
