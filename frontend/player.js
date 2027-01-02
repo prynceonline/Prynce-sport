@@ -72,17 +72,30 @@ const officialFrame=document.getElementById("official-live-frame");
 const channelSubtitle=document.getElementById("channel-subtitle");
 const SPORTY_CHANNEL_ID="UCwu87p766uwEyzG1p8dEMlg";
 const SPORTY_LIVE_EMBED="https://www.youtube-nocookie.com/embed/live_stream?channel="+SPORTY_CHANNEL_ID+"&autoplay=1&mute=1&playsinline=1&rel=0";
+function showSportyHighlights(){
+  stopHls();if(player){player.unload().catch(()=>{});}
+  if(video){video.pause();video.hidden=true;}
+  if(officialFrame){
+    officialFrame.hidden=false;
+    officialFrame.src="https://www.youtube-nocookie.com/embed/videoseries?list=UUwu87p766uwEyzG1p8dEMlg&autoplay=1&mute=1&playsinline=1&rel=0";
+  }
+  if(placeholder)placeholder.hidden=true;
+  if(channelSubtitle)channelSubtitle.textContent="SPORTYTV · OFFICIAL HIGHLIGHTS";
+  setStatus("SPORTYTV OFFICIAL HIGHLIGHTS · playlist requested in the homepage player. Playback depends on YouTube embed and regional availability.");
+  document.querySelectorAll(".channel-choice").forEach((node)=>node.classList.toggle("is-active",node.dataset.channel==="sporty-highlights"));
+}
 function showOfficialSportyTV(openOfficial=false){
   stopHls();if(player){player.unload().catch(()=>{});}
   if(video){video.pause();video.hidden=true;}
   if(officialFrame){officialFrame.hidden=true;officialFrame.removeAttribute("src");}
   if(placeholder)placeholder.hidden=false;
   if(channelSubtitle)channelSubtitle.textContent="SPORTYTV · OFFICIAL GHANA LIVE ACCESS";
-  setStatus("SPORTYTV LIVE · use the official SportyTV app or live channel. The embedded YouTube feed is region-blocked in this session, so PRYNCE SPORT will not display a broken player.");
+  setStatus("SPORTYTV LIVE · opening the broadcaster's official live destination. Embedded live playback is not available in this session.");
   document.querySelectorAll(".channel-choice").forEach((node)=>node.classList.toggle("is-active",node.dataset.channel==="sportytv"));
   if(openOfficial)window.open("https://www.youtube.com/@sportytvafrica/live","_blank","noopener,noreferrer");
 }
 document.querySelectorAll('[data-channel="sportytv"]').forEach((button)=>button.addEventListener("click",()=>showOfficialSportyTV(true)));
+document.querySelectorAll('[data-channel="sporty-highlights"]').forEach((button)=>button.addEventListener("click",showSportyHighlights));
 officialPreviewButton?.addEventListener("click",()=>showOfficialSportyTV(true));
 
 const channelSearch=document.getElementById("channel-search");
@@ -91,5 +104,5 @@ const channelChoices=[...document.querySelectorAll(".channel-choice")];
 const channelEmpty=document.createElement("p");channelEmpty.className="channel-filter-empty";channelEmpty.textContent="No broadcaster matches that search. Try another channel name.";channelEmpty.setAttribute("role","status");
 document.querySelector(".channel-switcher-grid")?.after(channelEmpty);
 channelSearch?.addEventListener("input",()=>{const query=channelSearch.value.trim().toLocaleLowerCase();let visible=0;channelChoices.forEach((choice)=>{const match=choice.textContent.toLocaleLowerCase().includes(query);choice.hidden=!match;if(match)visible++;});channelEmpty.classList.toggle("is-visible",visible===0);if(channelFilterStatus)channelFilterStatus.textContent=visible+" of "+channelChoices.length+" official destinations shown. "+(query?"Search results are filtered locally.":"SportyTV is the first destination.");});
-const source=new URLSearchParams(window.location.search).get("src");if(source&&isHttpUrl(source)){if(officialFrame)officialFrame.hidden=true;if(video)video.hidden=false;urlInput.value=source;loadStream(source);}else{showOfficialSportyTV(false);}
+const source=new URLSearchParams(window.location.search).get("src");if(source&&isHttpUrl(source)){if(officialFrame)officialFrame.hidden=true;if(video)video.hidden=false;urlInput.value=source;loadStream(source);}else{showSportyHighlights();}
 const year=document.getElementById("year");if(year)year.textContent=String(new Date().getFullYear());
