@@ -39,27 +39,33 @@ function renderHomeMatchPreview(matches) {
   const state = document.getElementById("home-match-status");
   if (!root) return;
   root.replaceChildren();
-  const valid = (Array.isArray(matches) ? matches : [])
-    .filter((match) => match.home && match.away && match.status === "Live")
+  const now = Date.now();
+  const usable = (Array.isArray(matches) ? matches : []).filter((match) => match.home && match.away);
+  const live = usable.filter((match) => match.status === "Live")
     .sort((a, b) => String(a.competition || "").localeCompare(String(b.competition || "")));
-  if (!valid.length) {
-    if (state) state.textContent = "NO VERIFIED LIVE MATCHES";
+  const upcoming = usable.filter((match) => match.status !== "Live" && match.status !== "Finished" &&
+    match.kickoff_at && !Number.isNaN(new Date(match.kickoff_at).getTime()) && new Date(match.kickoff_at).getTime() >= now)
+    .sort((a, b) => new Date(a.kickoff_at).getTime() - new Date(b.kickoff_at).getTime());
+  const featured = [...live, ...upcoming].slice(0, 6);
+  if (!featured.length) {
+    if (state) state.textContent = "NO LIVE OR UPCOMING MATCHES IN THIS FEED";
     const empty = document.createElement("p");
     empty.className = "home-match-empty";
-    empty.textContent = "No provider-confirmed live matches are available right now. The live TV player remains ready above; upcoming fixtures and finished results are intentionally hidden here.";
+    empty.textContent = "No provider-confirmed live games or upcoming fixtures are available in this competition feed right now. Highlights remain available in the player above.";
     root.append(empty);
     return;
   }
-  if (state) state.textContent = valid.length + (valid.length === 1 ? " LIVE MATCH" : " LIVE MATCHES");
-  valid.slice(0, 6).forEach((match) => {
+  if (state) state.textContent = live.length ? live.length + " LIVE NOW" + (upcoming.length ? " · " + Math.min(upcoming.length, Math.max(0, 6 - live.length)) + " UPCOMING" : "") : "UPCOMING FIXTURES · NOT LIVE YET";
+  featured.forEach((match) => {
+    const isLive = match.status === "Live";
     const card = document.createElement("article");
     card.className = "home-match-card";
     const competition = document.createElement("p");
     competition.className = "home-match-competition";
-    competition.textContent = match.competition || "Live football";
+    competition.textContent = match.competition || "Football";
     const status = document.createElement("span");
-    status.className = "home-match-state is-live";
-    status.textContent = "● LIVE NOW";
+    status.className = "home-match-state" + (isLive ? " is-live" : "");
+    status.textContent = isLive ? "● LIVE NOW" : "UPCOMING · NOT LIVE";
     const artwork = document.createElement("div");
     artwork.className = "home-match-art";
     const addCrest = (url, name) => {
@@ -89,25 +95,23 @@ function renderHomeMatchPreview(matches) {
     const home = document.createElement("b");
     home.textContent = match.home;
     const score = document.createElement("strong");
-    score.textContent = match.home_score != null && match.away_score != null
-      ? match.home_score + " – " + match.away_score : "LIVE";
+    score.textContent = isLive && match.home_score != null && match.away_score != null ? match.home_score + " – " + match.away_score : "VS";
     const away = document.createElement("b");
     away.textContent = match.away;
     matchup.append(home, score, away);
     const time = document.createElement("small");
     time.className = "home-match-time";
-    time.textContent = "Live status supplied by the match data provider";
+    time.textContent = isLive ? "Live status supplied by the match data provider" : "Kick-off · " + new Date(match.kickoff_at).toLocaleString(undefined, { weekday:"short", day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" }) + " · Broadcast availability varies by rights-holder";
     const play = document.createElement("button");
     play.type = "button";
     play.className = "home-match-play";
-    play.textContent = "OPEN LIVE TV PLAYER ▶";
-    play.setAttribute("aria-label", "Open the live sports TV player for " + match.home + " versus " + match.away);
+    play.textContent = isLive ? "OPEN LIVE TV PLAYER ▶" : "OPEN SPORTYTV CHANNEL ▶";
+    play.setAttribute("aria-label", "Open the homepage sports TV player for " + match.home + " versus " + match.away);
     play.addEventListener("click", () => window.dispatchEvent(new CustomEvent("prynce:play-live-match", { detail: { home: match.home, away: match.away, competition: match.competition } })));
     card.append(competition, status, artwork, matchup, time, play);
     root.append(card);
   });
 }
-
 function showMessage(title, message, statusText) {
   renderHomeMatchPreview([]);
   if (!matchArea) return;
