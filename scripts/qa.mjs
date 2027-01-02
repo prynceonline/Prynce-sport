@@ -141,7 +141,7 @@ assert.ok(home.includes("require the relevant active subscription") && home.incl
 assert.ok(styles.includes(".home-watch-poster") && styles.includes(".home-watch-poster-copy>button:focus-visible") && styles.includes("@media(max-width:640px){.home-watch-poster-copy"), "live preview poster must be responsive and keyboard accessible");
 assert.ok(home.includes('const maxChannel="UCj46FV4TFrJncXCshjBbg3w"'), "homepage must use the verified MAX TV GHANA YouTube channel ID");
 assert.ok(home.includes('const maxSportsPlaylist="PLyLZF1xlLyAGrWYMAJbDjUnGO26TGDOjN"'), "homepage must use the official MAX TV GHANA Max Sports playlist");
-assert.ok(home.includes('maxsports:{src:youtube("videoseries?list="+maxSportsPlaylist)'), "Max Sports highlights must play inside the homepage player");
+assert.ok(home.includes('const maxSportsVideo="tAVzcXVQ-tA"') && home.includes('maxsports:{src:youtube(maxSportsVideo)'), "Max Sports mode must start with a verified official football match highlight, not the mixed channel playlist");
 assert.ok(home.includes('function fallbackToMaxSports(reason)') && home.includes('fallbackToMaxSports("No active Max TV live broadcast started in the player.")'), "Max TV live must automatically fall back to Max Sports highlights when no live broadcast starts");
 assert.ok(home.includes('MAX SPORTS HIGHLIGHTS · PLAYING'), "Max Sports must only show playing after the official player reports playback");
 assert.ok(home.includes('data-home-mode="maxsports"'), "Max Sports must be selectable without navigating away from the homepage");
