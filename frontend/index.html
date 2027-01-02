@@ -333,7 +333,7 @@
  }
  function showPoster(message){
   frame.hidden=true;poster.hidden=false;
-  setStatus("PLAYER NEEDS ANOTHER SOURCE",message);
+  setStatus("PREVIEW UNAVAILABLE · OFFICIAL LINKS BELOW",message+" Video playback is not confirmed until the player reports that it is playing.");
  }
  function loadFeed(mode){
   const feed=feeds[mode];if(!feed)return;
@@ -392,6 +392,7 @@
  tabs.forEach(tab=>tab.addEventListener("click",()=>loadFeed(tab.dataset.homeMode)));
  frame.addEventListener("load",()=>{
   if(currentMode==="maxtv")setStatus("MAX TV · PAGE LOADED","Max TV’s official page loaded in the homepage frame. The broadcaster controls the stream; page load alone does not confirm video playback.");
+  else if(window.YT&&window.YT.Player)attachYoutubePlayer();
  });
  frame.addEventListener("error",()=>{
   if(currentMode==="live")fallbackToHighlights("The official SportyTV live page could not load.");
