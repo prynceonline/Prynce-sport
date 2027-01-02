@@ -58,7 +58,7 @@ async function loadStream(value){
 }
 form?.addEventListener("submit",(event)=>{event.preventDefault();loadStream(urlInput.value);});
 stopButton?.addEventListener("click",async()=>{stopHls();if(player)await player.unload();if(video){video.pause();video.removeAttribute("src");video.load();}placeholder.hidden=false;setStatus("PLAYBACK STOPPED · choose another authorised match feed.");});
-video?.addEventListener("playing",()=>setStatus("PLAYING · video playback confirmed."));
+video?.addEventListener("playing",()=>{if(placeholder)placeholder.hidden=true;setStatus("PLAYING · video playback confirmed.");});
 video?.addEventListener("waiting",()=>setStatus("BUFFERING · waiting for broadcaster video data."));
 video?.addEventListener("pause",()=>{if(!video.ended&&video.currentTime>0)setStatus("PAUSED · press play to continue.");});
 video?.addEventListener("ended",()=>setStatus("PLAYBACK ENDED · return to the match guide for another fixture."));
