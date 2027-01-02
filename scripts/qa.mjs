@@ -143,7 +143,7 @@ assert.ok(home.includes('href="https://www.dstv.com/en-gh/news/151987/new-dstv-p
 assert.ok(home.includes("require the relevant active subscription") && home.includes("do not unlock paid channels"), "premium channel access must disclose account and rights restrictions");
 assert.ok(styles.includes(".home-watch-poster") && styles.includes(".home-watch-poster-copy>button:focus-visible") && styles.includes("@media(max-width:640px){.home-watch-poster-copy"), "live preview poster must be responsive and keyboard accessible");
 assert.ok(home.includes('const maxChannel="UCj46FV4TFrJncXCshjBbg3w"'), "homepage must use the verified MAX TV GHANA YouTube channel ID");
-assert.ok(home.includes('const tv3Channel="UC9VSDs4ZXo3sjOoPkmW2iRQ"') && home.includes('tv3:{src:youtube("live_stream?channel="+tv3Channel)'), "homepage must embed the official TV3 Ghana channel live endpoint in the shared player");
+assert.ok(home.includes('const tv3Channel="UC9VSDs4ZXo3sjOoPkmW2iRQ"') && home.includes('tv3:{src:"https://3news.com/live/tv3",officialPage:true'), "homepage must load the official TV3 Ghana live page in the shared player");
 assert.ok(home.includes('data-home-mode="tv3"') && home.includes("TV3 GHANA LIVE · PLAYING"), "TV3 Ghana must be selectable on the homepage and only show playing after YouTube confirms playback");
 assert.ok(home.includes('href="https://3news.com/live/tv3"'), "homepage must retain the official TV3 live page as fallback");
 assert.ok(home.includes('tv3:{src:"https://3news.com/live/tv3",officialPage:true'), "TV3 official live page must load inside the shared homepage player");
