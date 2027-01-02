@@ -1,6 +1,7 @@
 "use strict";
 
-document.getElementById("year")?.textContent = String(new Date().getFullYear());
+const yearNode = document.getElementById("year");
+if (yearNode) yearNode.textContent = String(new Date().getFullYear());
 
 const sportFilter = document.getElementById("sport");
 const regionFilter = document.getElementById("region");
@@ -500,6 +501,14 @@ matchViewButtons.forEach((button) => button.addEventListener("click", () => {
   matchViewButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
   renderMatches(filterMatches(loadedMatches), endpoint ? "Configured provider" : "OpenLigaDB");
 }));
+window.addEventListener("prynce:refresh-matches", () => {
+  try {
+    sessionStorage.removeItem("prynce-sport-leagues-" + season);
+    availableLeagues.forEach((league) => sessionStorage.removeItem("prynce-sport-matches-" + league.leagueShortcut + "-" + league.leagueSeason));
+  } catch (_) {}
+  availableLeagues = [];
+  loadMatches();
+});
 refreshButton?.addEventListener("click", () => {
   try {
     sessionStorage.removeItem("prynce-sport-leagues-" + season);
