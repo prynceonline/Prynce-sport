@@ -28,5 +28,6 @@ jobs:
         run: |
           node --check frontend/app.js
           node --check frontend/player.js
+          node --check frontend/live.js
       - name: Validate homepage, cinema and match cards
         run: node scripts/qa.mjs

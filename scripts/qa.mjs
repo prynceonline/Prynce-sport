@@ -2,14 +2,16 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
-const [home, styles, player, playerCss, playerJs, appJs, credits] = await Promise.all([
+const [home, styles, player, playerCss, playerJs, appJs, credits, liveHtml, liveJs] = await Promise.all([
   read("frontend/index.html"),
   read("frontend/styles.css"),
   read("frontend/player.html"),
   read("frontend/player.css"),
   read("frontend/player.js"),
   read("frontend/app.js"),
-  read("frontend/artwork-credits.html")
+  read("frontend/artwork-credits.html"),
+  read("frontend/live.html"),
+  read("frontend/live.js")
 ]);
 const count = (source, pattern) => (source.match(pattern) || []).length;
 const uniqueIds = (html) => {
@@ -81,4 +83,13 @@ assert.equal(count(player, /class="fan-access-dock"/g), 1, "big-screen page must
 assert.ok(player.includes('aria-current="page"') && player.includes('>Big screen</b>'), "big-screen dock must identify the current destination");
 assert.ok(styles.includes(".fan-access-dock{") && styles.includes("position:fixed") && styles.includes("env(safe-area-inset-bottom)"), "quick-access dock must remain reachable on small phones and respect safe areas");
 assert.ok(styles.includes(".fan-access-dock a:focus-visible") && styles.includes("@media(max-width:360px)"), "quick-access dock must be remote/keyboard focusable and fit narrow phones");
-console.log("PRYNCE SPORT QA PASS — 53 assertions");
+assert.ok(home.includes('href="./live.html?play=sportytv#watch-title"') && home.includes("PLAY SPORTYTV LIVE"), "homepage hero must expose a one-tap official PLAY action");
+assert.ok(home.includes('aria-label="Watch sports: play SportyTV official live channel"') && home.includes("<b>Play SportyTV</b>"), "first quick-start card must make the one-tap play action child-simple");
+assert.ok(liveJs.includes('get("play")') && liveJs.includes('launchAction === "sportytv"') && liveJs.includes("loadSportyTV();"), "explicit homepage play intent must load the official SportyTV embed only when requested");
+assert.equal(count(liveHtml, /class="fan-access-dock"/g), 1, "live channel page must include the persistent quick-access dock");
+assert.ok(liveHtml.includes('href="./live.html" aria-current="page"') && liveHtml.includes(">Watch</b>"), "live page dock must identify Watch as the current destination");
+assert.ok(liveHtml.includes("styles.css?v=20270102-psl-phase3-one-tap"), "live page must request the current quick-access stylesheet");
+assert.ok(liveHtml.includes('id="watch-title"') && liveHtml.includes('id="sportytv-frame"'), "one-tap route must target the real live player and official iframe");
+assert.ok(player.includes('aria-label="PLAY SPORTYTV LIVE · OFFICIAL CHANNEL"') && player.includes("<small>Free · selected live events · tap to play</small>") && player.includes(">PLAY ▶</span>"), "big-screen SportyTV card must show an unmistakable PLAY action");
+assert.ok(playerCss.includes('.channel-choice[data-channel="sportytv"] .channel-card-arrow') && playerCss.includes("background:#fff;color:#241333"), "SportyTV PLAY action must remain visually distinct on the big-screen card");
+console.log("PRYNCE SPORT QA PASS — 62 assertions");
