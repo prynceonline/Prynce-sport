@@ -42,7 +42,7 @@ test.describe("PRYNCE SPORT homepage", () => {
     await search.fill("SportyTV");
     await expect(page.locator(".broadcast-card:visible")).toHaveCount(2);
     await search.fill("");
-    await expect(page.locator(".sport-launch-card:visible")).toHaveCount(4);
+    await expect(page.locator(".sport-launch-card:visible")).toHaveCount(5);
     await expect(page.locator(".global-sport-card:visible")).toHaveCount(4);
   });
 
@@ -163,7 +163,7 @@ test.describe("PRYNCE SPORT homepage", () => {
   });
 
 
-  test("shows three simple, large routes to watch, find fixtures and open the big screen", async ({ page }) => {
+  test("shows four simple, large routes to play, find fixtures, watch again and open the big screen", async ({ page }) => {
     await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
     await page.goto("/");
     const quick = page.locator("#quick-start");
@@ -171,7 +171,7 @@ test.describe("PRYNCE SPORT homepage", () => {
     await expect(quick.getByRole("link", { name: /Watch sports/ })).toHaveAttribute("href", "./live.html?play=sportytv#watch-title");
     await expect(quick.getByRole("link", { name: /Find a match/ })).toHaveAttribute("href", "#matches");
     await expect(quick.getByRole("link", { name: /Big screen/ })).toHaveAttribute("href", "./player.html");
-    await expect(quick.locator(".fan-quick-card")).toHaveCount(3);
+    await expect(quick.locator(".fan-quick-card")).toHaveCount(4);
   });
 
   test("one homepage PLAY tap loads the official SportyTV channel and keeps Watch navigation visible", async ({ page }) => {
