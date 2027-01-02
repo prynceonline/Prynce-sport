@@ -26,14 +26,14 @@ assert.equal(count(home, /class="sport-launch-image"/g), 5, "all sport cards mus
 assert.ok(home.includes("upload.wikimedia.org/") && !home.includes("thumb.wikimedia.org/"), "homepage sport photography must use the working Wikimedia upload host, not the broken thumb host");
 assert.ok(home.includes("All_Blacks_vs_Argentina_-_10_August_2024.jpg"), "more-sports card must use real rugby match photography");
 assert.ok(!home.includes("Special:FilePath"), "homepage must not rely on redirect-style Commons file paths");
-assert.ok(home.includes("app.js?v=20270102-pss-home-replay-1"), "homepage must cache-bust the matchday control room renderer");
+assert.ok(home.includes("app.js?v=20270102-pss-watch-first-1"), "homepage must cache-bust the matchday control room renderer");
 assert.ok(home.includes('id="fixture-spotlight"'), "homepage must include the image-led fixture spotlight card");
 assert.ok(home.includes('id="quick-start"'), "homepage must include the simple fan quick-start section");
 assert.ok(home.includes('href="./live.html"'), "quick-start must link to official sports destinations");
 assert.ok(home.includes('href="./player.html"'), "quick-start must link to the big-screen player");
 assert.ok(appJs.includes("function renderFixtureSpotlight"), "fixture spotlight must render from source-backed match data");
 assert.ok(appJs.includes("Official watch availability varies"), "fixture spotlight must disclose broadcaster availability");
-assert.ok(home.includes("styles.css?v=20270102-pss-home-replay-1"), "homepage must cache-bust the matchday dashboard styling");
+assert.ok(home.includes("styles.css?v=20270102-pss-sportytv-live-home-7"), "homepage must cache-bust the matchday dashboard styling");
 assert.ok(home.includes("MATCHDAY CONTROL ROOM") && home.includes("id=\"match-count\"") && home.includes("data-match-view=\"finished\""), "homepage must include source-backed matchday summary and fixture filters");
 assert.ok(appJs.includes("currentDate.getMonth() < 6") && appJs.includes("sportId") && appJs.includes("isTestEntry"), "competition discovery must resolve the current football season and exclude non-football/test records");
 assert.ok(appJs.includes("updateMatchSummary") && appJs.includes("matchIsFinished") && appJs.includes("refreshButton?.addEventListener") && home.includes("Refresh fixtures"), "matchday dashboard must derive counts from returned match data and expose refresh");
