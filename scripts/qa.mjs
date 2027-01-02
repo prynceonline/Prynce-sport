@@ -28,7 +28,7 @@ assert.ok(home.includes("home-live-matches") && home.indexOf("home-tv-switch") <
 assert.ok(!home.includes("fan-access-dock") && !home.includes("sports-footer"), "homepage must not show navigation dock or decorative footer");
 assert.ok(!home.includes("home-premium-sports") && !home.includes("home-watch-actions"), "homepage must not show promotional directories");
 assert.equal(count(home, /<section\b/g), 2, "homepage must contain only the player and live-games sections");
-assert.ok(app.includes('match.status === "Live"'), "homepage must only show provider-confirmed live games");
+assert.ok(app.includes('match.status === "Live"') && app.includes('match.status !== "Finished"') && app.includes("UPCOMING · NOT LIVE"), "homepage must separate provider-confirmed live games from verified upcoming fixtures");
 assert.ok(app.includes("teamIconUrl") && app.includes("home-team-art"), "live match cards must use provider-supplied team crests");
 assert.ok(app.includes("liveLeagueSet = availableLeagues.slice(0, 24)"), "homepage must query multiple football competitions");
 assert.ok(app.includes("Promise.allSettled"), "failed competition feeds must not prevent other live feeds loading");
