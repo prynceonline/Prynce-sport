@@ -1,6 +1,6 @@
 "use strict";
 
-document.getElementById("year").textContent = String(new Date().getFullYear());
+document.getElementById("year")?.textContent = String(new Date().getFullYear());
 
 const sportFilter = document.getElementById("sport");
 const regionFilter = document.getElementById("region");
@@ -23,7 +23,7 @@ let availableLeagues = [];
 let loadedMatches = [];
 
 function setStatus(message) {
-  statusNode.lastChild.textContent = " " + message;
+  if (statusNode?.lastChild) statusNode.lastChild.textContent = " " + message;
 }
 
 function updateMatchSummary(matches) {
@@ -109,6 +109,7 @@ function renderHomeMatchPreview(matches) {
 
 function showMessage(title, message, statusText) {
   renderHomeMatchPreview([]);
+  if (!matchArea) return;
   matchArea.replaceChildren();
   const heading = document.createElement("h3");
   heading.textContent = title;
@@ -195,8 +196,9 @@ function renderFixtureSpotlight(matches) {
 }
 
 function renderMatches(matches, providerName) {
-  matchArea.replaceChildren();
   renderHomeMatchPreview(matches);
+  if (!matchArea) return;
+  matchArea.replaceChildren();
   updateMatchSummary(matches);
   renderFixtureSpotlight(matches);
   renderMatchRecaps(loadedMatches);
@@ -360,9 +362,9 @@ function renderMatchRecaps(matches) {
 }
 
 function filterMatches(matches) {
-  const selectedSport = sportFilter.value;
-  const selectedRegion = regionFilter.value;
-  const selectedCompetition = competitionFilter.value;
+  const selectedSport = sportFilter?.value || "all";
+  const selectedRegion = regionFilter?.value || "all";
+  const selectedCompetition = competitionFilter?.value || "all";
   const now = Date.now();
   const from = now - 30 * 24 * 60 * 60 * 1000;
   const to = now + 7 * 24 * 60 * 60 * 1000;
@@ -411,6 +413,7 @@ async function discoverLeagues() {
 }
 
 function populateCompetitionFilter(leagues) {
+  if (!competitionFilter) return;
   const previous = competitionFilter.value;
   competitionFilter.replaceChildren();
   const all = document.createElement("option");
@@ -442,22 +445,33 @@ async function loadSelectedLeague() {
     renderMatches(filterMatches(loadedMatches), "Configured provider");
     return;
   }
+  if (!competitionFilter) {
+    const liveLeagueSet = availableLeagues.slice(0, 24);
+    const results = await Promise.allSettled(liveLeagueSet.map(async (league) => {
+      const url = "https://api.openligadb.de/getmatchdata/" + encodeURIComponent(league.leagueShortcut) + "/" + league.leagueSeason;
+      const payload = await fetchJson(url);
+      if (!Array.isArray(payload)) throw new Error("Invalid match response for " + league.leagueName);
+      return payload.map((match) => normaliseMatch(match, league));
+    }));
+    loadedMatches = results.filter((result) => result.status === "fulfilled").flatMap((result) => result.value);
+    renderMatches(filterMatches(loadedMatches), "OpenLigaDB · multi-competition");
+    return;
+  }
   const shortcut = competitionFilter.value;
   const league = availableLeagues.find((item) => item.leagueShortcut === shortcut);
   if (!league) {
-    showMessage("Choose a competition", "Select a competition from the directory to load its fixtures.", "Directory ready");
+    showMessage("Live match feed unavailable", "The provider has not returned a competition feed. The app will not invent matches.", "Directory ready");
     return;
   }
   const cacheKey = "prynce-sport-matches-" + shortcut + "-" + league.leagueSeason;
   let rawMatches;
   try {
     const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
-    if (cached && Date.now() - cached.savedAt < MATCH_CACHE_TTL_MS && Array.isArray(cached.matches)) {
-      rawMatches = cached.matches;
-    }
+    if (cached && Date.now() - cached.savedAt < MATCH_CACHE_TTL_MS && Array.isArray(cached.matches)) rawMatches = cached.matches;
   } catch (_) {}
   if (!rawMatches) {
-    rawMatches = await fetchJson(`https://api.openligadb.de/getmatchdata/${encodeURIComponent(shortcut)}/${league.leagueSeason}`);
+    const url = "https://api.openligadb.de/getmatchdata/" + encodeURIComponent(shortcut) + "/" + league.leagueSeason;
+    rawMatches = await fetchJson(url);
     if (!Array.isArray(rawMatches)) throw new Error("Fixture feed returned an unexpected response");
     try { sessionStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), matches: rawMatches })); } catch (_) {}
   }
@@ -495,7 +509,7 @@ refreshButton?.addEventListener("click", () => {
   loadMatches();
 });
 
-[ sportFilter, regionFilter, competitionFilter ].forEach((filter) => filter.addEventListener("change", loadMatches));
+[ sportFilter, regionFilter, competitionFilter ].filter(Boolean).forEach((filter) => filter.addEventListener("change", loadMatches));
 loadMatches();
 
 // Keep homepage scores current without repeatedly polling while the app is in the background.
