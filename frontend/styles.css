@@ -649,3 +649,9 @@ body.sports-home{color-scheme:light;background:#f5f5f7;color:#17171d}
  .home-match-cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,82%);grid-template-columns:none;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
  .home-match-card{scroll-snap-align:start}
 }
+
+/* Player-first home: match scores sit immediately below the video, with no internal navigation bar. */
+.sports-home .topbar nav,.sports-home .topbar .header-watch-link{display:none!important}
+.sports-home .home-watch-now{scroll-margin-top:0}
+.sports-home .home-live-matches{margin-top:12px}
+.sports-home .home-watch-actions .home-watch-action-gpl{border-color:#9c78d0}
