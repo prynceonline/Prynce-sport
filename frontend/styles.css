@@ -466,3 +466,49 @@ body.sports-home{color-scheme:light;background:#f5f5f7;color:#17171d}
 .match-recap-link:hover{text-decoration:underline}
 @media(max-width:900px){.recap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.recap-library{padding:40px 14px 46px}.recap-library-heading{align-items:start;flex-direction:column;gap:8px}.recap-grid{grid-template-columns:1fr;gap:10px}.recap-card{padding:15px}.recap-matchup{min-height:54px}}
+
+
+/* PSL Phase 6 — creator LIVE hand-off and official TikTok highlight player. */
+.creator-live-hub{padding:58px clamp(16px,5vw,76px) 60px;background:#f5f5f7;color:#17171d}
+.creator-live-heading{max-width:1220px;margin:0 auto 22px;display:flex;align-items:end;justify-content:space-between;gap:18px}
+.creator-live-heading .eyebrow{color:#7040b5;font-size:.72rem;font-weight:900;letter-spacing:.14em}
+.creator-live-heading h2{margin:0;font-size:clamp(1.8rem,4vw,3.2rem);line-height:1.05;letter-spacing:-.055em}
+.creator-live-heading h2 em{font-style:normal;color:#7040b5}
+.creator-live-heading p:not(.eyebrow){max-width:680px;color:#696775;line-height:1.6}
+.creator-live-badge{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;padding:9px 12px;border:1px solid #e5dced;border-radius:999px;background:#fff;color:#5c4672;font-size:.66rem;font-weight:900;letter-spacing:.1em}
+.creator-live-badge i{width:8px;height:8px;border-radius:50%;background:#8b55ed}
+.creator-live-grid{max-width:1220px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:15px}
+.creator-live-card,.creator-highlight-card{min-width:0;overflow:hidden;border:1px solid #e6e1eb;border-radius:19px;background:#fff;box-shadow:0 12px 32px #21132f0b}
+.creator-live-art{height:190px;position:relative;overflow:hidden;background:#1a1026}
+.creator-live-art img{width:100%;height:100%;object-fit:cover;display:block}
+.creator-live-art-shade{position:absolute;inset:0;background:linear-gradient(90deg,#130c1bd9,#130c1b20)}
+.creator-live-art-tag{position:absolute;left:18px;bottom:17px;padding:8px 11px;border-radius:8px;background:#19101f;color:#fff;font-size:.7rem;font-weight:950;letter-spacing:.1em}
+.creator-live-card-copy{padding:22px}
+.creator-live-label{margin:0 0 9px;color:#7040b5;font-size:.68rem;font-weight:950;letter-spacing:.1em}
+.creator-live-card h3,.creator-highlight-card h3{margin:0 0 9px;font-size:1.35rem;letter-spacing:-.035em}
+.creator-live-card-copy>p:not(.creator-live-label),.creator-highlight-card>p{color:#696775;font-size:.88rem;line-height:1.6}
+.creator-live-field{display:block;margin:15px 0 7px;color:#393344;font-size:.75rem;font-weight:850}
+.creator-live-input-row{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border:1px solid #dcd5e5;border-radius:12px;background:#faf9fc}
+.creator-live-input-row>span{color:#7040b5;font-weight:900}
+.creator-live-input-row input,.creator-highlight-url{width:100%;min-width:0;min-height:43px;border:0;outline:0;background:transparent;color:#17171d;font:inherit}
+.creator-live-input-row button,.creator-highlight-save{min-height:44px;padding:0 15px;border:0;border-radius:9px;background:#7040b5;color:#fff;font-weight:900;white-space:nowrap;cursor:pointer}
+.creator-live-status{min-height:36px;margin:10px 0 0;color:#706a78;font-size:.73rem;line-height:1.5}
+.creator-live-discover{display:inline-flex;margin-top:8px;color:#7040b5;font-size:.8rem;font-weight:900;text-decoration:none}
+.creator-highlight-card{padding:22px}
+.creator-highlight-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.creator-highlight-top .creator-live-label{margin:0}
+.creator-highlight-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#f1eafa;color:#7040b5;font-weight:900}
+.creator-highlight-url{min-height:47px;padding:0 12px;border:1px solid #dcd5e5;border-radius:11px;background:#faf9fc;font-size:.83rem}
+.creator-autoplay-option{display:flex;align-items:flex-start;gap:10px;margin:15px 0;padding:12px;border-radius:12px;background:#f7f4fa;cursor:pointer}
+.creator-autoplay-option input{width:19px;height:19px;flex:0 0 auto;accent-color:#7040b5}
+.creator-autoplay-option b,.creator-autoplay-option small{display:block}
+.creator-autoplay-option b{font-size:.77rem}
+.creator-autoplay-option small{margin-top:4px;color:#77717f;font-size:.68rem;line-height:1.4}
+.creator-highlight-save{width:100%;min-height:47px}
+.creator-highlight-player{margin-top:15px;overflow:hidden;border-radius:13px;background:#100a18;aspect-ratio:9/16;max-height:540px}
+.creator-highlight-player iframe{display:block;width:100%;height:100%;min-height:430px;border:0}
+.creator-highlight-player[hidden]{display:none}
+.creator-live-rights{max-width:1220px;margin:16px auto 0;color:#77717f;font-size:.74rem;line-height:1.6}
+.creator-live-hub button:focus-visible,.creator-live-hub input:focus-visible,.creator-live-hub a:focus-visible{outline:3px solid #b85caa;outline-offset:3px}
+@media(max-width:800px){.creator-live-grid{grid-template-columns:1fr}.creator-live-heading{align-items:start;flex-direction:column}.creator-live-art{height:165px}}
+@media(max-width:560px){.creator-live-hub{padding:40px 14px 46px}.creator-live-card-copy,.creator-highlight-card{padding:17px}.creator-live-input-row button{padding:0 11px;font-size:.76rem}.creator-highlight-player iframe{min-height:390px}}
