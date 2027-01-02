@@ -22,8 +22,8 @@ assert.equal(count(home, /class="sport-launch-image"/g), 4, "all sport cards mus
 assert.ok(home.includes("thumb.wikimedia.org/"), "homepage artwork must use direct optimised Wikimedia thumbnails");
 assert.ok(home.includes("All_Blacks_vs_Argentina_-_10_August_2024.jpg"), "more-sports card must use real rugby match photography");
 assert.ok(!home.includes("Special:FilePath"), "homepage must not rely on redirect-style Commons file paths");
-assert.ok(home.includes("app.js?v=20270102-pss-matchday-control-room"), "homepage must cache-bust the matchday control room renderer");
-assert.ok(home.includes("styles.css?v=20270102-pss-matchday-control-room"), "homepage must cache-bust the matchday dashboard styling");
+assert.ok(home.includes("app.js?v=20270102-pss-discovery-search"), "homepage must cache-bust the matchday control room renderer");
+assert.ok(home.includes("styles.css?v=20270102-pss-discovery-search"), "homepage must cache-bust the matchday dashboard styling");
 assert.ok(home.includes("MATCHDAY CONTROL ROOM") && home.includes("id=\"match-count\"") && home.includes("data-match-view=\"finished\""), "homepage must include source-backed matchday summary and fixture filters");
 assert.ok(appJs.includes("currentDate.getMonth() < 6") && appJs.includes("sportId") && appJs.includes("isTestEntry"), "competition discovery must resolve the current football season and exclude non-football/test records");
 assert.ok(appJs.includes("updateMatchSummary") && appJs.includes("matchIsFinished") && appJs.includes("refreshButton?.addEventListener") && home.includes("Refresh fixtures"), "matchday dashboard must derive counts from returned match data and expose refresh");
@@ -45,7 +45,7 @@ assert.equal(count(player, /<article class="provider-card(?: provider-featured)?
 assert.ok(player.includes('role="group" aria-label="Official sports broadcaster choices"'), "broadcaster grid must be labelled for assistive technology");
 assert.ok(player.includes('preload="none"'), "video must not preload before user action");
 assert.ok(player.includes("player.js?v=20270102-pss-channel-filters"), "cinema script must cache-bust channel filters");
-assert.ok(player.includes("styles.css?v=20270102-pss-matchday-control-room") && player.includes("player.css?v=20270102-pss-channel-filters"), "big-screen pages must cache-bust the updated global and player stylesheets");
+assert.ok(player.includes("styles.css?v=20270102-pss-discovery-search") && player.includes("player.css?v=20270102-pss-channel-filters"), "big-screen pages must cache-bust the updated global and player stylesheets");
 assert.equal(count(player, /data-category="(?:football|multi)"/g), 10, "all ten official broadcaster cards must have a discovery category");
 assert.ok(player.includes("data-channel-filter=\"football\"") && player.includes("data-channel-filter=\"multi\"") && playerJs.includes("applyChannelFilters"), "big-screen destination filters must combine with local search");
 assert.ok(playerCss.includes(".arena-shortcuts-grid>a:focus-visible") && playerCss.includes("@media(max-width:560px)"), "big-screen destination cards must support TV focus and mobile layouts");
