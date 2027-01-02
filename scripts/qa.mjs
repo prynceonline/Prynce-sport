@@ -159,4 +159,9 @@ assert.ok(home.includes('MAX TV GHANA · PLAYING') && home.includes('MAX TV live
 assert.ok(home.includes('currentMode==="maxtv"?"MAX TV GHANA · TAP PLAY"'), "Max TV autoplay-blocked state must instruct viewers to tap play in the same player");
 assert.ok(appJs.includes("const MATCH_CACHE_TTL_MS = 45 * 1000") && appJs.includes("window.setInterval(() =>") && appJs.includes("document.visibilityState === \"visible\""), "live match scores must refresh automatically every minute only while the page is visible");
 assert.ok(appJs.includes("const recentFinished = valid.filter") && appJs.includes("kickoff(match) <= now + 7 * 24 * 60 * 60 * 1000"), "homepage match cards must prioritise live matches, upcoming seven-day fixtures and recent results over stale season history");
+assert.ok(home.includes('id="ghana-tv"') && home.includes('id="ghana-tv-title"'), "homepage must include the Ghanaian TV directory");
+assert.ok(home.includes("3news.com/live/tv3") && home.includes("youtube.com/@adomtvgh/live") && home.includes("multitvworld.com/joynews"), "Ghana TV directory must list official broadcaster destinations");
+assert.ok(home.includes("youtube.com/@JoyPrimeTV/live") && home.includes("youtube.com/@utvghanaonline/live") && home.includes("max.com.gh/tv"), "Ghana TV directory must include verified official public channel destinations");
+assert.ok(home.includes("Ghana National Communications Authority") && home.includes("viewing permissions are confirmed"), "Ghana TV directory must disclose expansion and rights verification limits");
+assert.ok(styles.includes(".ghana-tv-directory{") && styles.includes(".ghana-tv-grid{") && styles.includes("@media(max-width:650px){.ghana-tv-directory"), "Ghana TV directory must have responsive real card markup");
 console.log("PRYNCE SPORT QA PASS — 120 assertions");
