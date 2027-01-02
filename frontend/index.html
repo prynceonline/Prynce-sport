@@ -35,10 +35,6 @@
         <iframe id="home-sportytv-frame" title="SportyTV official live channel" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCwu87p766uwEyzG1p8dEMlg&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
  
-      <section class="home-live-matches" aria-labelledby="home-live-matches-title">
-        <div class="home-live-matches-heading"><div><p class="eyebrow">LIVE GAMES · LIVE SCORES</p><h2 id="home-live-matches-title">The game is on.</h2><p>Only provider-confirmed live games appear here. Upcoming fixtures and old results stay out of your live screen.</p></div><div class="home-match-tools"><span id="home-match-status" class="home-match-status">MATCH FEED CONNECTING</span><button type="button" id="home-refresh-matches">↻ REFRESH LIVE GAMES</button></div></div>
-        <div id="home-match-cards" class="home-match-cards" aria-live="polite"><p class="home-match-empty">Loading verified fixtures and scores…</p></div>
-      </section>
      <div class="home-tv-switch" role="group" aria-label="Choose a live sports channel">
         <button type="button" class="home-tv-tab is-active" data-home-mode="live" aria-pressed="true"><b>▶ SPORTYTV LIVE</b><small>Play the official live feed here</small></button>
         <button type="button" class="home-tv-tab" data-home-mode="highlights" aria-pressed="false"><b>↺ SPORTYTV HIGHLIGHTS</b><small>Play official match highlights here without leaving the home screen</small></button>
@@ -49,6 +45,10 @@
         <button type="button" class="home-tv-tab" data-home-mode="ghone" aria-pressed="false"><b>▶ GHONE TV LIVE</b><small>Verified official channel · same player</small></button>
         <a class="home-tv-open" href="https://www.youtube.com/channel/UCwu87p766uwEyzG1p8dEMlg/live" target="_blank" rel="noopener noreferrer">OPEN SPORTYTV LIVE ↗</a>
       </div>
+      <section class="home-live-matches" aria-labelledby="home-live-matches-title">
+        <div class="home-live-matches-heading"><div><p class="eyebrow">LIVE GAMES · LIVE SCORES</p><h2 id="home-live-matches-title">The game is on.</h2><p>Only provider-confirmed live games appear here. Upcoming fixtures and old results stay out of your live screen.</p></div><div class="home-match-tools"><span id="home-match-status" class="home-match-status">MATCH FEED CONNECTING</span><button type="button" id="home-refresh-matches">↻ REFRESH LIVE GAMES</button></div></div>
+        <div id="home-match-cards" class="home-match-cards" aria-live="polite"><p class="home-match-empty">Loading verified fixtures and scores…</p></div>
+      </section>
       <p class="home-watch-note" id="home-tv-note">The live player stays at the top of your home screen. Playback depends on an active broadcaster feed, regional availability and Android autoplay permissions. Tap Play if your phone blocks automatic playback.</p>
     </section>
   
@@ -135,7 +135,7 @@
  function loadFeed(mode){
   const feed=feeds[mode];if(!feed)return;
   if(playbackTimer)clearTimeout(playbackTimer);
-  currentMode=mode;player=null;if(mode==="maxtv")maxFallbackUsed=false;
+  currentMode=mode;player=null;if(mode==="live")fallbackUsed=false;if(mode==="maxtv")maxFallbackUsed=false;
   frame.title=feed.title;frame.hidden=false;poster.hidden=true;
   frame.src=feed.src;
   setStatus(feed.state,feed.note);selectTab(mode);
@@ -172,7 +172,7 @@
   document.head.appendChild(script);
  }
  function attachYoutubePlayer(){
-  if(!window.YT||!window.YT.Player)return;
+  if(!window.YT||!window.YT.Player||player)return;
   try{
    player=new window.YT.Player(frame,{
     events:{
