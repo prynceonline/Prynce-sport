@@ -87,5 +87,11 @@ officialFrame?.addEventListener("error",()=>setStatus("OFFICIAL EMBED UNAVAILABL
 document.querySelectorAll('[data-channel="sportytv"]').forEach((button)=>button.addEventListener("click",()=>showOfficialSportyTV(true)));
 officialPreviewButton?.addEventListener("click",()=>showOfficialSportyTV(true));
 
+const channelSearch=document.getElementById("channel-search");
+const channelFilterStatus=document.getElementById("channel-filter-status");
+const channelChoices=[...document.querySelectorAll(".channel-choice")];
+const channelEmpty=document.createElement("p");channelEmpty.className="channel-filter-empty";channelEmpty.textContent="No broadcaster matches that search. Try another channel name.";channelEmpty.setAttribute("role","status");
+document.querySelector(".channel-switcher-grid")?.after(channelEmpty);
+channelSearch?.addEventListener("input",()=>{const query=channelSearch.value.trim().toLocaleLowerCase();let visible=0;channelChoices.forEach((choice)=>{const match=choice.textContent.toLocaleLowerCase().includes(query);choice.hidden=!match;if(match)visible++;});channelEmpty.classList.toggle("is-visible",visible===0);if(channelFilterStatus)channelFilterStatus.textContent=visible+" of "+channelChoices.length+" official destinations shown. "+(query?"Search results are filtered locally.":"SportyTV is the first destination.");});
 const source=new URLSearchParams(window.location.search).get("src");if(source&&isHttpUrl(source)){if(officialFrame)officialFrame.hidden=true;if(video)video.hidden=false;urlInput.value=source;loadStream(source);}else{showOfficialSportyTV(false);}
 const year=document.getElementById("year");if(year)year.textContent=String(new Date().getFullYear());
