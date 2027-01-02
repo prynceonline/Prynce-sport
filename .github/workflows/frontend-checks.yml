@@ -49,8 +49,8 @@ jobs:
           grep -q 'manifest.json' frontend/index.html
           grep -q 'id="home-watch-poster"' frontend/index.html
           grep -q 'id="home-sportytv-frame"' frontend/index.html
-          grep -q 'SPORTYTV HIGHLIGHTS · AUTO-PLAY REQUESTED' frontend/index.html
-          grep -q 'videoseries?list=UUwu87p766uwEyzG1p8dEMlg' frontend/index.html
+          grep -q 'SPORTYTV LIVE · CHECKING BROADCAST' frontend/index.html
+          grep -q 'live_stream?channel=UCwu87p766uwEyzG1p8dEMlg' frontend/index.html
           grep -q 'static.wixstatic.com/media' frontend/index.html
           grep -q 'static.wixstatic.com/media' frontend/live.html
           grep -q 'shaka-player@5.4.0/dist/shaka-player.ui.js' frontend/player.html
