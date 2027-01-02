@@ -18,6 +18,7 @@ const currentDate = new Date();
 const season = currentDate.getMonth() < 6 ? currentDate.getFullYear() - 1 : currentDate.getFullYear();
 const LEAGUES_URL = `https://api.openligadb.de/getavailableleagues/${season}`;
 const CACHE_TTL_MS = 5 * 60 * 1000;
+const MATCH_CACHE_TTL_MS = 45 * 1000;
 let availableLeagues = [];
 let loadedMatches = [];
 
@@ -37,13 +38,27 @@ function renderHomeMatchPreview(matches) {
   const state = document.getElementById("home-match-status");
   if (!root) return;
   root.replaceChildren();
-  const usable = (Array.isArray(matches) ? matches : [])
-    .filter((match) => match.home && match.away)
-    .sort((a, b) => {
-      if (a.status === "Live" && b.status !== "Live") return -1;
-      if (b.status === "Live" && a.status !== "Live") return 1;
-      return new Date(a.kickoff_at || 0) - new Date(b.kickoff_at || 0);
-    }).slice(0, 3);
+  const now = Date.now();
+  const valid = (Array.isArray(matches) ? matches : [])
+    .filter((match) => match.home && match.away);
+  const kickoff = (match) => {
+    const value = new Date(match.kickoff_at || 0).getTime();
+    return Number.isFinite(value) ? value : 0;
+  };
+  const live = valid.filter((match) => match.status === "Live")
+    .sort((a, b) => kickoff(a) - kickoff(b));
+  const upcoming = valid.filter((match) => match.status !== "Live" && match.status !== "Finished" &&
+      kickoff(match) >= now && kickoff(match) <= now + 7 * 24 * 60 * 60 * 1000)
+    .sort((a, b) => kickoff(a) - kickoff(b));
+  const recentFinished = valid.filter((match) => match.status === "Finished" &&
+      kickoff(match) <= now && kickoff(match) >= now - 24 * 60 * 60 * 1000)
+    .sort((a, b) => kickoff(b) - kickoff(a));
+  const nextFixtures = valid.filter((match) => match.status !== "Live" && match.status !== "Finished" &&
+      kickoff(match) > now)
+    .sort((a, b) => kickoff(a) - kickoff(b));
+  const latestResults = valid.filter((match) => match.status === "Finished")
+    .sort((a, b) => kickoff(b) - kickoff(a));
+  const usable = [...live, ...upcoming, ...recentFinished, ...nextFixtures, ...latestResults].slice(0, 3);
   if (!usable.length) {
     if (state) state.textContent = "FIXTURES CONNECTING";
     const empty = document.createElement("p");
@@ -429,7 +444,7 @@ async function loadSelectedLeague() {
   let rawMatches;
   try {
     const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
-    if (cached && Date.now() - cached.savedAt < CACHE_TTL_MS && Array.isArray(cached.matches)) {
+    if (cached && Date.now() - cached.savedAt < MATCH_CACHE_TTL_MS && Array.isArray(cached.matches)) {
       rawMatches = cached.matches;
     }
   } catch (_) {}
@@ -474,6 +489,11 @@ refreshButton?.addEventListener("click", () => {
 
 [ sportFilter, regionFilter, competitionFilter ].forEach((filter) => filter.addEventListener("change", loadMatches));
 loadMatches();
+
+// Keep homepage scores current without repeatedly polling while the app is in the background.
+window.setInterval(() => {
+  if (document.visibilityState === "visible" && !refreshButton?.disabled) loadMatches();
+}, 60 * 1000);
 
 
 /* One search field makes the existing real-photo discovery rails easier to explore. */
