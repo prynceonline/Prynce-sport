@@ -56,7 +56,7 @@ test.describe("PRYNCE SPORT homepage", () => {
     await expect(page.locator("#match-count")).toHaveText("2");
     await expect(page.locator("#scheduled-count")).toHaveText("1");
     await expect(page.locator("#finished-count")).toHaveText("1");
-    await expect(page.locator(".match-state")).not.toContainText("LIVE");
+    await expect(page.locator(".match-state").filter({ hasText: "LIVE" })).toHaveCount(0);
     await page.getByRole("button", { name: "Scheduled" }).click();
     await expect(page.locator(".match-card")).toHaveCount(1);
     await expect(page.locator(".match-card")).toContainText("Accra United");
