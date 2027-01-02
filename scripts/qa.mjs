@@ -137,8 +137,13 @@ assert.ok(home.includes('href="https://www.dstv.com/en-gh/news/151987/new-dstv-p
 assert.ok(home.includes("require the relevant active subscription") && home.includes("do not unlock paid channels"), "premium channel access must disclose account and rights restrictions");
 assert.ok(styles.includes(".home-watch-poster") && styles.includes(".home-watch-poster-copy>button:focus-visible") && styles.includes("@media(max-width:640px){.home-watch-poster-copy"), "live preview poster must be responsive and keyboard accessible");
 assert.ok(home.includes('const maxChannel="UCj46FV4TFrJncXCshjBbg3w"'), "homepage must use the verified MAX TV GHANA YouTube channel ID");
+assert.ok(home.includes('const maxSportsPlaylist="PLyLZF1xlLyAGrWYMAJbDjUnGO26TGDOjN"'), "homepage must use the official MAX TV GHANA Max Sports playlist");
+assert.ok(home.includes('maxsports:{src:youtube("videoseries?list="+maxSportsPlaylist)'), "Max Sports highlights must play inside the homepage player");
+assert.ok(home.includes('function fallbackToMaxSports(reason)') && home.includes('fallbackToMaxSports("No active Max TV live broadcast started in the player.")'), "Max TV live must automatically fall back to Max Sports highlights when no live broadcast starts");
+assert.ok(home.includes('MAX SPORTS HIGHLIGHTS · PLAYING'), "Max Sports must only show playing after the official player reports playback");
+assert.ok(home.includes('data-home-mode="maxsports"'), "Max Sports must be selectable without navigating away from the homepage");
 assert.ok(home.includes('maxtv:{src:youtube("live_stream?channel="+maxChannel)'), "Max TV tab must load the official channel live endpoint inside the homepage player, not iframe the blocked website page");
 assert.ok(home.includes('href="https://max.com.gh/tv/"') && home.includes('href="https://www.youtube.com/@maxtvghana/videos"'), "Max TV official live website and verified video library must remain available as fallback links");
 assert.ok(home.includes('MAX TV GHANA · PLAYING') && home.includes('MAX TV live broadcast when available'), "Max TV playback status must depend on the official player state and use an honest fallback poster");
 assert.ok(home.includes('currentMode==="maxtv"?"MAX TV GHANA · TAP PLAY"'), "Max TV autoplay-blocked state must instruct viewers to tap play in the same player");
-console.log("PRYNCE SPORT QA PASS — 106 assertions");
+console.log("PRYNCE SPORT QA PASS — 111 assertions");
