@@ -435,7 +435,7 @@ test.describe("PSS homepage artwork and free replay upgrade", () => {
     const frame = page.locator("#home-sportytv-frame");
     const homeUrl = page.url();
     await page.getByRole("button", { name: /MAX SPORTS HIGHLIGHTS/ }).click();
-    await expect(frame).toHaveAttribute("src", /embed\\/tAVzcXVQ-tA/);
+    await expect(frame).toHaveAttribute("src", /embed\/tAVzcXVQ-tA/);
     await expect(page.locator("#home-watch-now")).toBeVisible();
     await expect(page).toHaveURL(homeUrl);
     await expect(page.locator('a[href="https://www.youtube.com/playlist?list=PLyLZF1xlLyAGrWYMAJbDjUnGO26TGDOjN"]').first()).toBeVisible();
