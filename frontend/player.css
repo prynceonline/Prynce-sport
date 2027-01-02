@@ -116,3 +116,10 @@
 .provider-card-actions a{transition:background .16s ease,border-color .16s ease}
 @media(max-width:850px){.channel-switcher-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.channel-switcher-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* PSL SUPREME · polished player action cluster and provider directory */
+.cinema-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;min-width:0}
+.cinema-actions .tv-button{min-height:42px;padding:10px 13px;font-size:.78rem;white-space:nowrap}
+@media(max-width:900px){.cinema-player-top{align-items:flex-start;flex-wrap:wrap}.cinema-actions{justify-content:flex-start;width:100%}}
+@media(max-width:520px){.cinema-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cinema-actions .tv-button{width:100%;white-space:normal;padding:10px 8px;font-size:.72rem}.cinema-actions #fullscreen-player{grid-column:1/-1}}
