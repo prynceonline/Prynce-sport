@@ -86,6 +86,35 @@ test.describe("PRYNCE SPORT homepage", () => {
     await expect.poll(() => fixtureRequests).toBe(2);
     await expect(page.locator(".match-card")).toHaveCount(2);
   });
+
+  test("shows a rich fixture spotlight with verified teams, crests, competition and kickoff", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", async route => {
+      const url = new URL(route.request().url());
+      if (url.pathname.includes("getavailableleagues")) {
+        return route.fulfill({ json: [{ leagueShortcut: "bl1", leagueName: "Bundesliga", leagueSeason: new Date().getMonth() < 6 ? new Date().getFullYear()-1 : new Date().getFullYear(), sport: { sportId: 1 } }] });
+      }
+      return route.fulfill({ json: [{
+        matchID: 9911,
+        matchDateTimeUTC: new Date(Date.now() + 90 * 60 * 1000).toISOString(),
+        matchIsFinished: false,
+        leagueShortcut: "bl1",
+        leagueName: "Bundesliga",
+        team1: { teamName: "Borussia Dortmund", teamIconUrl: "https://assets.example.test/dortmund.png" },
+        team2: { teamName: "Mainz", teamIconUrl: "https://assets.example.test/mainz.png" },
+        matchResults: []
+      }] });
+    });
+    await page.goto("/");
+    const spotlight = page.locator("#fixture-spotlight");
+    await expect(spotlight).toBeVisible();
+    await expect(spotlight.locator("#spotlight-competition")).toHaveText("Bundesliga");
+    await expect(spotlight.locator("#fixture-spotlight-title")).toHaveText("Borussia Dortmund vs Mainz");
+    await expect(spotlight.locator(".fixture-team")).toHaveCount(2);
+    await expect(spotlight.locator(".fixture-team img")).toHaveCount(2);
+    await expect(spotlight.locator("#spotlight-state")).toHaveText("UPCOMING FIXTURE");
+    await expect(spotlight.getByRole("link", { name: /Find official watch options/ })).toHaveAttribute("href", "./live.html#channels");
+  });
+
 });
 
 test.describe("PRYNCE SPORT big-screen arena", () => {
