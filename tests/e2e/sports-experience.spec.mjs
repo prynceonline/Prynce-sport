@@ -372,7 +372,10 @@ test.describe("PSS homepage artwork and free replay upgrade", () => {
     await expect(premium).toContainText("SUPERSPORT AFRICA · CH 228");
     await expect(premium).toContainText("SUPERSPORT BLITZ · CH 220");
     await expect(premium).toContainText("SUPERSPORT LALIGA · CH 224");
-    await expect(premium.locator('a[href="https://www.dstv.com/en-gh/new-dstv-packages/stream/sports/"]')).toHaveCount(1);
+    await expect(premium).toContainText("SPORTYTV AFRICA · CH 237");
+    await expect(premium.locator('a[href="https://www.dstv.com/en-gh/news/151987/new-dstv-packages-ghana-complete-guide/"]')).toHaveCount(1);
+    await expect(premium).toContainText("GHS250/month");
+    await expect(premium).toContainText("every Premier League and Champions League match");
     await expect(page.locator("#home-sportytv-frame")).toHaveAttribute("loading", "eager");
   });
 
