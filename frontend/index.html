@@ -396,7 +396,7 @@
       else if(currentMode==="highlights")showPoster(message+" Open the official SportyTV video library below.");
       else if(currentMode==="maxtv")showPoster(message+" Open the official Max TV live website below.");
      },
-     onAutoplayBlocked:()=>setStatus(currentMode==="live"?"SPORTYTV LIVE · TAP PLAY":"SPORTYTV HIGHLIGHTS · TAP PLAY","Your browser blocked automatic playback. Tap Play in the video controls; the video remains in this homepage player.")
+     onAutoplayBlocked:()=>setStatus(currentMode==="live"?"SPORTYTV LIVE · TAP PLAY":currentMode==="maxtv"?"MAX TV GHANA · TAP PLAY":"SPORTYTV HIGHLIGHTS · TAP PLAY","Your browser blocked automatic playback. Tap Play in the video controls; the video remains in this homepage player.")
     }
    });
   }catch(error){
@@ -406,7 +406,7 @@
   }
  }
  window.onYouTubeIframeAPIReady=attachYoutubePlayer;
- loadButton?.addEventListener("click",()=>loadFeed("live"));
+ loadButton?.addEventListener("click",()=>loadFeed(currentMode==="maxtv"?"maxtv":"live"));
  tabs.forEach(tab=>tab.addEventListener("click",()=>loadFeed(tab.dataset.homeMode)));
  frame.addEventListener("load",()=>{
   if(window.YT&&window.YT.Player)attachYoutubePlayer();
@@ -414,7 +414,7 @@
  frame.addEventListener("error",()=>{
   if(currentMode==="live")fallbackToHighlights("The official SportyTV live page could not load.");
   else if(currentMode==="highlights")showPoster("The official highlights player could not load. Open SportyTV’s official video library below.");
-  else setStatus("MAX TV · EMBED UNAVAILABLE","Max TV blocked the embedded page. Open the official Max TV live page below.");
+  else showPoster("The embedded Max TV live preview could not load. Open the official Max TV live website below.");
  });
  if(frame.src.includes("youtube-nocookie.com"))startYoutubeApi();
 })();
