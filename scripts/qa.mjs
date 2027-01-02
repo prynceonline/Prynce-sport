@@ -26,14 +26,17 @@ assert.equal(count(home, /class="sport-launch-image"/g), 5, "all sport cards mus
 assert.ok(home.includes("upload.wikimedia.org/") && !home.includes("thumb.wikimedia.org/"), "homepage sport photography must use the working Wikimedia upload host, not the broken thumb host");
 assert.ok(home.includes("All_Blacks_vs_Argentina_-_10_August_2024.jpg"), "more-sports card must use real rugby match photography");
 assert.ok(!home.includes("Special:FilePath"), "homepage must not rely on redirect-style Commons file paths");
-assert.ok(home.includes("app.js?v=20270102-pss-watch-first-1"), "homepage must cache-bust the matchday control room renderer");
+assert.ok(home.includes("app.js?v=20270102-pss-home-live-match-cards-2"), "homepage must cache-bust the matchday control room renderer");
 assert.ok(home.includes('id="fixture-spotlight"'), "homepage must include the image-led fixture spotlight card");
+assert.ok(home.includes('id="home-match-cards"') && home.includes('id="home-match-status"'), "homepage must display match cards and data status directly below the player");
+assert.ok(appJs.includes("function renderHomeMatchPreview") && appJs.includes('match.matchIsRunning ? "Live"'), "homepage match cards must use provider-supplied live status and verified match data");
+assert.ok(styles.includes(".home-live-matches") && styles.includes(".home-match-card"), "homepage live match cards must have responsive styling");
 assert.ok(home.includes('id="quick-start"'), "homepage must include the simple fan quick-start section");
 assert.ok(home.includes('href="./live.html"'), "quick-start must link to official sports destinations");
 assert.ok(home.includes('href="./player.html"'), "quick-start must link to the big-screen player");
 assert.ok(appJs.includes("function renderFixtureSpotlight"), "fixture spotlight must render from source-backed match data");
 assert.ok(appJs.includes("Official watch availability varies"), "fixture spotlight must disclose broadcaster availability");
-assert.ok(home.includes("styles.css?v=20270102-pss-sportytv-live-home-7"), "homepage must cache-bust the matchday dashboard styling");
+assert.ok(home.includes("styles.css?v=20270102-pss-home-live-match-cards-8"), "homepage must cache-bust the matchday dashboard styling");
 assert.ok(home.includes("MATCHDAY CONTROL ROOM") && home.includes("id=\"match-count\"") && home.includes("data-match-view=\"finished\""), "homepage must include source-backed matchday summary and fixture filters");
 assert.ok(appJs.includes("currentDate.getMonth() < 6") && appJs.includes("sportId") && appJs.includes("isTestEntry"), "competition discovery must resolve the current football season and exclude non-football/test records");
 assert.ok(appJs.includes("updateMatchSummary") && appJs.includes("matchIsFinished") && appJs.includes("refreshButton?.addEventListener") && home.includes("Refresh fixtures"), "matchday dashboard must derive counts from returned match data and expose refresh");
@@ -146,4 +149,4 @@ assert.ok(home.includes('maxtv:{src:youtube("live_stream?channel="+maxChannel)')
 assert.ok(home.includes('href="https://max.com.gh/tv/"') && home.includes('href="https://www.youtube.com/playlist?list=PLyLZF1xlLyAGrWYMAJbDjUnGO26TGDOjN"'), "Max TV official live website and verified video library must remain available as fallback links");
 assert.ok(home.includes('MAX TV GHANA · PLAYING') && home.includes('MAX TV live broadcast when available'), "Max TV playback status must depend on the official player state and use an honest fallback poster");
 assert.ok(home.includes('currentMode==="maxtv"?"MAX TV GHANA · TAP PLAY"'), "Max TV autoplay-blocked state must instruct viewers to tap play in the same player");
-console.log("PRYNCE SPORT QA PASS — 111 assertions");
+console.log("PRYNCE SPORT QA PASS — 114 assertions");
