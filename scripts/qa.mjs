@@ -29,7 +29,7 @@ assert.ok(!home.includes("fan-access-dock") && !home.includes("sports-footer"), 
 assert.ok(home.includes("home-premium-sports") && home.includes("SUPERSPORT BLITZ AFRICA") && home.includes("SUPERSPORT LALIGA AFRICA") && home.includes("SUPERSPORT KICKOFF") && home.includes("SUPERSPORT AFRICA"), "homepage must show the official Ghana SuperSport channel lineup");
 assert.ok(home.includes("now.dstv.com/livetv/play/") && home.includes("SUBSCRIBER ACCESS"), "SuperSport channel cards must link to official authenticated DStv Stream playback");
 assert.ok(!home.includes("home-watch-actions"), "homepage must not show obsolete watch-action controls");
-assert.equal(count(home, /<section\b/g), 2, "homepage must contain only the player and live-games sections");
+assert.equal(count(home, /<section\b/g), 3, "homepage must contain the player, official SuperSport shelf and live-games sections");
 assert.ok(app.includes('match.status === "Live"') && app.includes('match.status !== "Finished"') && app.includes("UPCOMING · NOT LIVE"), "homepage must separate provider-confirmed live games from verified upcoming fixtures");
 assert.ok(app.includes("teamIconUrl") && app.includes("home-team-art"), "live match cards must use provider-supplied team crests");
 assert.ok(app.includes("liveLeagueSet = availableLeagues.slice(0, 24)"), "homepage must query multiple football competitions");
