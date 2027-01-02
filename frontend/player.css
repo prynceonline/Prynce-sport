@@ -214,3 +214,7 @@
 .arena-shortcuts-grid>a{min-height:205px;border-radius:12px}
 .arena-shortcuts-grid>a:focus-visible{outline:4px solid #f0dcff;outline-offset:4px;box-shadow:0 0 0 7px #8c58ca55}
 @media(max-width:560px){.arena-shortcuts-grid>a{min-height:165px}.arena-shortcuts-grid span{padding:12px}.arena-shortcuts-grid b{font-size:.82rem}.arena-shortcuts-grid em{font-size:.62rem}}
+
+/* PSS mobile player repair: the hidden iframe must never override the HTML hidden state. */
+.cinema-screen #official-live-frame[hidden],.cinema-screen video[hidden],.cinema-screen .video-placeholder[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+@media(max-width:760px){.cinema-screen{aspect-ratio:16/9;min-height:0;height:auto}.cinema-screen .video-container{min-height:0}.cinema-screen #official-live-frame,.cinema-screen video{max-height:100%;object-fit:contain}.cinema-screen-corner{display:none}}
