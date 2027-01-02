@@ -7,8 +7,8 @@
   <meta name="description" content="Find official live sports broadcasts and free-to-watch events with PRYNCE SPORT.">
   <title>PRYNCE SPORT LIVE — Official Sports TV</title>
   <link rel="preconnect" href="https://static.wixstatic.com">
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./live.css">
+  <link rel="stylesheet" href="./styles.css?v=20270102-psl-phase3-one-tap">
+  <link rel="stylesheet" href="./live.css?v=20270102-psl-phase3-one-tap">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <script defer src="./live.js"></script>
@@ -86,7 +86,13 @@
       <a class="live-primary" href="./player.html">Open HLS / DASH player →</a>
     </section>
   </main>
-  <footer class="live-footer"><span>© <span id="year"></span> PRYNCE SPORT</span><span>Official sources · Ghana-first · Mobile-ready</span><a href="./artwork-credits.html">Photography credits ↗</a></footer>
+    <nav class="fan-access-dock" aria-label="PRYNCE SPORT quick access">
+    <a href="./index.html"><span aria-hidden="true">⌂</span><b>Home</b></a>
+    <a href="./live.html" aria-current="page"><span aria-hidden="true">▶</span><b>Watch</b></a>
+    <a href="./index.html#matches"><span aria-hidden="true">⚽</span><b>Matches</b></a>
+    <a href="./player.html"><span aria-hidden="true">▣</span><b>Big screen</b></a>
+  </nav>
+<footer class="live-footer"><span>© <span id="year"></span> PRYNCE SPORT</span><span>Official sources · Ghana-first · Mobile-ready</span><a href="./artwork-credits.html">Photography credits ↗</a></footer>
   <script src="./pwa.js"></script>
 </body>
 </html>
