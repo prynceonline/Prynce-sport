@@ -696,3 +696,39 @@ body.sports-home{color-scheme:light;background:#f5f5f7;color:#17171d}
 .home-match-play{width:100%;min-height:44px;margin-top:12px;background:linear-gradient(100deg,#8d4cdb,#5b2b99);box-shadow:0 7px 18px rgba(104,48,166,.25)}
 .home-match-empty{grid-column:1/-1;padding:22px;border:1px dashed rgba(208,178,245,.35);border-radius:12px;color:#ddd0eb;text-align:center;background:rgba(10,8,15,.4)}
 @media(max-width:640px){.home-match-art{min-height:96px}.home-team-art{width:58px;height:58px}.home-match-card{padding:12px}}
+
+
+/* Focused one-screen live experience: remove ornamental rails and excess chrome. */
+body.sports-home { background: #090711; }
+body.sports-home .topbar { position: sticky; top: 0; z-index: 30; min-height: 64px; padding: 10px clamp(14px, 3vw, 28px); }
+body.sports-home .brand-mark { box-shadow: none; }
+body.sports-home main { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 12px 28px; }
+body.sports-home .home-watch-now { margin: 0; padding: 12px 0 0; }
+body.sports-home .home-watch-head { margin: 0 0 10px; gap: 8px; }
+body.sports-home .home-watch-head h1 { margin: 3px 0 5px; font-size: clamp(1.15rem, 4vw, 2rem); }
+body.sports-home .home-watch-head > div > p:not(.eyebrow) { margin: 0; font-size: .88rem; }
+body.sports-home .home-watch-state { font-size: .68rem; }
+body.sports-home .home-watch-frame { width: 100%; aspect-ratio: 16 / 9; min-height: 0; max-height: 72vh; border: 1px solid rgba(190,137,255,.42); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+body.sports-home .home-watch-frame iframe { width: 100%; height: 100%; border: 0; }
+body.sports-home .home-live-matches { margin: 14px 0 0; padding: 0; }
+body.sports-home .home-live-matches-heading { margin: 0 0 8px; }
+body.sports-home .home-live-matches-heading h2 { margin: 2px 0; font-size: clamp(1.2rem, 3.8vw, 1.8rem); }
+body.sports-home .home-match-cards { gap: 10px; }
+body.sports-home .home-match-card { padding: 12px; }
+body.sports-home .home-tv-switch { display: grid; grid-template-columns: repeat(auto-fit,minmax(135px,1fr)); gap: 8px; margin: 14px 0 0; }
+body.sports-home .home-tv-tab { min-height: 52px; padding: 10px 12px; border-radius: 9px; text-align: left; }
+body.sports-home .home-tv-tab small { display: none; }
+body.sports-home .home-tv-open, body.sports-home .home-watch-note { display: none; }
+body.sports-home .home-watch-poster { border-radius: 12px; }
+body.sports-home .home-watch-poster img { object-fit: cover; }
+body.sports-home .home-watch-poster-copy { padding: 14px; }
+body.sports-home .home-watch-poster-copy p { display: none; }
+body.sports-home .home-watch-poster-copy button { min-height: 42px; }
+@media (max-width: 600px) {
+  body.sports-home main { padding-inline: 8px; }
+  body.sports-home .home-watch-head { display: block; }
+  body.sports-home .home-watch-state { display: inline-block; margin-top: 6px; }
+  body.sports-home .home-watch-frame { border-radius: 8px; }
+  body.sports-home .home-tv-switch { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body.sports-home .home-tv-tab { min-width: 0; font-size: .78rem; }
+}
