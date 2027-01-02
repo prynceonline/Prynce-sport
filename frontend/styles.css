@@ -415,3 +415,25 @@ body.sports-home{background:#f5f5f7;color:#17171d}
  .editorial-actions .primary,.sport-launch-grid>a .sport-launch-image{transition:none}
  .sport-launch-grid>a:hover .sport-launch-image{transform:none}
 }
+
+
+/* Light-surface finish for the remaining homepage information panels. */
+.ghana-feature{background:#fff;color:#17171d}
+.ghana-feature-photo img{filter:saturate(.94)}
+.ghana-feature-copy>p:not(.eyebrow){color:#696775}
+.ghana-links a{border-color:#e8e3ed;color:#24202b}
+.ghana-links span{color:#7040b5}
+.global-sport-heading h2 em{color:#7040b5}
+.matchday-console{border-color:#e3dce9;background:#fff;box-shadow:0 12px 32px #21132f0a}
+.matchday-console-top h3{color:#17171d}
+.matchday-console .eyebrow{color:#7040b5}
+.match-refresh{border-color:#d9c8eb;background:#7040b5;color:#fff}
+.match-refresh:hover{background:#5d329b}
+.match-refresh:focus-visible,.match-view-switch button:focus-visible{outline-color:#7040b5}
+.matchday-stat{border-color:#e8e3ed;background:#f8f6fa}
+.matchday-stat span{color:#6e6876}
+.matchday-stat strong{color:#17171d}
+.matchday-stat small{color:#77717f}
+.match-view-switch button{border-color:#e1d9e9;background:#f7f3fa;color:#4f3c62}
+.match-view-switch button[aria-pressed="true"]{background:#7040b5;color:#fff;border-color:#7040b5}
+.broadcast-footnote{border-left-color:#7040b5;background:#f2eef7;color:#666171}
