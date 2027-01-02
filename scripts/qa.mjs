@@ -20,8 +20,8 @@ const uniqueIds = (html) => {
   return ids.length === new Set(ids).size;
 };
 
-assert.equal(count(home, /class="sport-launch-card"/g), 4, "homepage must have four photographic sport cards");
-assert.equal(count(home, /class="sport-launch-image"/g), 4, "all sport cards must contain real image markup");
+assert.equal(count(home, /class="sport-launch-card"/g), 5, "homepage must have five photographic sport cards");
+assert.equal(count(home, /class="sport-launch-image"/g), 5, "all sport cards must contain real image markup");
 assert.ok(home.includes("upload.wikimedia.org/") && !home.includes("thumb.wikimedia.org/"), "homepage sport photography must use the working Wikimedia upload host, not the broken thumb host");
 assert.ok(home.includes("All_Blacks_vs_Argentina_-_10_August_2024.jpg"), "more-sports card must use real rugby match photography");
 assert.ok(!home.includes("Special:FilePath"), "homepage must not rely on redirect-style Commons file paths");
