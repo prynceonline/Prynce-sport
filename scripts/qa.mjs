@@ -150,7 +150,7 @@ assert.ok(home.includes('tv3:{src:"https://3news.com/live/tv3",officialPage:true
 assert.ok(home.includes('details?id=com.sporty.android"') && home.includes("INSTALL SPORTYTV APP"), "homepage must link to the official SportyTV Android app rather than a third-party APK");
 assert.ok(home.includes('const maxSportsPlaylist="PLyLZF1xlLyAGrWYMAJbDjUnGO26TGDOjN"'), "homepage must use the official MAX TV GHANA Max Sports playlist");
 assert.ok(home.includes('const maxSportsVideo="tAVzcXVQ-tA"') && home.includes('maxsports:{src:youtube(maxSportsVideo)'), "Max Sports mode must start with a verified official football match highlight, not the mixed channel playlist");
-assert.ok(home.includes('function fallbackToMaxSports(reason)') && home.includes('fallbackToMaxSports("No active Max TV live broadcast started in the player.")'), "Max TV live must automatically fall back to Max Sports highlights when no live broadcast starts");
+assert.ok(home.includes('function fallbackToMaxSports(reason)') && home.includes('currentMode==="maxtv")fallbackToMaxSports(message+') && home.includes('currentMode==="maxtv")fallbackToMaxSports("The embedded Max TV player could not initialise.'), "Max TV player errors must fall back to official Max Sports content in the same player");
 assert.ok(home.includes('MAX SPORTS HIGHLIGHTS · PLAYING'), "Max Sports must only show playing after the official player reports playback");
 assert.ok(home.includes('data-home-mode="maxsports"'), "Max Sports must be selectable without navigating away from the homepage");
 assert.ok(home.includes('maxtv:{src:"https://max.com.gh/tv/",officialPage:true'), "MAX TV official live page must load inside the shared homepage player");
