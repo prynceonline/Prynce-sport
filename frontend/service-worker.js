@@ -1,4 +1,4 @@
-const CACHE_NAME = "prynce-sport-shell-v9";
+const CACHE_NAME = "prynce-sport-shell-v10";
 const APP_SHELL = [
   "./",
   "./index.html",
