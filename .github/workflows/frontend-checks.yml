@@ -47,11 +47,14 @@ jobs:
           test -s frontend/manifest.json
           test -s frontend/service-worker.js
           grep -q 'manifest.json' frontend/index.html
-          grep -q 'id="home-watch-poster"' frontend/index.html
           grep -q 'id="home-sportytv-frame"' frontend/index.html
-          grep -q 'SPORTYTV LIVE · CHECKING BROADCAST' frontend/index.html
+          grep -q 'CONNECTING TO SPORTYTV' frontend/index.html
           grep -q 'live_stream?channel=UCwu87p766uwEyzG1p8dEMlg' frontend/index.html
-          grep -q 'static.wixstatic.com/media' frontend/index.html
+          grep -q 'home-player-official' frontend/index.html
+          grep -q 'data-home-mode="maxtv"' frontend/index.html
+          grep -q 'data-home-mode="tv3"' frontend/index.html
+          ! grep -q 'home-watch-poster' frontend/index.html
+          ! grep -q 'Built on WIX' frontend/index.html
           grep -q 'static.wixstatic.com/media' frontend/live.html
           grep -q 'shaka-player@5.4.0/dist/shaka-player.ui.js' frontend/player.html
           ! grep -q './vendor/shaka-player.ui.js' frontend/player.html
