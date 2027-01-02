@@ -7,7 +7,7 @@
   <meta name="description" content="PRYNCE SPORT — Live sports TV and provider-confirmed live matches on one screen.">
   <title>PRYNCE SPORT LIVE — Watch Now</title>
   <link rel="preconnect" href="https://static.wixstatic.com">
-  <link rel="stylesheet" href="./styles.css?v=20270102-pss-focused-live-screen-11">
+  <link rel="stylesheet" href="./styles.css?v=20270102-pss-one-screen-live-plus-12">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 </head>
@@ -21,6 +21,7 @@
   <main>
     <section class="home-watch-now" id="home-watch-now" aria-labelledby="home-watch-title">
       <div class="home-watch-head"><div><p class="eyebrow"><span class="live-pulse"></span> YOUR FRONT-ROW SCREEN · SPORTYTV + MAX TV + TV3</p><h1 id="home-watch-title">LIVE SPORT. <em>ONE SCREEN.</em></h1><p>Your live TV player and currently live games. Choose a broadcaster without leaving this screen.</p></div><span class="home-watch-state" id="home-watch-state">SPORTYTV LIVE · AUTO-PLAY REQUESTED</span></div>
+      <div class="home-player-tools"><button type="button" id="home-fullscreen" aria-label="Enter full screen">⛶ FULL SCREEN</button></div>
       <div class="home-watch-frame home-tv-stage">
         <div class="home-watch-poster" id="home-watch-poster" hidden>
           <img src="https://static.wixstatic.com/media/b4e436_873372c8d28a415b9b7e297f9a5f4864~mv2.jpg" alt="Football supporters watching a live match" loading="lazy" decoding="async">
@@ -35,7 +36,7 @@
       </div>
  
       <section class="home-live-matches" aria-labelledby="home-live-matches-title">
-        <div class="home-live-matches-heading"><div><p class="eyebrow">LIVE GAMES · LIVE SCORES</p><h2 id="home-live-matches-title">The game is on.</h2><p>Only provider-confirmed live games appear here. Upcoming fixtures and old results stay out of your live screen.</p></div><span id="home-match-status" class="home-match-status">MATCH FEED CONNECTING</span></div>
+        <div class="home-live-matches-heading"><div><p class="eyebrow">LIVE GAMES · LIVE SCORES</p><h2 id="home-live-matches-title">The game is on.</h2><p>Only provider-confirmed live games appear here. Upcoming fixtures and old results stay out of your live screen.</p></div><div class="home-match-tools"><span id="home-match-status" class="home-match-status">MATCH FEED CONNECTING</span><button type="button" id="home-refresh-matches">↻ REFRESH LIVE GAMES</button></div></div>
         <div id="home-match-cards" class="home-match-cards" aria-live="polite"><p class="home-match-empty">Loading verified fixtures and scores…</p></div>
       </section>
      <div class="home-tv-switch" role="group" aria-label="Choose a live sports channel">
@@ -55,7 +56,7 @@
 
 
   <script src="./config.js"></script>
-  <script src="./app.js?v=20270102-pss-official-tv-player-5"></script>
+  <script src="./app.js?v=20270102-pss-multileague-live-6"></script>
   <script src="./pwa.js"></script>
 <script>
 (() => {
