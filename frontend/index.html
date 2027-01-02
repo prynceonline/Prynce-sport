@@ -326,13 +326,14 @@
  const uploads="UUwu87p766uwEyzG1p8dEMlg";
  const maxChannel="UCj46FV4TFrJncXCshjBbg3w";
  const maxSportsPlaylist="PLyLZF1xlLyAGrWYMAJbDjUnGO26TGDOjN";
+ const maxSportsVideo="tAVzcXVQ-tA";
  const params="autoplay=1&mute=1&playsinline=1&controls=1&rel=0&enablejsapi=1";
  const youtube=(path)=>"https://www.youtube-nocookie.com/embed/"+path+(path.includes("?")?"&":"?")+params+"&origin="+encodeURIComponent(location.origin);
  const feeds={
   live:{src:youtube("live_stream?channel="+channel),title:"SportyTV official live channel",state:"SPORTYTV LIVE · CHECKING BROADCAST",note:"Trying SportyTV’s official live channel. If no live broadcast is available or YouTube rejects the embed, PRYNCE SPORT will switch to the official highlights playlist in this same player."},
   highlights:{src:youtube("videoseries?list="+uploads),title:"SportyTV latest official videos and match highlights",state:"SPORTYTV HIGHLIGHTS · LOADING",note:"Loading SportyTV’s official uploads playlist in the homepage player. Playback still depends on video availability, region and browser autoplay permissions."},
   maxtv:{src:youtube("live_stream?channel="+maxChannel),title:"MAX TV GHANA official live channel",state:"MAX TV GHANA · CHECKING LIVE BROADCAST",note:"Trying the verified MAX TV GHANA live channel inside this same player. If no live YouTube broadcast starts, PRYNCE SPORT automatically switches to Max Sports highlights here."},
-  maxsports:{src:youtube("videoseries?list="+maxSportsPlaylist),title:"MAX TV GHANA Max Sports official highlights playlist",state:"MAX SPORTS · LOADING HIGHLIGHTS",note:"Loading the official Max Sports playlist from MAX TV GHANA in this same player. Playback depends on video availability, regional access and browser autoplay permissions."}
+  maxsports:{src:youtube(maxSportsVideo),title:"MAX TV GHANA · Match Highlights | Malawi vs Ghana",state:"MAX SPORTS MATCH HIGHLIGHTS · LOADING",note:"Playing a verified football match highlight published by the official MAX TV GHANA channel. The full Max Sports playlist remains available below; this player starts with sports content rather than a general interview."}
  };
  let currentMode="live",player=null,apiRequested=false,fallbackUsed=false,maxFallbackUsed=false,playbackTimer=null;
  function setStatus(label,message){
@@ -382,7 +383,7 @@
   if(currentMode!=="maxtv"||maxFallbackUsed)return;
   maxFallbackUsed=true;
   if(playbackTimer)clearTimeout(playbackTimer);
-  setStatus("MAX TV LIVE UNAVAILABLE · SWITCHING TO MAX SPORTS",reason+" Playing MAX TV GHANA’s official Max Sports highlights playlist in this same homepage player.");
+  setStatus("MAX TV LIVE UNAVAILABLE · SWITCHING TO MAX SPORTS",reason+" Playing a verified MAX TV GHANA football match highlight in this same homepage player.");
   loadFeed("maxsports");
  }
  function startYoutubeApi(){
@@ -410,7 +411,7 @@
        setStatus("SPORTYTV HIGHLIGHTS · PLAYING", "SportyTV’s official video player reports that a highlight is playing.");
       else if(currentMode==="maxtv"&&event.data===window.YT.PlayerState.PLAYING){if(playbackTimer)clearTimeout(playbackTimer);setStatus("MAX TV GHANA · PLAYING", "The verified MAX TV GHANA YouTube player reports that its live broadcast has started.");}
       else if(currentMode==="maxsports"&&event.data===window.YT.PlayerState.PLAYING)
-       setStatus("MAX SPORTS HIGHLIGHTS · PLAYING", "The official MAX TV GHANA Max Sports playlist reports that a video is playing.");
+       setStatus("MAX SPORTS HIGHLIGHTS · PLAYING", "The official MAX TV GHANA match-highlight video reports that playback has started.");
      },
      onError:event=>{
       const message="YouTube could not play this official feed (error "+event.data+").";
