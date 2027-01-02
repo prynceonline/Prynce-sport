@@ -124,3 +124,24 @@
 @media(max-width:900px){.sport-launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sport-launch-grid>a.sport-launch-card{min-height:180px}}
 @media(max-width:520px){.sport-launch-grid{grid-template-columns:1fr 1fr;gap:8px}.sport-launch-grid>a.sport-launch-card{min-height:155px}.sport-launch-content{left:11px;bottom:12px;gap:4px}.sport-launch-content b{font-size:16px}.sport-launch-content em{font-size:9px}.sport-launch-content small{font-size:7px}.sport-launch-arrow{width:25px;height:25px;right:9px;top:9px}}
 @media(prefers-reduced-motion:reduce){.sport-launch-image{transition:none}}
+
+/* PSS matchday cards — live source data, real club crests and official watch hand-off */
+.match-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.match-card{overflow:hidden;padding:0;border:1px solid #e8e0ee;border-radius:12px;background:#fff;color:#211a28;box-shadow:0 12px 28px #10051b12;transition:transform .18s ease,box-shadow .18s ease}
+.match-card:hover{transform:translateY(-2px);box-shadow:0 16px 34px #10051b1c}
+.match-card-header{background:linear-gradient(90deg,#faf7fd,#fff)}
+.match-card-matchup{min-height:126px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;padding:18px 14px}
+.match-team{gap:9px;min-width:0}
+.match-team strong{font-size:clamp(11px,1vw,14px);font-weight:800}
+.team-crest{position:relative;display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;overflow:hidden;border:1px solid #e9e2ef;border-radius:50%;background:linear-gradient(145deg,#f4edf9,#e9e0f0);color:#68428c;font-size:11px;font-weight:950}
+.team-crest img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4px;background:#fff}
+.match-team-away .team-crest{order:2}
+.match-team-away strong{order:1}
+.match-scoreboard{min-width:66px;padding:9px 10px;background:#21152f;color:#fff;border-radius:6px}
+.match-card-footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;background:#faf8fc}
+.match-card-footer .match-detail{font-size:10px}
+.match-watch-link{grid-column:1/-1;justify-self:start;color:#70449a;font-size:10px;font-weight:900;text-decoration:none;letter-spacing:.035em}
+.match-watch-link:hover{text-decoration:underline}
+@media(max-width:760px){.match-list{grid-template-columns:1fr}.match-card-matchup{min-height:112px}}
+@media(max-width:390px){.match-card-matchup{gap:5px;padding:15px 9px}.team-crest{flex-basis:34px;width:34px;height:34px}.match-team{gap:6px}.match-scoreboard{min-width:54px;padding:8px 6px}.match-team strong{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.match-card{transition:none}}
