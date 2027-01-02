@@ -93,3 +93,15 @@ The dependency-free QA script checks homepage artwork, broadcaster and provider-
 ### Broadcast rights
 
 PRYNCE SPORT links to or plays broadcasts only where the broadcaster or rights holder authorises access. It does not bypass subscriptions, DRM, logins, geographic restrictions or other access controls. A broadcaster page loading is not proof that live video playback has started.
+
+
+## One-tap fan controls
+
+- The homepage primary action and first photo card open `live.html?play=sportytv#watch-title`, which requests the official SportyTV public live embed only after the visitor chooses PLAY.
+- Opening `live.html` normally keeps the video unloaded until the visitor presses the channel's load control, preserving mobile data.
+- The big-screen SportyTV card is a clearly labelled PLAY control and opens the same official preview inside the existing player.
+- Home, Watch, Matches and Big screen remain available from the persistent quick-access dock on the homepage, live page and player.
+- A broadcaster page or iframe loading is not proof that a live match is playing; actual video playback is confirmed only by the media element's playing event.
+- The official destination may have no active event, may block embedding, or may limit availability by territory. No paid access, DRM or regional restriction is bypassed.
+
+The static QA script checks 62 markup and behavior invariants. Playwright covers the homepage one-tap route, big-screen SportyTV PLAY control, fixture data, channel filters, remote focus and published Wix pages.
