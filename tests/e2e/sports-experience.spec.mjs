@@ -307,3 +307,26 @@ test.describe("Published Wix experience", () => {
     await expect(page.locator(".channel-choice:visible")).toHaveCount(2);
   });
 });
+
+
+test.describe("PSS homepage artwork and free replay upgrade", () => {
+  test("homepage shows five real-photo sports and four simple one-tap actions", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
+    await page.goto("/");
+    await expect(page.locator(".sport-launch-card")).toHaveCount(5);
+    await expect(page.locator(".fan-quick-card")).toHaveCount(4);
+    await expect(page.locator(".sport-launch-card").filter({ hasText: "Boxing" })).toHaveCount(1);
+    await expect(page.locator(".fan-quick-recaps")).toHaveAttribute("href", "#match-recaps");
+    await expect(page.locator(".fan-quick-screen")).toContainText("Big screen");
+  });
+
+  test("big-screen rail exposes boxing, free replays and working Wikimedia image URLs", async ({ page }) => {
+    await page.goto("/player.html");
+    await expect(page.locator(".arena-shortcuts-grid > a")).toHaveCount(6);
+    await expect(page.locator(".arena-shortcuts-grid")).toContainText("Boxing & combat");
+    await expect(page.locator(".arena-shortcuts-grid")).toContainText("Free live sports & replays");
+    await expect(page.locator(".arena-shortcuts-grid")).toContainText("Match highlights & replays");
+    await expect(page.locator('img[src*="thumb.wikimedia.org"]')).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Watch again ↗" })).toHaveAttribute("href", "./index.html#match-recaps");
+  });
+});
