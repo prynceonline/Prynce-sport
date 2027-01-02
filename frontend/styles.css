@@ -145,3 +145,18 @@
 @media(max-width:760px){.match-list{grid-template-columns:1fr}.match-card-matchup{min-height:112px}}
 @media(max-width:390px){.match-card-matchup{gap:5px;padding:15px 9px}.team-crest{flex-basis:34px;width:34px;height:34px}.match-team{gap:6px}.match-scoreboard{min-width:54px;padding:8px 6px}.match-team strong{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.match-card{transition:none}}
+
+
+/* PSL + PSS · real-photo editorial hero stack */
+.editorial-photo{isolation:isolate}
+.hero-photo-stack{position:absolute;z-index:3;left:16px;bottom:52px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:min(72%,330px)}
+.hero-mini-card{display:grid;grid-template-columns:58px minmax(0,1fr) 16px;align-items:center;gap:9px;min-width:0;padding:8px;background:#100b17ed;border:1px solid #ffffff5c;color:#fff;text-decoration:none;box-shadow:0 8px 26px #0007;backdrop-filter:blur(10px)}
+.hero-mini-card img{width:58px;height:48px;object-fit:cover}
+.hero-mini-card span{display:grid;gap:3px;min-width:0}
+.hero-mini-card small{color:#cda9fa;font-size:7px;font-weight:950;letter-spacing:.13em}
+.hero-mini-card b{font-size:11px;white-space:nowrap}
+.hero-mini-card i{font-style:normal;color:#d9bdff}
+.hero-mini-card:hover{border-color:#d0a6ff;background:#20142d}
+.hero-mini-card:focus-visible{outline:3px solid #f0dcff;outline-offset:3px}
+@media(max-width:640px){.hero-photo-stack{left:9px;bottom:43px;width:calc(100% - 18px);gap:6px}.hero-mini-card{grid-template-columns:42px minmax(0,1fr) 12px;gap:6px;padding:6px}.hero-mini-card img{width:42px;height:38px}.hero-mini-card small{font-size:6px}.hero-mini-card b{font-size:9px}.editorial-photo figcaption{bottom:9px;left:10px;right:10px;font-size:7px}}
+@media(prefers-reduced-motion:reduce){.hero-mini-card{transition:none}}
