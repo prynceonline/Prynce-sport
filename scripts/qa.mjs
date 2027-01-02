@@ -49,3 +49,7 @@ assert.ok(home.includes("maxsports:{src:youtube(\"videoseries?list=\"+maxSportsP
 assert.ok(home.includes("if(mode===\"maxtv\")playbackTimer=setTimeout") && home.includes("fallbackToMaxSports"), "MAX TV live must automatically fall back to official sports highlights if no live stream starts");
 assert.ok(home.includes("OPEN VERIFIED MAX TV LIVE") && home.includes("max.com.gh/tv/"), "MAX TV must retain direct links to verified official destinations");
 assert.ok(styles.includes(".sports-home .home-match-matchup b{color:#f2eaff") && styles.includes(".sports-home .home-live-matches h2{color:#fff"), "homepage match text and headings must remain readable on dark backgrounds");
+
+const serviceWorker = await read("frontend/service-worker.js");
+assert.ok(serviceWorker.includes("prynce-sport-shell-v8"), "service worker must refresh the cached homepage after the MAX TV repair");
+assert.ok(home.includes("psl-max-tv-repair-13"), "homepage must bust the stale mobile stylesheet cache");
