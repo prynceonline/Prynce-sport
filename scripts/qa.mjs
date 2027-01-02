@@ -152,7 +152,7 @@ assert.ok(home.includes('const maxSportsPlaylist="PLyLZF1xlLyAGrWYMAJbDjUnGO26TG
 assert.ok(home.includes('const maxSportsVideo="tAVzcXVQ-tA"') && home.includes('maxsports:{src:youtube(maxSportsVideo)'), "Max Sports mode must start with a verified official football match highlight, not the mixed channel playlist");
 assert.ok(home.includes('function fallbackToMaxSports(reason)') && home.includes('currentMode==="maxtv")fallbackToMaxSports(message+') && home.includes('currentMode==="maxtv")fallbackToMaxSports("The embedded Max TV player could not initialise.'), "Max TV player errors must fall back to official Max Sports content in the same player");
 assert.ok(home.includes('MAX SPORTS HIGHLIGHTS · PLAYING'), "Max Sports must only show playing after the official player reports playback");
-assert.ok(home.includes('data-home-mode="maxsports"'), "Max Sports must be selectable without navigating away from the homepage");
+assert.ok(!home.includes('data-home-mode="maxsports"') && !home.includes('data-home-mode="highlights"'), "homepage channel selector must stay focused on live TV, not highlight or replay modes");
 assert.ok(home.includes('maxtv:{src:"https://max.com.gh/tv/",officialPage:true'), "MAX TV official live page must load inside the shared homepage player");
 assert.ok(home.includes('href="https://max.com.gh/tv/"') && home.includes('href="https://3news.com/live/tv3"'), "MAX TV and TV3 official live pages must remain available as fallback links");
 assert.ok(home.includes('MAX TV GHANA · OFFICIAL LIVE PLAYER') && home.includes('MAX TV live broadcast when available'), "Max TV must load its official live page and use an honest fallback poster without claiming unverified playback");
