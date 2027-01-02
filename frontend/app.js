@@ -58,7 +58,8 @@ function renderHomeMatchPreview(matches) {
     .sort((a, b) => kickoff(a) - kickoff(b));
   const latestResults = valid.filter((match) => match.status === "Finished")
     .sort((a, b) => kickoff(b) - kickoff(a));
-  const usable = [...live, ...upcoming, ...recentFinished, ...nextFixtures, ...latestResults].slice(0, 3);
+  const fallbackResults = latestResults.filter((match) => !recentFinished.includes(match));
+  const usable = [...live, ...upcoming, ...recentFinished, ...nextFixtures, ...fallbackResults].slice(0, 3);
   if (!usable.length) {
     if (state) state.textContent = "FIXTURES CONNECTING";
     const empty = document.createElement("p");
