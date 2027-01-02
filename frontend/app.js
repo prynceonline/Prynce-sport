@@ -46,7 +46,7 @@ function normaliseMatch(match, league) {
     country: "",
     leagueShortcut: match.leagueShortcut || league?.leagueShortcut || "",
     kickoff_at: match.matchDateTimeUTC || match.matchDateTime || null,
-    status: match.matchIsFinished ? "Finished" : "Scheduled / result pending",
+    status: match.matchIsFinished === true || String(match.matchIsFinished).toLowerCase() === "true" || String(match.status || match.matchStatus || "").toLowerCase() === "finished" ? "Finished" : (match.matchIsRunning === true || String(match.matchIsRunning).toLowerCase() === "true" || match.isLive === true || ["live","in_play","in-play"].includes(String(match.status || match.matchStatus || "").toLowerCase())) ? "Live" : "Scheduled / result pending",
     home_score: score?.home ?? null,
     away_score: score?.away ?? null
   };
@@ -71,7 +71,7 @@ function renderMatches(matches, providerName) {
     competition.textContent = match.competition;
     const state = document.createElement("span");
     state.className = "match-state";
-    state.textContent = match.status === "Finished" ? "FULL TIME" : "FIXTURE";
+    state.textContent = match.status === "Finished" ? "FULL TIME" : match.status === "Live" ? "● LIVE NOW" : "FIXTURE";
     header.append(competition, state);
 
     const matchup = document.createElement("div");
@@ -115,7 +115,7 @@ function renderMatches(matches, providerName) {
     }
     const resultState = document.createElement("span");
     resultState.className = "match-result-state";
-    resultState.textContent = match.status;
+    resultState.textContent = match.status === "Live" ? "LIVE NOW · provider-confirmed" : match.status;
     footer.append(date, resultState);
 
     card.append(header, matchup, footer);
