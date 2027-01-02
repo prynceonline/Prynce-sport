@@ -23,7 +23,7 @@ const MATCH_CACHE_TTL_MS = 45 * 1000;
 let availableLeagues = [];
 let loadedMatches = [];
 
-function setStatus(message) {
+function setMatchStatus(message) {
   if (statusNode?.lastChild) statusNode.lastChild.textContent = " " + message;
 }
 
@@ -118,7 +118,7 @@ function showMessage(title, message, statusText) {
   const paragraph = document.createElement("p");
   paragraph.textContent = message;
   matchArea.append(heading, paragraph);
-  setStatus(statusText);
+  setMatchStatus(statusText);
 }
 
 function latestScore(match) {
@@ -311,7 +311,7 @@ function renderMatches(matches, providerName) {
     list.append(card);
   });
   matchArea.append(list);
-  setStatus(visibleMatches.length + " of " + matches.length + " matches · " + providerName);
+  setMatchStatus(visibleMatches.length + " of " + matches.length + " matches · " + providerName);
 }
 
 function buildOfficialRecapSearch(match) {
@@ -492,7 +492,7 @@ async function loadSelectedLeague() {
 
 async function loadMatches() {
   if (refreshButton) { refreshButton.disabled = true; refreshButton.setAttribute("aria-busy", "true"); }
-  setStatus("Connecting…");
+  setMatchStatus("Connecting…");
   try {
     if (!endpoint && !availableLeagues.length) {
       availableLeagues = await discoverLeagues();
