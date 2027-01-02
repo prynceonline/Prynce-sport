@@ -43,19 +43,16 @@ function renderHomeMatchPreview(matches) {
   const usable = (Array.isArray(matches) ? matches : []).filter((match) => match.home && match.away);
   const live = usable.filter((match) => match.status === "Live")
     .sort((a, b) => String(a.competition || "").localeCompare(String(b.competition || "")));
-  const upcoming = usable.filter((match) => match.status !== "Live" && match.status !== "Finished" &&
-    match.kickoff_at && !Number.isNaN(new Date(match.kickoff_at).getTime()) && new Date(match.kickoff_at).getTime() >= now)
-    .sort((a, b) => new Date(a.kickoff_at).getTime() - new Date(b.kickoff_at).getTime());
-  const featured = [...live, ...upcoming].slice(0, 6);
+  const featured = live.slice(0, 6);
   if (!featured.length) {
-    if (state) state.textContent = "NO LIVE OR UPCOMING MATCHES IN THIS FEED";
+    if (state) state.textContent = "NO PROVIDER-CONFIRMED LIVE MATCHES";
     const empty = document.createElement("p");
     empty.className = "home-match-empty";
-    empty.textContent = "No provider-confirmed live games or upcoming fixtures are available in this competition feed right now. Highlights remain available in the player above.";
+    empty.textContent = "No provider-confirmed live games are available in this feed right now. Upcoming fixtures and recorded highlights are kept separate from live matches.";
     root.append(empty);
     return;
   }
-  if (state) state.textContent = live.length ? live.length + " LIVE NOW" + (upcoming.length ? " · " + Math.min(upcoming.length, Math.max(0, 6 - live.length)) + " UPCOMING" : "") : "UPCOMING FIXTURES · NOT LIVE YET";
+  if (state) state.textContent = live.length + " LIVE NOW";
   featured.forEach((match) => {
     const isLive = match.status === "Live";
     const card = document.createElement("article");
@@ -106,7 +103,7 @@ function renderHomeMatchPreview(matches) {
     play.type = "button";
     play.className = "home-match-play";
     play.textContent = isLive ? "OPEN LIVE TV PLAYER ▶" : "OPEN SPORTYTV CHANNEL ▶";
-    play.setAttribute("aria-label", "Open the homepage sports TV player for " + match.home + " versus " + match.away);
+    play.setAttribute("aria-label", "OPEN LIVE TV PLAYER for " + match.home + " versus " + match.away);
     play.addEventListener("click", () => window.dispatchEvent(new CustomEvent("prynce:play-live-match", { detail: { home: match.home, away: match.away, competition: match.competition } })));
     card.append(competition, status, artwork, matchup, time, play);
     root.append(card);
@@ -145,7 +142,10 @@ function normaliseMatch(match, league) {
     country: "",
     leagueShortcut: match.leagueShortcut || league?.leagueShortcut || "",
     kickoff_at: match.matchDateTimeUTC || match.matchDateTime || null,
-    status: match.matchIsFinished ? "Finished" : match.matchIsRunning ? "Live" : "Scheduled / result pending",
+    status: (match.matchIsFinished === true || String(match.matchIsFinished).toLowerCase() === "true" || String(match.status || match.matchStatus || "").toLowerCase() === "finished")
+      ? "Finished"
+      : (match.matchIsRunning === true || String(match.matchIsRunning).toLowerCase() === "true" || match.isLive === true || ["live", "in_play", "in-play"].includes(String(match.status || match.matchStatus || "").toLowerCase()))
+        ? "Live" : "Scheduled / result pending",
     home_score: score?.home ?? null,
     away_score: score?.away ?? null
   };
@@ -412,7 +412,13 @@ async function discoverLeagues() {
       leagueSeason: Number(league.leagueSeason || league.LeagueSeason || season)
     });
   });
-  const leagues = Array.from(unique.values()).sort((a, b) => a.leagueName.localeCompare(b.leagueName));
+  const priority = ["pl", "ucl", "bl1", "pd", "sa", "fl1", "ded", "ppl", "el", "cl"];
+  const rank = (league) => {
+    const index = priority.indexOf(String(league.leagueShortcut || "").toLowerCase());
+    return index < 0 ? priority.length : index;
+  };
+  const leagues = Array.from(unique.values()).sort((a, b) =>
+    rank(a) - rank(b) || a.leagueName.localeCompare(b.leagueName));
   try { sessionStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), leagues })); } catch (_) {}
   return leagues;
 }
@@ -451,7 +457,7 @@ async function loadSelectedLeague() {
     return;
   }
   if (!competitionFilter) {
-    const liveLeagueSet = availableLeagues.slice(0, 24);
+    const liveLeagueSet = availableLeagues.slice(0, 36);
     const results = await Promise.allSettled(liveLeagueSet.map(async (league) => {
       const url = "https://api.openligadb.de/getmatchdata/" + encodeURIComponent(league.leagueShortcut) + "/" + league.leagueSeason;
       const payload = await fetchJson(url);
