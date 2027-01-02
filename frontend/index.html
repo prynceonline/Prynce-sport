@@ -7,7 +7,7 @@
   <meta name="description" content="PRYNCE SPORT — Ghana-first live sports TV, match centre and official broadcaster directory.">
   <title>PRYNCE SPORT — The Matchday Destination</title>
   <link rel="preconnect" href="https://static.wixstatic.com">
-  <link rel="stylesheet" href="./styles.css?v=20270102-pss-sportytv-live-first-5">
+  <link rel="stylesheet" href="./styles.css?v=20270102-pss-maxtv-home-channel-6">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 </head>
@@ -21,16 +21,20 @@
 
   <main>
     <section class="home-watch-now" id="home-watch-now" aria-labelledby="home-watch-title">
-      <div class="home-watch-head"><div><p class="eyebrow"><span class="live-pulse"></span> YOUR FRONT-ROW SCREEN · SPORTYTV</p><h1 id="home-watch-title">OPEN. <em>PRESS PLAY.</em> WATCH.</h1><p>Play SportyTV matchday coverage here. For live games, jump straight to SportyTV’s official live match centre or open its Android app.</p></div><span class="home-watch-state" id="home-watch-state">SPORTYTV MATCHDAY VIDEO · PRESS PLAY</span></div>
-      <div class="home-watch-frame">
+      <div class="home-watch-head"><div><p class="eyebrow"><span class="live-pulse"></span> YOUR FRONT-ROW SCREEN · SPORTYTV + MAX TV</p><h1 id="home-watch-title">OPEN. <em>PRESS PLAY.</em> WATCH.</h1><p>Choose SportyTV highlights or Max TV live from Ghana. Tap a channel below to load its official viewing page right here.</p></div><span class="home-watch-state" id="home-watch-state">SPORTYTV MATCHDAY VIDEO · PRESS PLAY</span></div>
+      <div class="home-watch-frame home-tv-stage">
         <iframe id="home-sportytv-frame" title="SportyTV official matchday coverage and highlights" src="https://www.youtube-nocookie.com/embed/tDSPqqH0t04?autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <div class="home-watch-fallback" id="home-watch-fallback"><b>SPORTYTV OFFICIAL MATCHDAY COVERAGE</b><a href="https://sporty.com/football/matches/live" target="_blank" rel="noopener noreferrer">OPEN LIVE MATCH CENTRE ↗</a></div>
+      </div>
+      <div class="home-tv-switch" role="group" aria-label="Choose a live sports channel">
+        <button type="button" class="home-tv-tab is-active" data-home-channel="sportytv" aria-pressed="true"><b>▶ SPORTYTV</b><small>Official highlights & live links</small></button>
+        <button type="button" class="home-tv-tab" data-home-channel="maxtv" aria-pressed="false"><b>● MAX TV GHANA</b><small>Official live television</small></button>
+        <a class="home-tv-open" href="https://max.com.gh/tv/" target="_blank" rel="noopener noreferrer">OPEN MAX TV ↗</a>
       </div>
       <div class="home-watch-actions">
         <a class="home-watch-action home-watch-action-live" href="https://play.google.com/store/apps/details?id=com.sporty.android" target="_blank" rel="noopener noreferrer"><b>▶ WATCH LIVE IN SPORTYTV</b><small>Open / install official Android app</small></a>
         <a class="home-watch-action" href="https://sporty.com/football/matches/live" target="_blank" rel="noopener noreferrer"><b>● LIVE GAMES NOW</b><small>Official live match centre · scores</small></a>
         <a class="home-watch-action" href="https://www.youtube.com/@sportytvafrica/videos" target="_blank" rel="noopener noreferrer"><b>↺ MATCH HIGHLIGHTS</b><small>Official SportyTV video library</small></a>
-      </div>     <p class="home-watch-note">Live match centre and official app open SportyTV’s own service. Live video is available only for events SportyTV carries in Ghana; selected matches may show scores without a stream.</p>
+      </div>     <p class="home-watch-note">SportyTV matchday video is shown above. Select MAX TV GHANA to load its official live-TV page. Live availability depends on the broadcaster and event rights.</p>
       <div class="home-live-match-cta"><div><span class="home-live-dot"></span><div><b>FIND A GAME PLAYING NOW</b><small>Live football scores and current events, refreshed by SportyTV.</small></div></div><a href="https://sporty.com/football/matches/live" target="_blank" rel="noopener noreferrer">OPEN LIVE MATCH CENTRE ↗</a></div>
 </section>
     <section class="editorial-hero">
@@ -275,5 +279,22 @@
   <script src="./config.js"></script>
   <script src="./app.js?v=20270102-pss-watch-first-1"></script>
   <script src="./pwa.js"></script>
+<script>
+(() => {
+ const frame=document.getElementById("home-sportytv-frame");
+ const note=document.getElementById("home-tv-note");
+ const tabs=document.querySelectorAll("[data-home-channel]");
+ if(!frame||!tabs.length)return;
+ const sources={
+  sporty:{src:"https://www.youtube-nocookie.com/embed/tDSPqqH0t04?autoplay=1&mute=1&playsinline=1&controls=1&rel=0",title:"SportyTV official matchday coverage and highlights",note:"SportyTV matchday coverage. For live events, use its official live channel or app when a broadcast is available in Ghana."},
+  max:{src:"https://max.com.gh/tv/",title:"Max TV Ghana official live television",note:"Loading Max TV’s official live-TV page. If the broadcaster player cannot be embedded in this browser, use OPEN MAX TV to watch directly on Max’s website."}
+ };
+ tabs.forEach(tab=>tab.addEventListener("click",()=>{
+  const channel=tab.dataset.homeChannel==="maxtv"?"max":"sporty",source=sources[channel];
+  frame.src=source.src;frame.title=source.title;if(note)note.textContent=source.note;
+  tabs.forEach(item=>{const active=item===tab;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
+ }));
+})();
+</script>
 </body>
 </html>
