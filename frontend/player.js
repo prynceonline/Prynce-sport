@@ -1,6 +1,7 @@
 "use strict";
 const cinemaPlayer=document.getElementById("cinema-player");
 const fullscreenButton=document.getElementById("fullscreen-player");
+const officialPreviewButton=document.getElementById("load-official-embed");
 const video=document.getElementById("sports-video");
 const container=document.querySelector("[data-shaka-player-container]");
 const form=document.getElementById("stream-form");
@@ -71,21 +72,21 @@ const officialFrame=document.getElementById("official-live-frame");
 const channelSubtitle=document.getElementById("channel-subtitle");
 const SPORTY_CHANNEL_ID="UCwu87p766uwEyzG1p8dEMlg";
 const SPORTY_LIVE_EMBED="https://www.youtube-nocookie.com/embed/live_stream?channel="+SPORTY_CHANNEL_ID+"&autoplay=1&mute=1&playsinline=1&rel=0";
-function showOfficialSportyTV(){
+function showOfficialSportyTV(loadPreview=false){
   stopHls();if(player){player.unload().catch(()=>{});}
   if(video){video.pause();video.hidden=true;}
   if(officialFrame){
     officialFrame.hidden=false;
-    if(!officialFrame.src)officialFrame.src=SPORTY_LIVE_EMBED;
-    placeholder.hidden=true;
-    setStatus("OFFICIAL SPORTYTV EMBED REQUESTED · YouTube may block third-party playback. If unavailable or error 150 appears, use Open official live channel.");
+    if(loadPreview){officialFrame.src=SPORTY_LIVE_EMBED;placeholder.hidden=true;setStatus("REQUESTING OFFICIAL SPORTYTV PREVIEW · waiting for broadcaster video. Playback is not confirmed.");}
+    else{officialFrame.removeAttribute("src");placeholder.hidden=false;setStatus("READY · choose Load SportyTV preview or open the official live channel. No live video is claimed.");}
   }
   if(channelSubtitle)channelSubtitle.textContent="SPORTYTV · OFFICIAL CHANNEL · EMBED MAY BE RESTRICTED";
   document.querySelectorAll(".channel-choice").forEach((node)=>node.classList.toggle("is-active",node.dataset.channel==="sportytv"));
 }
-officialFrame?.addEventListener("load",()=>setStatus("OFFICIAL YOUTUBE EMBED PAGE LOADED · video playback is not confirmed. If YouTube shows unavailable or error 150, use “Open official live channel” or the SportyTV app."));
+officialFrame?.addEventListener("load",()=>setStatus("YOUTUBE EMBED PAGE LOADED · video playback is not confirmed. If unavailable or error 150 appears, use the official live channel link or app."));
 officialFrame?.addEventListener("error",()=>setStatus("OFFICIAL EMBED UNAVAILABLE · open SportyTV’s verified live streams directly or choose another authorised broadcaster."));
-document.querySelectorAll('[data-channel="sportytv"]').forEach((button)=>button.addEventListener("click",showOfficialSportyTV));
+document.querySelectorAll('[data-channel="sportytv"]').forEach((button)=>button.addEventListener("click",()=>showOfficialSportyTV(true)));
+officialPreviewButton?.addEventListener("click",()=>showOfficialSportyTV(true));
 
-const source=new URLSearchParams(window.location.search).get("src");if(source&&isHttpUrl(source)){if(officialFrame)officialFrame.hidden=true;if(video)video.hidden=false;urlInput.value=source;loadStream(source);}else{showOfficialSportyTV();}
+const source=new URLSearchParams(window.location.search).get("src");if(source&&isHttpUrl(source)){if(officialFrame)officialFrame.hidden=true;if(video)video.hidden=false;urlInput.value=source;loadStream(source);}else{showOfficialSportyTV(false);}
 const year=document.getElementById("year");if(year)year.textContent=String(new Date().getFullYear());
