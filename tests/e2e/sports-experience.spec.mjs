@@ -306,6 +306,22 @@ test.describe("Published Wix experience", () => {
     await page.getByRole("button", { name: "Multi-sport", exact: true }).click();
     await expect(page.locator(".channel-choice:visible")).toHaveCount(2);
   });
+
+  test("published Wix homepage serves the five sports cards and four simple quick actions", async ({ page }) => {
+    await page.goto(liveHome, { waitUntil: "domcontentloaded" });
+    await expect(page.locator(".sport-launch-card")).toHaveCount(5);
+    await expect(page.locator(".fan-quick-card")).toHaveCount(4);
+    await expect(page.locator(".recap-library-actions a")).toHaveCount(2);
+    await expect(page.locator(".fan-quick-recaps")).toHaveAttribute("href", "#match-recaps");
+  });
+
+  test("published Wix big-screen page serves all six free sports and replay destinations", async ({ page }) => {
+    await page.goto(liveHome + "player.html", { waitUntil: "domcontentloaded" });
+    await expect(page.locator(".arena-shortcuts-grid > a")).toHaveCount(6);
+    await expect(page.locator(".arena-shortcuts-grid a[href='https://1highlight.com/']")).toHaveCount(1);
+    await expect(page.locator(".arena-shortcuts-grid a[href='https://eurovisionsport.com/en']")).toHaveCount(1);
+    await expect(page.locator('img[src*="thumb.wikimedia.org"]')).toHaveCount(0);
+  });
 });
 
 
