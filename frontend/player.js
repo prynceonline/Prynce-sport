@@ -78,12 +78,12 @@ function showOfficialSportyTV(){
     officialFrame.hidden=false;
     if(!officialFrame.src)officialFrame.src=SPORTY_LIVE_EMBED;
     placeholder.hidden=true;
-    setStatus("LOADING OFFICIAL SPORTYTV LIVE CHANNEL · muted autoplay requested; actual playback depends on a current live broadcast and YouTube availability.");
+    setStatus("OFFICIAL SPORTYTV EMBED REQUESTED · YouTube may block third-party playback. If unavailable or error 150 appears, use Open official live channel.");
   }
-  if(channelSubtitle)channelSubtitle.textContent="SPORTYTV · OFFICIAL LIVE CHANNEL · AUTOPLAY MUTED";
+  if(channelSubtitle)channelSubtitle.textContent="SPORTYTV · OFFICIAL CHANNEL · EMBED MAY BE RESTRICTED";
   document.querySelectorAll(".channel-choice").forEach((node)=>node.classList.toggle("is-active",node.dataset.channel==="sportytv"));
 }
-officialFrame?.addEventListener("load",()=>setStatus("OFFICIAL YOUTUBE PLAYER FRAME LOADED · this page cannot verify video inside the broadcaster iframe. If the screen is blank or no match appears, use “Open live channel” or the official SportyTV app."));
+officialFrame?.addEventListener("load",()=>setStatus("OFFICIAL YOUTUBE EMBED PAGE LOADED · video playback is not confirmed. If YouTube shows unavailable or error 150, use “Open official live channel” or the SportyTV app."));
 officialFrame?.addEventListener("error",()=>setStatus("OFFICIAL EMBED UNAVAILABLE · open SportyTV’s verified live streams directly or choose another authorised broadcaster."));
 document.querySelectorAll('[data-channel="sportytv"]').forEach((button)=>button.addEventListener("click",showOfficialSportyTV));
 
