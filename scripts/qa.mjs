@@ -15,6 +15,9 @@ assert.ok(home.includes('id="home-sportytv-frame"'), "homepage must open on the 
 assert.ok(home.includes('id="home-match-cards"'), "live match shelf must sit on the homepage");
 assert.ok(home.includes('class="home-tv-switch"'), "channel controls must stay on the homepage");
 assert.ok(home.includes('data-home-mode="highlights"') && home.includes("SPORTYTV HIGHLIGHTS"), "viewer must be able to play SportyTV highlights in the homepage player");
+assert.ok(home.indexOf('class="home-tv-switch"') < home.indexOf('class="home-live-matches"'), "live channel and highlights controls must appear immediately below the homepage player, before the match shelf");
+assert.ok(home.includes('if(!window.YT||!window.YT.Player||player)return;'), "YouTube API callbacks must not attach duplicate players");
+assert.ok(home.includes('if(mode==="live")fallbackUsed=false;'), "manual SportyTV live retries must reset the automatic highlights fallback");
 assert.ok(home.includes('id="home-fullscreen"') && home.includes("requestFullscreen"), "viewer must offer a full-screen player control");
 assert.ok(home.includes('id="home-refresh-matches"') && app.includes("prynce:refresh-matches"), "viewer must offer a one-tap live match refresh");
 assert.ok(home.includes("home-live-matches") && home.indexOf("home-live-matches") < home.indexOf("home-tv-switch"), "live games must appear before channel controls");
