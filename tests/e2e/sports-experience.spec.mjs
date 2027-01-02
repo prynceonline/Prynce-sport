@@ -391,7 +391,21 @@ test.describe("PSS homepage artwork and free replay upgrade", () => {
     await expect(page.locator("#home-watch-now")).toBeVisible();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.locator('a[href="https://max.com.gh/tv/"]')).toHaveCount(1);
-    await expect(page.locator('a[href="https://www.youtube.com/@maxtvghana/videos"]')).toHaveCount(1);
+    await expect(page.locator('a[href="https://www.youtube.com/playlist?list=PLyLZF1xlLyAGrWYMAJbDjUnGO26TGDOjN"]')).toHaveCount(1);
+  });
+
+  test("Max Sports highlights play in the same homepage player without navigation", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
+    await page.route("https://www.youtube-nocookie.com/**", route => route.fulfill({
+      status: 200, contentType: "text/html", body: "<!doctype html><title>Max Sports playlist embed test</title>"
+    }));
+    await page.goto("/");
+    const frame = page.locator("#home-sportytv-frame");
+    await page.getByRole("button", { name: /MAX SPORTS HIGHLIGHTS/ }).click();
+    await expect(frame).toHaveAttribute("src", /youtube-nocookie\\.com\\/embed\\/videoseries.*list=PLyLZF1xlLyAGrWYMAJbDjUnGO26TGDOjN/);
+    await expect(page.locator("#home-watch-now")).toBeVisible();
+    await expect(page).toHaveURL(/\\/$/);
+    await expect(page.locator('a[href="https://www.youtube.com/playlist?list=PLyLZF1xlLyAGrWYMAJbDjUnGO26TGDOjN"]')).toHaveCount(1);
   });
 
   test("big-screen rail exposes boxing, free replays and working Wikimedia image URLs", async ({ page }) => {
