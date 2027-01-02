@@ -32,7 +32,7 @@ assert.ok(!home.includes('alt="El Wak Stadium during a Ghana Premier League matc
 assert.ok(home.includes('id="global-sport-rail"') && count(home, /class="global-sport-card(?: global-sport-card-feature)?"/g) === 4, "homepage must include four image-led global competition destination cards");
 assert.ok(styles.includes(".global-sport-card:focus-visible") && styles.includes("@media(max-width:440px)"), "global competition rail must have accessible focus and compact mobile layout");
 assert.ok(home.includes("Basketball · data integration pending") && home.includes("Tennis · data integration pending"), "unsupported fixture feeds must not be presented as working filters");
-assert.ok(home.includes("Current fixture provider: OpenLigaDB football competitions"), "match data scope must be disclosed");
+assert.ok(home.includes("Source: OpenLigaDB public football competition and match data"), "match data scope must be disclosed");
 assert.ok(uniqueIds(home), "homepage IDs must be unique");
 
 assert.ok(player.includes('class="arena-shortcuts"') && player.includes("REMOTE READY · 4 DESTINATIONS"), "big-screen player must include a dedicated destination control desk");
@@ -66,4 +66,4 @@ assert.ok(styles.includes("@media(max-width:760px){.match-list"), "match cards m
 
 assert.ok(credits.includes("CC BY-SA 4.0"), "photography licence credits must remain visible");
 assert.ok(credits.includes("JaumeBG") && credits.includes("All Blacks vs Argentina"), "rugby photograph author and source must be credited");
-console.log("PRYNCE SPORT QA PASS — 37 assertions");
+console.log("PRYNCE SPORT QA PASS — 45 assertions");
