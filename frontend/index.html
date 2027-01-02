@@ -482,7 +482,8 @@
       else if(currentMode==="highlights")showPoster(message+" Open the official SportyTV video library below.");
       else if(currentMode==="maxtv")fallbackToMaxSports(message+" Switching to the official Max Sports playlist. ");
       else if(currentMode==="tv3")showPoster(message+" Open the official TV3 Ghana live page below.");
-      else if(currentMode==="maxsports")showPoster(message+" Open the official Max TV sports video library below.");\n      else showPoster(message+" Open the broadcaster’s official channel destination below.");
+      else if(currentMode==="maxsports")showPoster(message+" Open the official Max TV sports video library below.");
+      else showPoster(message+" Open the broadcaster’s official channel destination below.");
      },
      onAutoplayBlocked:()=>setStatus(currentMode==="live"?"SPORTYTV LIVE · TAP PLAY":currentMode==="maxtv"?"MAX TV GHANA · TAP PLAY":currentMode==="maxsports"?"MAX SPORTS · TAP PLAY":currentMode==="tv3"?"TV3 GHANA · TAP PLAY":"SPORTYTV HIGHLIGHTS · TAP PLAY","Your browser blocked automatic playback. Tap Play in the video controls; the video remains in this homepage player.")
     }
@@ -492,7 +493,8 @@
    else if(currentMode==="highlights")showPoster("The embedded player could not initialise. Open the official SportyTV video library below.");
    else if(currentMode==="maxtv")fallbackToMaxSports("The embedded Max TV player could not initialise. ");
    else if(currentMode==="tv3")showPoster("The embedded TV3 player could not initialise. Open the official TV3 Ghana live page below.");
-   else if(currentMode==="maxsports")showPoster("The Max TV match highlight could not initialise. Open the official Max TV sports video library below.");\n   else showPoster("The official Ghanaian TV channel could not initialise in the embedded player.");
+   else if(currentMode==="maxsports")showPoster("The Max TV match highlight could not initialise. Open the official Max TV sports video library below.");
+   else showPoster("The official Ghanaian TV channel could not initialise in the embedded player.");
   }
  }
  window.onYouTubeIframeAPIReady=attachYoutubePlayer;
