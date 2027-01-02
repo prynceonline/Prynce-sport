@@ -7,7 +7,7 @@
   <meta name="description" content="PRYNCE SPORT — Ghana-first live sports TV, match centre and official broadcaster directory.">
   <title>PRYNCE SPORT — The Matchday Destination</title>
   <link rel="preconnect" href="https://static.wixstatic.com">
-  <link rel="stylesheet" href="./styles.css?v=20270102-pss-discovery-search">
+  <link rel="stylesheet" href="./styles.css?v=20270102-pss-match-spotlight">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 </head>
@@ -104,6 +104,25 @@
       </div>
     </section>
 
+    <section class="fixture-spotlight" id="fixture-spotlight" aria-labelledby="fixture-spotlight-title">
+      <div class="fixture-spotlight-backdrop" aria-hidden="true"></div>
+      <div class="fixture-spotlight-inner">
+        <div class="fixture-spotlight-heading"><p class="eyebrow">THE NEXT BIG GAME</p><span class="fixture-live-state" id="spotlight-state">MATCHDAY SPOTLIGHT</span></div>
+        <div class="fixture-spotlight-copy">
+          <p class="fixture-competition" id="spotlight-competition">Fixtures from the match centre</p>
+          <h2 id="fixture-spotlight-title">Your matchday.<br><em>Your front row seat.</em></h2>
+          <p class="fixture-spotlight-note" id="spotlight-note">Choose a competition to discover its next fixture, team crests and kickoff time.</p>
+        </div>
+        <div class="fixture-matchup" id="spotlight-matchup" aria-live="polite">
+          <div class="fixture-team"><span class="fixture-team-crest">FC</span><b>Home team</b></div>
+          <span class="fixture-versus">VS</span>
+          <div class="fixture-team"><span class="fixture-team-crest">FC</span><b>Away team</b></div>
+        </div>
+        <div class="fixture-spotlight-actions"><a class="fixture-watch-cta" href="./live.html#channels">Find official watch options ↗</a><a class="fixture-more-link" href="#matches">Explore all fixtures ↓</a></div>
+        <p class="fixture-availability" id="spotlight-availability">Broadcast availability depends on the competition, territory and rights-holder.</p>
+      </div>
+    </section>
+
     <section class="editorial-section match-centre" id="matches">
       <div class="editorial-heading">
         <div><p class="eyebrow">THE MATCH CENTRE</p><h2>Stay close to the game.</h2><p>Choose a sport, region and competition. Fixtures and scores appear only when returned by the connected data source.</p></div>
@@ -155,7 +174,7 @@
 
   <footer class="sports-footer"><a class="brand" href="./"><span class="brand-mark">P</span><span>PRYNCE <b>SPORT</b></span></a><span>Ghana first · Global sports · Built for fans</span><span>© <span id="year"></span> PRYNCE SPORT</span><span id="install-status">Connected to the world.</span></footer>
   <script src="./config.js"></script>
-  <script src="./app.js?v=20270102-pss-discovery-search"></script>
+  <script src="./app.js?v=20270102-pss-match-spotlight"></script>
   <script src="./pwa.js"></script>
 </body>
 </html>
