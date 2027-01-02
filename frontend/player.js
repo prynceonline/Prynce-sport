@@ -30,6 +30,9 @@ function loadWithHls(source){
 }
 async function loadStream(value){
   const source=value.trim();
+  video.muted=true;
+  video.playsInline=true;
+  video.autoplay=true;
   if(!isHttpUrl(source)){setStatus("Enter a valid HTTP or HTTPS stream URL.");return;}
   if(officialFrame)officialFrame.hidden=true;
   if(video)video.hidden=false;
@@ -70,7 +73,7 @@ const SPORTY_CHANNEL_ID="UCwu87p766uwEyzG1p8dEMlg";
 const SPORTY_LIVE_EMBED="https://www.youtube-nocookie.com/embed/live_stream?channel="+SPORTY_CHANNEL_ID+"&autoplay=1&mute=1&playsinline=1&rel=0";
 function showOfficialSportyTV(){
   stopHls();if(player){player.unload().catch(()=>{});}
-  if(video)video.hidden=true;
+  if(video){video.pause();video.hidden=true;}
   if(officialFrame){
     officialFrame.hidden=false;
     if(!officialFrame.src)officialFrame.src=SPORTY_LIVE_EMBED;
