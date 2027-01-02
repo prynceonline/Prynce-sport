@@ -108,3 +108,30 @@
 @media(max-width:900px){.editorial-hero{grid-template-columns:1fr;min-height:0;padding-top:54px}.editorial-copy{max-width:760px}.editorial-photo{height:clamp(250px,48vw,390px);width:calc(100% - 14px)}.sport-launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.header-watch-link{display:none}}
 @media(max-width:640px){.sports-home .topbar{height:66px}.editorial-hero{gap:28px;padding:43px 18px 62px}.editorial-copy h1{font-size:clamp(50px,13vw,66px);line-height:.93;margin:18px 0}.editorial-intro{font-size:14px;line-height:1.65}.editorial-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}.editorial-actions .primary{grid-column:1/-1;justify-content:space-between;min-height:52px}.editorial-actions .editorial-link{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:10px 3px;font-size:10px}.editorial-photo{height:clamp(210px,61vw,270px);width:calc(100% - 8px);box-shadow:8px 8px 0 #603b83}.hero-proof{margin-top:23px;font-size:8px;gap:7px}.hero-bottomline{left:18px;right:18px;bottom:17px;font-size:8px}.sport-launch-rail{padding:19px 18px}.sport-launch-heading{font-size:8px}.sport-launch-grid{gap:7px}.sport-launch-grid>a{grid-template-columns:32px minmax(0,1fr) 10px;padding:11px 9px;gap:8px}.sport-launch-icon{width:31px;height:31px;font-size:15px}.sport-launch-grid b{font-size:11px}.sport-launch-grid small{font-size:8px}.matchday-command{padding:31px 18px}.matchday-command:before{left:18px}.sports-home .topbar .install-app{min-height:36px}.sports-footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.sport-launch-grid>a{transition:none}}
+
+/* Homepage-first watch screen */
+.home-watch-first{padding:34px clamp(18px,6vw,88px) 26px;background:radial-gradient(ellipse at 80% 0%,#3a1d5c 0,transparent 42%),#0c0a10;color:#fff;border-bottom:1px solid #ffffff1a}
+.home-watch-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;max-width:1440px;margin:0 auto 18px}
+.home-watch-heading .eyebrow{margin:0 0 10px}
+.home-watch-heading h1{font-size:clamp(32px,5vw,56px);line-height:.98;letter-spacing:-.065em;margin:0 0 10px}
+.home-watch-heading h1 em{font-style:normal;color:#cba5ff}
+.home-watch-heading p:not(.eyebrow){max-width:650px;color:#c9c0d2;line-height:1.55;margin:0;font-size:14px}
+.home-watch-region{font-size:10px;letter-spacing:.16em;font-weight:900;color:#cdb6e9;white-space:nowrap}
+.home-watch-screen{position:relative;max-width:1440px;aspect-ratio:16/9;min-height:220px;margin:auto;background:#030308;border:1px solid #65458b;border-radius:16px;overflow:hidden;box-shadow:0 20px 55px #0008}
+.home-watch-screen video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.home-watch-unavailable{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(135deg,#171024,#05040b)}
+.home-watch-play{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#8c43e8;color:#fff;font-size:22px;margin-bottom:13px;box-shadow:0 0 35px #8c43e877}
+.home-watch-unavailable strong{font-size:clamp(17px,2.4vw,25px)}
+.home-watch-unavailable p{max-width:620px;color:#bdb2cb;font-size:12px;line-height:1.55;margin:8px 0 16px}
+.home-watch-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+.home-watch-actions a,.home-watch-lower>a{display:inline-flex;align-items:center;justify-content:center;padding:11px 14px;border-radius:9px;text-decoration:none;font-size:11px;font-weight:850}
+.home-watch-primary{background:linear-gradient(100deg,#8b55ed,#c64caa);color:#fff}
+.home-watch-secondary{border:1px solid #655078;color:#eee3ff;background:#ffffff0b}
+.home-watch-lower{max-width:1440px;margin:14px auto 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.home-watch-lower>div{margin-right:auto;display:grid;gap:3px}
+.home-watch-kicker{font-size:9px;letter-spacing:.16em;color:#c99aff;font-weight:900}
+.home-watch-lower strong{font-size:14px}
+.home-watch-lower p{margin:0;color:#a99fb5;font-size:11px}
+.home-watch-lower>a{border:1px solid #51405f;color:#e9dcfb}
+.home-watch-footnote{max-width:1440px;margin:10px auto 0;color:#a99fb5;font-size:10px;line-height:1.45}
+@media(max-width:650px){.home-watch-first{padding:24px 14px 18px}.home-watch-heading{align-items:start}.home-watch-heading h1{font-size:38px}.home-watch-region{font-size:8px}.home-watch-screen{aspect-ratio:16/10;min-height:220px;border-radius:12px}.home-watch-unavailable{padding:14px}.home-watch-actions{gap:7px}.home-watch-actions a{padding:9px 10px;font-size:10px}.home-watch-lower{align-items:stretch;flex-direction:column}.home-watch-lower>div{margin:0}.home-watch-lower>a{justify-content:center}}
