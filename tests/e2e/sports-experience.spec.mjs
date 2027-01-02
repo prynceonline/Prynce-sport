@@ -379,6 +379,21 @@ test.describe("PSS homepage artwork and free replay upgrade", () => {
     await expect(page.locator("#home-sportytv-frame")).toHaveAttribute("loading", "eager");
   });
 
+  test("Max TV tab loads the verified official live channel inside the homepage player", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
+    await page.route("https://www.youtube-nocookie.com/**", route => route.fulfill({
+      status: 200, contentType: "text/html", body: "<!doctype html><title>Max TV official embed test</title>"
+    }));
+    await page.goto("/");
+    const frame = page.locator("#home-sportytv-frame");
+    await page.getByRole("button", { name: /MAX TV GHANA/ }).click();
+    await expect(frame).toHaveAttribute("src", /youtube-nocookie\\.com\\/embed\\/live_stream.*channel=UCj46FV4TFrJncXCshjBbg3w/);
+    await expect(page.locator("#home-watch-now")).toBeVisible();
+    await expect(page).toHaveURL(/\\/$/);
+    await expect(page.locator('a[href="https://max.com.gh/tv/"]')).toHaveCount(1);
+    await expect(page.locator('a[href="https://www.youtube.com/@maxtvghana/videos"]')).toHaveCount(1);
+  });
+
   test("big-screen rail exposes boxing, free replays and working Wikimedia image URLs", async ({ page }) => {
     await page.goto("/player.html");
     await expect(page.locator(".arena-shortcuts-grid > a")).toHaveCount(6);
