@@ -83,7 +83,7 @@ function renderFixtureSpotlight(matches) {
   if (!next) {
     state.textContent = "MATCHDAY SPOTLIGHT";
     competition.textContent = "Your selected competition";
-    title.innerHTML = "Your matchday.<br><em>Your front row seat.</em>";
+    title.textContent = "Your matchday. Your front row seat.";
     note.textContent = "No fixture with complete team and kickoff details is available in the current date window.";
     matchup.replaceChildren();
     availability.textContent = "Fixture and broadcast details appear only when verified data is returned.";
