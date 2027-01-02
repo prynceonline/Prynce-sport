@@ -21,7 +21,7 @@ const uniqueIds = (html) => {
 
 assert.equal(count(home, /class="sport-launch-card"/g), 4, "homepage must have four photographic sport cards");
 assert.equal(count(home, /class="sport-launch-image"/g), 4, "all sport cards must contain real image markup");
-assert.ok(home.includes("thumb.wikimedia.org/"), "homepage artwork must use direct optimised Wikimedia thumbnails");
+assert.ok(home.includes("upload.wikimedia.org/") && !home.includes("thumb.wikimedia.org/"), "homepage sport photography must use the working Wikimedia upload host, not the broken thumb host");
 assert.ok(home.includes("All_Blacks_vs_Argentina_-_10_August_2024.jpg"), "more-sports card must use real rugby match photography");
 assert.ok(!home.includes("Special:FilePath"), "homepage must not rely on redirect-style Commons file paths");
 assert.ok(home.includes("app.js?v=20270102-pss-easy-access"), "homepage must cache-bust the matchday control room renderer");
@@ -31,7 +31,7 @@ assert.ok(home.includes('href="./live.html"'), "quick-start must link to officia
 assert.ok(home.includes('href="./player.html"'), "quick-start must link to the big-screen player");
 assert.ok(appJs.includes("function renderFixtureSpotlight"), "fixture spotlight must render from source-backed match data");
 assert.ok(appJs.includes("Official watch availability varies"), "fixture spotlight must disclose broadcaster availability");
-assert.ok(home.includes("styles.css?v=20270102-psl-fan-dock-1"), "homepage must cache-bust the matchday dashboard styling");
+assert.ok(home.includes("styles.css?v=20270102-psl-phase4-premium-light"), "homepage must cache-bust the matchday dashboard styling");
 assert.ok(home.includes("MATCHDAY CONTROL ROOM") && home.includes("id=\"match-count\"") && home.includes("data-match-view=\"finished\""), "homepage must include source-backed matchday summary and fixture filters");
 assert.ok(appJs.includes("currentDate.getMonth() < 6") && appJs.includes("sportId") && appJs.includes("isTestEntry"), "competition discovery must resolve the current football season and exclude non-football/test records");
 assert.ok(appJs.includes("updateMatchSummary") && appJs.includes("matchIsFinished") && appJs.includes("refreshButton?.addEventListener") && home.includes("Refresh fixtures"), "matchday dashboard must derive counts from returned match data and expose refresh");
@@ -53,7 +53,7 @@ assert.equal(count(player, /<article class="provider-card(?: provider-featured)?
 assert.ok(player.includes('role="group" aria-label="Official sports broadcaster choices"'), "broadcaster grid must be labelled for assistive technology");
 assert.ok(player.includes('preload="none"'), "video must not preload before user action");
 assert.ok(player.includes("player.js?v=20270102-pss-channel-filters"), "cinema script must cache-bust channel filters");
-assert.ok(player.includes("styles.css?v=20270102-psl-fan-dock-1") && player.includes("player.css?v=20270102-pss-channel-filters"), "big-screen pages must cache-bust the updated global and player stylesheets");
+assert.ok(player.includes("styles.css?v=20270102-psl-fan-dock-1") && player.includes("player.css?v=20270102-psl-play-card-1"), "big-screen pages must cache-bust the updated global and player stylesheets");
 assert.equal(count(player, /data-category="(?:football|multi)"/g), 10, "all ten official broadcaster cards must have a discovery category");
 assert.ok(player.includes("data-channel-filter=\"football\"") && player.includes("data-channel-filter=\"multi\"") && playerJs.includes("applyChannelFilters"), "big-screen destination filters must combine with local search");
 assert.ok(playerCss.includes(".arena-shortcuts-grid>a:focus-visible") && playerCss.includes("@media(max-width:560px)"), "big-screen destination cards must support TV focus and mobile layouts");
@@ -92,4 +92,9 @@ assert.ok(liveHtml.includes("styles.css?v=20270102-psl-phase3-one-tap"), "live p
 assert.ok(liveHtml.includes('id="watch-title"') && liveHtml.includes('id="sportytv-frame"'), "one-tap route must target the real live player and official iframe");
 assert.ok(player.includes('aria-label="PLAY SPORTYTV LIVE · OFFICIAL CHANNEL"') && player.includes("<small>Free · selected live events · tap to play</small>") && player.includes(">PLAY ▶</span>"), "big-screen SportyTV card must show an unmistakable PLAY action");
 assert.ok(playerCss.includes('.channel-choice[data-channel="sportytv"] .channel-card-arrow') && playerCss.includes("background:#fff;color:#241333"), "SportyTV PLAY action must remain visually distinct on the big-screen card");
-console.log("PRYNCE SPORT QA PASS — 62 assertions");
+assert.ok(home.indexOf('<section class="fixture-spotlight"') < home.indexOf('<section class="fan-quickstart"'), "featured match card must appear immediately after the hero, above quick-start cards");
+assert.ok(home.includes('<meta name="theme-color" content="#ffffff">'), "homepage browser chrome must use the premium light theme");
+assert.ok(styles.includes("body.sports-home{color-scheme:light;background:#f5f5f7;color:#17171d}"), "homepage must use the light premium palette");
+assert.ok(styles.includes(".fixture-spotlight{min-height:410px") && styles.includes(".fixture-team-crest{background:#fff"), "featured match card must use the clean light match presentation");
+assert.ok(styles.includes(".sports-home .topbar{position:sticky") && styles.includes("background:rgba(255,255,255,.94)"), "homepage header must use premium sticky light navigation");
+console.log("PRYNCE SPORT QA PASS — 67 assertions");

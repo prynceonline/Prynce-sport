@@ -245,3 +245,194 @@
 }
 @media(max-width:360px){.fan-access-dock{gap:2px;padding-left:4px;padding-right:4px}.fan-access-dock a>b{font-size:.62rem}}
 @media(prefers-reduced-motion:reduce){.fan-access-dock a{transition:none}.fan-access-dock a:hover{transform:none}}
+
+
+/* PSL Phase 4 — PRYNCE SPORT premium light matchday system.
+   Original Prynce styling; broad editorial and navigation patterns only. */
+:root{--bg:#f5f5f7;--panel:#fff;--purple:#7040b5;--pink:#b85caa;--muted:#696775;--line:#e6e3eb}
+body.sports-home{color-scheme:light;background:#f5f5f7;color:#17171d}
+.sports-home .topbar{position:sticky;top:0;z-index:900;height:72px;padding:0 clamp(16px,4vw,64px);background:rgba(255,255,255,.94);border-bottom:1px solid #e9e7ee;box-shadow:0 4px 18px #17121d08;backdrop-filter:blur(18px)}
+.sports-home .brand{color:#17171d}
+.sports-home .brand b{color:#7040b5}
+.sports-home .brand-mark{box-shadow:0 5px 15px #7040b52b}
+.sports-home .topbar nav a,.sports-home .region{color:#5e5b68}
+.sports-home .topbar nav a:hover{color:#7040b5}
+.sports-home .header-watch-link{color:#7040b5;border-color:#d8c9ed}
+.sports-home .install-app{background:#f3eef9;color:#54288c;border:1px solid #ded1ef;border-radius:12px}
+.editorial-hero{grid-template-columns:.92fr 1.08fr;gap:clamp(24px,4vw,64px);min-height:500px;padding:54px clamp(18px,6vw,92px) 72px;background:#f5f5f7;color:#17171d}
+.editorial-copy{max-width:620px}
+.editorial-copy .eyebrow{color:#7040b5}
+.editorial-copy h1{max-width:650px;margin:18px 0;font-size:clamp(44px,5.4vw,76px);line-height:.99;letter-spacing:-.07em;color:#17171d}
+.editorial-copy h1 em{background:linear-gradient(100deg,#7040b5,#b85caa);background-clip:text;-webkit-background-clip:text;color:transparent}
+.editorial-intro{max-width:470px;color:#666473;font-size:clamp(14px,1.35vw,17px);line-height:1.7}
+.editorial-actions{gap:12px;margin-top:24px}
+.editorial-actions .primary{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;min-height:54px;padding:0 20px;border-radius:13px;background:linear-gradient(105deg,#7040b5,#9560d4);box-shadow:0 10px 24px #7040b52b;color:#fff;font-size:12px;font-weight:900}
+.editorial-link,.section-link{color:#4e3b63;border-color:#c9b3e2}
+.hero-proof{margin-top:28px;color:#777482}
+.editorial-photo{height:clamp(290px,35vw,430px);border:1px solid #e4dfeb;border-radius:24px;background:#e8e4ed;box-shadow:12px 12px 0 #e5d9f3}
+.editorial-photo img{filter:saturate(.95) contrast(1.02)}
+.editorial-photo:after{background:linear-gradient(transparent,#15101d99)}
+.hero-mini-card{border:1px solid #ffffffa8;border-radius:13px;background:#ffffffed;color:#21172d;box-shadow:0 10px 28px #130b201f}
+.hero-mini-card small{color:#7040b5}
+.hero-mini-card i{color:#7040b5}
+.hero-bottomline{color:#777482}
+.fixture-spotlight{min-height:410px;margin:14px clamp(14px,4vw,64px) 30px;border:1px solid #e4dfeb;border-radius:24px;background:#fff;color:#17171d;box-shadow:0 18px 50px #2415330d}
+.fixture-spotlight-backdrop{background-image:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.91) 50%,rgba(255,255,255,.48) 100%),url("https://static.wixstatic.com/media/b4e436_102a11bfa536427896adc3f275f23bf4~mv2.jpg");background-size:cover;background-position:center 48%}
+.fixture-spotlight:after{background:linear-gradient(0deg,rgba(255,255,255,.6),transparent 55%)}
+.fixture-spotlight-inner{max-width:1000px;padding:clamp(22px,4vw,44px)}
+.fixture-spotlight-heading .eyebrow{color:#7040b5}
+.fixture-live-state{border-color:#d8cce7;background:#f5f0fa;color:#603a8b}
+.fixture-competition{color:#7040b5}
+.fixture-spotlight-copy{margin:24px 0 18px}
+.fixture-spotlight-copy h2{color:#17171d;font-size:clamp(2rem,5vw,4.4rem)}
+.fixture-spotlight-copy h2 em{color:#7040b5}
+.fixture-spotlight-note{color:#5f5b68}
+.fixture-team-crest{background:#fff;border:1px solid #e6e0ec;color:#21172d;box-shadow:0 8px 24px #25153414}
+.fixture-versus{color:#81728e}
+.fixture-watch-cta{background:#7040b5;color:#fff;border-radius:12px;box-shadow:0 8px 20px #7040b52b}
+.fixture-watch-cta:hover{background:#5d329b}
+.fixture-more-link{color:#4f3a64}
+.fixture-availability{color:#696775}
+.fan-quickstart{padding:32px clamp(16px,5vw,76px) 48px;background:#f5f5f7}
+.fan-quickstart-heading{text-align:left;max-width:1220px}
+.fan-quickstart-heading .eyebrow{color:#7040b5}
+.fan-quickstart-heading h2{color:#17171d}
+.fan-quickstart-heading>p:last-child{color:#696775}
+.fan-quick-card{min-height:220px;border:1px solid #e6e1eb;border-radius:18px;background:#fff;color:#17171d;box-shadow:0 10px 28px #21132f0b}
+.fan-quick-card:before{background:linear-gradient(0deg,rgba(255,255,255,.98),rgba(255,255,255,.72) 62%,rgba(255,255,255,.12))}
+.fan-quick-icon{background:#f0e8fa;color:#603394;border:1px solid #e1d4ef}
+.fan-quick-copy small{color:#7040b5}
+.fan-quick-copy b{color:#17171d}
+.fan-quick-copy em{color:#5f5b68}
+.fan-quick-arrow{color:#7040b5}
+.fan-quick-note{color:#696775}
+.matchday-strip{background:#fff;border-color:#e8e5ec}
+.matchday-strip>a{border-color:#ece9f0;color:#211d27}
+.matchday-strip>a:hover{background:#f7f3fb}
+.matchday-strip b{color:#211d27}
+.matchday-strip small{color:#716d79}
+.matchday-strip .strip-number,.matchday-strip .strip-arrow{color:#7040b5}
+.matchday-command{background:#f1edf6;border-color:#e2d9eb}
+.command-lead h2{color:#19151f}
+.command-lead h2 em{color:#7040b5}
+.command-lead>p:not(.eyebrow){color:#65616e}
+.command-primary{background:#7040b5;border-color:#d4c1e8;box-shadow:0 10px 24px #7040b51f}
+.command-tiles{gap:12px}
+.command-tile{border:1px solid #e3dce9;border-radius:16px;box-shadow:0 8px 24px #1d14230d}
+.sport-launch-rail{background:#fff;border-color:#e9e5ed}
+.sport-launch-heading{color:#777482}
+.sport-launch-heading .eyebrow{color:#7040b5}
+.sport-discovery-search{background:#f6f3f9;border-color:#e5ddec}
+.sport-discovery-search label>span{color:#7040b5}
+.sport-discovery-search input{background:#fff;color:#17171d;border-color:#ddd5e6}
+.sport-discovery-search p{color:#696775}
+.sport-launch-grid{gap:12px}
+.sport-launch-grid>a{min-height:190px;position:relative;display:block;overflow:hidden;border:1px solid #e6e0eb;border-radius:16px;background:#21172d;color:#fff;box-shadow:0 8px 22px #21132f10}
+.sport-launch-grid>a .sport-launch-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.sport-launch-grid>a:hover .sport-launch-image{transform:scale(1.04)}
+.sport-launch-overlay{position:absolute;inset:0;background:linear-gradient(180deg,#0c081022 10%,#0c0810e8 100%)}
+.sport-launch-content{position:absolute;left:15px;right:15px;bottom:15px;display:grid;gap:5px}
+.sport-launch-content small{color:#e4d2ff;font-size:9px;font-weight:900;letter-spacing:.12em}
+.sport-launch-content b{font-size:clamp(17px,2vw,24px);color:#fff}
+.sport-launch-content em{color:#eee8f4;font-size:10px;font-style:normal}
+.sport-launch-arrow{position:absolute;top:13px;right:14px;color:#fff}
+.editorial-section{background:#fff;color:#17171d}
+.editorial-heading h2,.ghana-feature h2{color:#17171d}
+.editorial-heading>div>p:last-child{color:#696775}
+.broadcast-card{background:#fff;border-color:#e7e2eb;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px #21132f0b}
+.broadcast-body h3{color:#17171d}
+.broadcast-body>p:not(.card-overline){color:#696775}
+.broadcast-body>a{color:#7040b5;border-color:#d4c1e8}
+.global-sport-rail{background:#f5f5f7;color:#17171d}
+.global-sport-rail h2,.global-sport-rail h3{color:#17171d}
+.competition-section{background:#fff;color:#17171d}
+.competition-section .editorial-heading h2{color:#17171d}
+.competition-tile{border-radius:16px;overflow:hidden;box-shadow:0 10px 28px #21132f10}
+.editorial-notice{background:#f0edf4;color:#65616e;border-top:1px solid #e4ddea}
+.editorial-notice b{color:#231a2c}
+.editorial-notice a{color:#7040b5}
+.sports-footer{background:#fff;color:#696775;border-top:1px solid #e8e5ec}
+.sports-footer .brand{color:#17171d}
+.sports-footer .brand b{color:#7040b5}
+.sports-home main{background:#f5f5f7}
+.sports-home section{scroll-margin-top:90px}
+@media(max-width:900px){
+ .editorial-hero{grid-template-columns:1fr;gap:22px;padding:38px 18px 52px}
+ .editorial-copy h1{font-size:clamp(42px,11vw,64px)}
+ .editorial-photo{height:clamp(230px,64vw,390px);box-shadow:7px 7px 0 #e5d9f3;border-radius:18px}
+ .hero-bottomline{display:none}
+ .matchday-command{grid-template-columns:1fr}
+ .command-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sport-launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fan-quickstart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ .sports-home .topbar{height:64px;padding:0 14px}
+ .sports-home .topbar nav,.sports-home .header-watch-link,.sports-home .region{display:none}
+ .sports-home .brand-mark{width:36px;height:36px}
+ .editorial-hero{padding:30px 16px 42px}
+ .editorial-copy h1{font-size:clamp(40px,11vw,56px);margin:13px 0}
+ .editorial-intro{font-size:14px}
+ .editorial-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .editorial-actions .primary{grid-column:1/-1;width:100%;min-height:54px}
+ .editorial-link{min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:8px 2px;font-size:11px}
+ .hero-proof{gap:8px;flex-wrap:wrap;margin-top:20px;font-size:8px}
+ .editorial-photo{height:245px}
+ .hero-mini-card{min-width:0;padding:7px;gap:7px}
+ .hero-mini-card img{width:30px;height:30px}
+ .hero-mini-card small{font-size:7px}
+ .hero-mini-card b{font-size:10px}
+ .hero-mini-card i{font-size:12px}
+ .fixture-spotlight{margin:10px 12px 22px;border-radius:17px;min-height:0}
+ .fixture-spotlight-backdrop{background-image:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.96) 66%,rgba(255,255,255,.98)),url("https://static.wixstatic.com/media/b4e436_102a11bfa536427896adc3f275f23bf4~mv2.jpg")}
+ .fixture-spotlight-inner{padding:20px 16px}
+ .fixture-spotlight-copy{margin:23px 0 15px}
+ .fixture-spotlight-copy h2{font-size:clamp(30px,8.5vw,44px)}
+ .fixture-matchup{gap:6px;margin:18px 0}
+ .fixture-team-crest{width:68px;height:68px;border-radius:17px}
+ .fixture-team b{font-size:12px}
+ .fixture-spotlight-actions{gap:12px}
+ .fixture-watch-cta{width:100%;min-height:54px}
+ .fan-quickstart{padding:24px 14px 34px}
+ .fan-quickstart-grid{grid-template-columns:1fr;gap:10px}
+ .fan-quick-card{min-height:145px;padding:17px}
+ .sport-launch-rail{padding:22px 14px}
+ .sport-launch-grid{gap:9px}
+ .sport-launch-grid>a{min-height:150px}
+ .command-tiles{grid-template-columns:1fr 1fr}
+ .editorial-section{padding:44px 16px}
+ .competition-section{padding:44px 16px}
+}
+@media(max-width:360px){
+ .sports-home .brand{gap:8px;font-size:13px}
+ .editorial-actions{grid-template-columns:1fr}
+ .editorial-actions .primary{grid-column:auto}
+ .sport-launch-grid{grid-template-columns:1fr}
+ .fixture-team-crest{width:58px;height:58px}
+}
+@media(prefers-reduced-motion:reduce){
+ .editorial-actions .primary,.sport-launch-grid>a .sport-launch-image{transition:none}
+ .sport-launch-grid>a:hover .sport-launch-image{transform:none}
+}
+
+
+/* Light-surface finish for the remaining homepage information panels. */
+.ghana-feature{background:#fff;color:#17171d}
+.ghana-feature-photo img{filter:saturate(.94)}
+.ghana-feature-copy>p:not(.eyebrow){color:#696775}
+.ghana-links a{border-color:#e8e3ed;color:#24202b}
+.ghana-links span{color:#7040b5}
+.global-sport-heading h2 em{color:#7040b5}
+.matchday-console{border-color:#e3dce9;background:#fff;box-shadow:0 12px 32px #21132f0a}
+.matchday-console-top h3{color:#17171d}
+.matchday-console .eyebrow{color:#7040b5}
+.match-refresh{border-color:#d9c8eb;background:#7040b5;color:#fff}
+.match-refresh:hover{background:#5d329b}
+.match-refresh:focus-visible,.match-view-switch button:focus-visible{outline-color:#7040b5}
+.matchday-stat{border-color:#e8e3ed;background:#f8f6fa}
+.matchday-stat span{color:#6e6876}
+.matchday-stat strong{color:#17171d}
+.matchday-stat small{color:#77717f}
+.match-view-switch button{border-color:#e1d9e9;background:#f7f3fa;color:#4f3c62}
+.match-view-switch button[aria-pressed="true"]{background:#7040b5;color:#fff;border-color:#7040b5}
+.broadcast-footnote{border-left-color:#7040b5;background:#f2eef7;color:#666171}
