@@ -40,9 +40,11 @@ function latestScore(match) {
 function normaliseMatch(match, league) {
   const score = latestScore(match);
   return {
-    home: match.team1?.teamName || "Home team",
-    away: match.team2?.teamName || "Away team",
-    competition: match.leagueName || league?.leagueName || "Competition",
+    home: match.team1?.teamName || match.home || "Home team",
+    away: match.team2?.teamName || match.away || "Away team",
+    homeLogo: match.team1?.teamIconUrl || match.team1?.teamLogoUrl || match.homeLogo || match.home_logo || "",
+    awayLogo: match.team2?.teamIconUrl || match.team2?.teamLogoUrl || match.awayLogo || match.away_logo || "",
+    competition: match.leagueName || league?.leagueName || match.competition || "Competition",
     country: "",
     leagueShortcut: match.leagueShortcut || league?.leagueShortcut || "",
     kickoff_at: match.matchDateTimeUTC || match.matchDateTime || null,
@@ -76,12 +78,33 @@ function renderMatches(matches, providerName) {
 
     const matchup = document.createElement("div");
     matchup.className = "match-card-matchup";
-    const home = document.createElement("div");
-    home.className = "match-team";
-    const homeName = document.createElement("strong");
-    homeName.textContent = match.home;
-    home.append(homeName);
+    function createTeamNode(name, logoUrl, isAway) {
+      const team = document.createElement("div");
+      team.className = "match-team" + (isAway ? " match-team-away" : "");
+      const crest = document.createElement("span");
+      crest.className = "team-crest";
+      crest.setAttribute("aria-hidden", "true");
+      const initials = String(name || "Team").trim().split(/\\s+/).slice(0, 2).map((part) => part.charAt(0)).join("").toUpperCase();
+      crest.textContent = initials || "FC";
+      if (typeof logoUrl === "string" && /^https?:\\/\\//i.test(logoUrl)) {
+        const image = document.createElement("img");
+        image.src = logoUrl;
+        image.alt = "";
+        image.width = 42;
+        image.height = 42;
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.referrerPolicy = "no-referrer";
+        image.addEventListener("error", () => image.remove(), { once: true });
+        crest.append(image);
+      }
+      const teamName = document.createElement("strong");
+      teamName.textContent = name || "Team";
+      team.append(crest, teamName);
+      return team;
+    }
 
+    const home = createTeamNode(match.home, match.homeLogo || match.home_logo || match.team1?.teamIconUrl, false);
     const scoreboard = document.createElement("div");
     scoreboard.className = "match-scoreboard";
     scoreboard.setAttribute("aria-label", match.home_score == null || match.away_score == null
@@ -92,12 +115,7 @@ function renderMatches(matches, providerName) {
       ? "VS"
       : match.home_score + " – " + match.away_score;
     scoreboard.append(score);
-
-    const away = document.createElement("div");
-    away.className = "match-team match-team-away";
-    const awayName = document.createElement("strong");
-    awayName.textContent = match.away;
-    away.append(awayName);
+    const away = createTeamNode(match.away, match.awayLogo || match.away_logo || match.team2?.teamIconUrl, true);
     matchup.append(home, scoreboard, away);
 
     const footer = document.createElement("div");
@@ -116,7 +134,12 @@ function renderMatches(matches, providerName) {
     const resultState = document.createElement("span");
     resultState.className = "match-result-state";
     resultState.textContent = match.status;
-    footer.append(date, resultState);
+    const watchLink = document.createElement("a");
+    watchLink.className = "match-watch-link";
+    watchLink.href = "./live.html#channels";
+    watchLink.textContent = "Official watch options ↗";
+    watchLink.setAttribute("aria-label", "Find official watch options for " + match.home + " versus " + match.away);
+    footer.append(date, resultState, watchLink);
 
     card.append(header, matchup, footer);
     list.append(card);
