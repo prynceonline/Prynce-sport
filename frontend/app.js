@@ -304,3 +304,24 @@ refreshButton?.addEventListener("click", () => {
 
 [ sportFilter, regionFilter, competitionFilter ].forEach((filter) => filter.addEventListener("change", loadMatches));
 loadMatches();
+
+
+/* One search field makes the existing real-photo discovery rails easier to explore. */
+const discoveryInput = document.getElementById("sport-discovery-query");
+const discoveryStatus = document.getElementById("sport-discovery-status");
+const discoveryCards = [...document.querySelectorAll(".sport-launch-card, .broadcast-card, .global-sport-card")];
+function filterDiscoveryCards() {
+  if (!discoveryInput || !discoveryStatus) return;
+  const query = discoveryInput.value.trim().toLocaleLowerCase();
+  let visible = 0;
+  discoveryCards.forEach((card) => {
+    const matches = !query || card.textContent.toLocaleLowerCase().includes(query) ||
+      [...card.querySelectorAll("img[alt]")].some((image) => image.alt.toLocaleLowerCase().includes(query));
+    card.hidden = !matches;
+    if (matches) visible += 1;
+  });
+  discoveryStatus.textContent = query
+    ? visible + " matching cards across sports, competitions and official watch destinations."
+    : "Explore the cards below or search across sports, competitions and watch destinations.";
+}
+discoveryInput?.addEventListener("input", filterDiscoveryCards);

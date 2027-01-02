@@ -1,0 +1,12 @@
+{
+  "name": "prynce-sport",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PRYNCE SPORT browser quality checks",
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0"
+  }
+}
