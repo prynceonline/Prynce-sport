@@ -105,5 +105,6 @@ assert.ok(appJs.includes("youtube.com/results?search_query=") && appJs.includes(
 assert.ok(appJs.includes("now - 30 * 24 * 60 * 60 * 1000") && appJs.includes(".slice(0, 8)"), "match centre must retain a 30-day recap window and show the eight newest completed matches");
 assert.ok(appJs.includes('className = "match-recap-link"') && appJs.includes("Find official highlights"), "full-time match cards must also expose official recap discovery");
 assert.ok(styles.includes(".recap-library{") && styles.includes(".recap-card{") && styles.includes("@media(max-width:560px){.recap-library"), "recap cards must use the premium responsive light design");
+assert.ok(liveHtml.includes("live.css?v=20270102-psl-phase5-hidden-state"), "live page must request the hidden-state fix without stale CSS");
 assert.ok(liveCss.includes("#video-placeholder[hidden]{display:none!important}"), "live player placeholder must respect the native hidden state after video launch");
 console.log("PRYNCE SPORT QA PASS — 75 assertions");
