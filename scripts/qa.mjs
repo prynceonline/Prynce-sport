@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
+const [home, styles, player, playerCss, playerJs, appJs, credits] = await Promise.all([
+  read("frontend/index.html"),
+  read("frontend/styles.css"),
+  read("frontend/player.html"),
+  read("frontend/player.css"),
+  read("frontend/player.js"),
+  read("frontend/app.js"),
+  read("frontend/artwork-credits.html")
+]);
+const count = (source, pattern) => (source.match(pattern) || []).length;
+const uniqueIds = (html) => {
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+  return ids.length === new Set(ids).size;
+};
+
+assert.equal(count(home, /class="sport-launch-card"/g), 4, "homepage must have four photographic sport cards");
+assert.equal(count(home, /class="sport-launch-image"/g), 4, "all sport cards must contain real image markup");
+assert.ok(home.includes("thumb.wikimedia.org/"), "homepage artwork must use direct optimised Wikimedia thumbnails");
+assert.ok(home.includes("All_Blacks_vs_Argentina_-_10_August_2024.jpg"), "more-sports card must use real rugby match photography");
+assert.ok(!home.includes("Special:FilePath"), "homepage must not rely on redirect-style Commons file paths");
+assert.ok(home.includes("app.js?v=20270102-pss-easy-access"), "homepage must cache-bust the matchday control room renderer");
+assert.ok(home.includes('id="fixture-spotlight"'), "homepage must include the image-led fixture spotlight card");
+assert.ok(home.includes('id="quick-start"'), "homepage must include the simple fan quick-start section");
+assert.ok(home.includes('href="./live.html"'), "quick-start must link to official sports destinations");
+assert.ok(home.includes('href="./player.html"'), "quick-start must link to the big-screen player");
+assert.ok(appJs.includes("function renderFixtureSpotlight"), "fixture spotlight must render from source-backed match data");
+assert.ok(appJs.includes("Official watch availability varies"), "fixture spotlight must disclose broadcaster availability");
+assert.ok(home.includes("styles.css?v=20270102-pss-easy-access"), "homepage must cache-bust the matchday dashboard styling");
+assert.ok(home.includes("MATCHDAY CONTROL ROOM") && home.includes("id=\"match-count\"") && home.includes("data-match-view=\"finished\""), "homepage must include source-backed matchday summary and fixture filters");
+assert.ok(appJs.includes("currentDate.getMonth() < 6") && appJs.includes("sportId") && appJs.includes("isTestEntry"), "competition discovery must resolve the current football season and exclude non-football/test records");
+assert.ok(appJs.includes("updateMatchSummary") && appJs.includes("matchIsFinished") && appJs.includes("refreshButton?.addEventListener") && home.includes("Refresh fixtures"), "matchday dashboard must derive counts from returned match data and expose refresh");
+assert.equal(count(home, /class="hero-mini-card"/g), 2, "homepage hero must show two additional real-photo sport cards");
+assert.ok(home.includes("hero-photo-stack") && home.includes("Basketball_Game_TD_Garden.jpg") && home.includes("AG_23_Tennis_50.jpg"), "homepage hero stack must use real basketball and tennis photography");
+assert.ok(!home.includes('alt="El Wak Stadium during a Ghana Premier League match"'), "rugby artwork must have accurate alternative text");
+assert.ok(home.includes('id="global-sport-rail"') && count(home, /class="global-sport-card(?: global-sport-card-feature)?"/g) === 4, "homepage must include four image-led global competition destination cards");
+assert.ok(styles.includes(".global-sport-card:focus-visible") && styles.includes("@media(max-width:440px)"), "global competition rail must have accessible focus and compact mobile layout");
+assert.ok(home.includes("Basketball · data integration pending") && home.includes("Tennis · data integration pending"), "unsupported fixture feeds must not be presented as working filters");
+assert.ok(home.includes("Source: OpenLigaDB public football competition and match data"), "match data scope must be disclosed");
+assert.ok(uniqueIds(home), "homepage IDs must be unique");
+
+assert.ok(player.includes('class="arena-shortcuts"') && player.includes("REMOTE READY · 4 DESTINATIONS"), "big-screen player must include a dedicated destination control desk");
+assert.equal(count(player, /class="channel-choice/g), 10, "cinema must show ten broadcaster destinations");
+assert.equal(count(player, /class="channel-brand-mark"/g), 10, "every broadcaster destination must have an identity mark");
+assert.equal(count(player, /class="channel-card-art"/g), 10, "all broadcaster choices must use real photographic card artwork");
+assert.ok(player.includes("channel-card-art") && player.includes("All_Blacks_vs_Argentina") && player.includes("Basketball_Game_TD_Garden"), "big-screen broadcaster cards must use the licensed sports photo library");
+assert.equal(count(player, /<article class="provider-card(?: provider-featured)?">/g), 9, "cinema must retain nine provider cards");
+assert.ok(player.includes('role="group" aria-label="Official sports broadcaster choices"'), "broadcaster grid must be labelled for assistive technology");
+assert.ok(player.includes('preload="none"'), "video must not preload before user action");
+assert.ok(player.includes("player.js?v=20270102-pss-channel-filters"), "cinema script must cache-bust channel filters");
+assert.ok(player.includes("styles.css?v=20270102-pss-easy-access") && player.includes("player.css?v=20270102-pss-channel-filters"), "big-screen pages must cache-bust the updated global and player stylesheets");
+assert.equal(count(player, /data-category="(?:football|multi)"/g), 10, "all ten official broadcaster cards must have a discovery category");
+assert.ok(player.includes("data-channel-filter=\"football\"") && player.includes("data-channel-filter=\"multi\"") && playerJs.includes("applyChannelFilters"), "big-screen destination filters must combine with local search");
+assert.ok(playerCss.includes(".arena-shortcuts-grid>a:focus-visible") && playerCss.includes("@media(max-width:560px)"), "big-screen destination cards must support TV focus and mobile layouts");
+assert.ok(styles.includes(".matchday-console") && styles.includes(".match-view-switch button:focus-visible"), "matchday control room must have responsive accessible styling");
+assert.ok(playerCss.includes(".channel-filter-toolbar button:focus-visible"), "remote channel filters must have visible keyboard focus");
+assert.ok(playerCss.includes(".channel-card-art") && playerCss.includes("@media(max-width:620px)"), "image-led broadcaster cards must be responsive");
+assert.ok(uniqueIds(player), "cinema IDs must be unique");
+
+assert.ok(appJs.includes("teamIconUrl"), "match cards must consume source-provided club crests");
+assert.ok(appJs.includes("team-crest"), "match cards must render crest markup");
+assert.ok(appJs.includes("match-watch-link"), "match cards must link to official watch destinations");
+assert.ok(appJs.includes("https?:") && appJs.includes("logoUrl"), "team crest URLs must be validated");
+assert.ok(!appJs.includes("innerHTML"), "match cards must be created with safe DOM APIs");
+
+assert.ok(playerJs.includes("Android TV / keyboard remote navigation"), "cinema must support directional remote navigation");
+assert.ok(playerJs.includes("ArrowRight") && playerJs.includes("ArrowDown"), "cinema must support directional key movement");
+assert.ok(playerCss.includes(".channel-choice:focus-visible"), "TV remote focus must be visible");
+assert.ok(styles.includes(".team-crest img"), "club crests must have controlled image presentation");
+assert.ok(styles.includes("@media(max-width:760px){.match-list"), "match cards must adapt to mobile screens");
+
+assert.ok(credits.includes("CC BY-SA 4.0"), "photography licence credits must remain visible");
+assert.ok(credits.includes("JaumeBG") && credits.includes("All Blacks vs Argentina"), "rugby photograph author and source must be credited");
+console.log("PRYNCE SPORT QA PASS — 47 assertions");

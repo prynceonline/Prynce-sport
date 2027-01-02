@@ -1,0 +1,198 @@
+import { test, expect } from "@playwright/test";
+
+function fixturePayload() {
+  const now = Date.now();
+  return [
+    {
+      matchID: 9001,
+      matchDateTimeUTC: new Date(now + 2 * 60 * 60 * 1000).toISOString(),
+      matchIsFinished: false,
+      leagueShortcut: "bl1",
+      leagueName: "Bundesliga",
+      team1: { teamName: "Accra United", teamIconUrl: "https://assets.example.test/home.png" },
+      team2: { teamName: "Kumasi Stars", teamIconUrl: "https://assets.example.test/away.png" },
+      matchResults: []
+    },
+    {
+      matchID: 9002,
+      matchDateTimeUTC: new Date(now - 2 * 60 * 60 * 1000).toISOString(),
+      matchIsFinished: true,
+      leagueShortcut: "bl1",
+      leagueName: "Bundesliga",
+      team1: { teamName: "Cape Coast FC" },
+      team2: { teamName: "Tamale City" },
+      matchResults: [{ resultOrderID: 1, pointsTeam1: 2, pointsTeam2: 1 }]
+    }
+  ];
+}
+
+test.describe("PRYNCE SPORT homepage", () => {
+  test("searches real discovery cards across sports, competitions and broadcasters", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
+    await page.goto("/");
+    const search = page.getByRole("searchbox", { name: "FIND YOUR NEXT GAME" });
+    await expect(search).toBeVisible();
+    await expect(page.locator("#fixture-spotlight")).toBeVisible();
+    await expect(page.locator("#spotlight-state")).toHaveText("MATCHDAY SPOTLIGHT");
+    await expect(page.locator(".fixture-watch-cta")).toHaveAttribute("href", "./live.html#channels");
+    await search.fill("Tennis");
+    await expect(page.locator(".sport-launch-card:visible")).toHaveCount(1);
+    await expect(page.locator(".sport-launch-card:visible")).toContainText("Tennis");
+    await expect(page.locator("#sport-discovery-status")).toContainText("matching cards");
+    await search.fill("SportyTV");
+    await expect(page.locator(".broadcast-card:visible")).toHaveCount(2);
+    await search.fill("");
+    await expect(page.locator(".sport-launch-card:visible")).toHaveCount(4);
+    await expect(page.locator(".global-sport-card:visible")).toHaveCount(4);
+  });
+
+  test("renders source-backed fixtures, summary counts and scheduled/full-time filters without false live labels", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", async route => {
+      const url = new URL(route.request().url());
+      if (url.pathname.includes("getavailableleagues")) {
+        return route.fulfill({ json: [{ leagueShortcut: "bl1", leagueName: "Bundesliga", leagueSeason: new Date().getMonth() < 6 ? new Date().getFullYear()-1 : new Date().getFullYear(), sport: { sportId: 1 } }] });
+      }
+      return route.fulfill({ json: fixturePayload() });
+    });
+    await page.goto("/");
+    await expect(page.locator(".match-card")).toHaveCount(2);
+    await expect(page.locator("#match-count")).toHaveText("2");
+    await expect(page.locator("#scheduled-count")).toHaveText("1");
+    await expect(page.locator("#finished-count")).toHaveText("1");
+    await expect(page.locator(".match-state").filter({ hasText: "LIVE" })).toHaveCount(0);
+    await page.getByRole("button", { name: "Scheduled" }).click();
+    await expect(page.locator(".match-card")).toHaveCount(1);
+    await expect(page.locator(".match-card")).toContainText("Accra United");
+    await page.getByRole("button", { name: "Full time" }).click();
+    await expect(page.locator(".match-card")).toHaveCount(1);
+    await expect(page.locator(".match-card")).toContainText("Cape Coast FC");
+    await expect(page.locator(".match-card")).toContainText("2 – 1");
+    await page.getByRole("button", { name: "All matches" }).click();
+    await expect(page.locator(".match-card")).toHaveCount(2);
+    await expect(page.locator(".match-watch-link")).toHaveCount(2);
+  });
+
+  test("refresh clears fixture cache and requests the source again", async ({ page }) => {
+    let fixtureRequests = 0;
+    await page.route("https://api.openligadb.de/**", async route => {
+      const url = new URL(route.request().url());
+      if (url.pathname.includes("getavailableleagues")) {
+        return route.fulfill({ json: [{ leagueShortcut: "bl1", leagueName: "Bundesliga", leagueSeason: new Date().getMonth() < 6 ? new Date().getFullYear()-1 : new Date().getFullYear(), sport: { sportId: 1 } }] });
+      }
+      fixtureRequests += 1;
+      return route.fulfill({ json: fixturePayload() });
+    });
+    await page.goto("/");
+    await expect(page.locator(".match-card")).toHaveCount(2);
+    expect(fixtureRequests).toBe(1);
+    await page.getByRole("button", { name: /Refresh fixtures/ }).click();
+    await expect.poll(() => fixtureRequests).toBe(2);
+    await expect(page.locator(".match-card")).toHaveCount(2);
+  });
+
+
+  test("shows three simple, large routes to watch, find fixtures and open the big screen", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
+    await page.goto("/");
+    const quick = page.locator("#quick-start");
+    await expect(quick.getByRole("heading", { name: "What do you want to watch?" })).toBeVisible();
+    await expect(quick.getByRole("link", { name: /Watch sports/ })).toHaveAttribute("href", "./live.html");
+    await expect(quick.getByRole("link", { name: /Find a match/ })).toHaveAttribute("href", "#matches");
+    await expect(quick.getByRole("link", { name: /Big screen/ })).toHaveAttribute("href", "./player.html");
+    await expect(quick.locator(".fan-quick-card")).toHaveCount(3);
+  });
+
+  test("shows a rich fixture spotlight with verified teams, crests, competition and kickoff", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", async route => {
+      const url = new URL(route.request().url());
+      if (url.pathname.includes("getavailableleagues")) {
+        return route.fulfill({ json: [{ leagueShortcut: "bl1", leagueName: "Bundesliga", leagueSeason: new Date().getMonth() < 6 ? new Date().getFullYear()-1 : new Date().getFullYear(), sport: { sportId: 1 } }] });
+      }
+      return route.fulfill({ json: [{
+        matchID: 9911,
+        matchDateTimeUTC: new Date(Date.now() + 90 * 60 * 1000).toISOString(),
+        matchIsFinished: false,
+        leagueShortcut: "bl1",
+        leagueName: "Bundesliga",
+        team1: { teamName: "Borussia Dortmund", teamIconUrl: "https://assets.example.test/dortmund.png" },
+        team2: { teamName: "Mainz", teamIconUrl: "https://assets.example.test/mainz.png" },
+        matchResults: []
+      }] });
+    });
+    await page.goto("/");
+    const spotlight = page.locator("#fixture-spotlight");
+    await expect(spotlight).toBeVisible();
+    await expect(spotlight.locator("#spotlight-competition")).toHaveText("Bundesliga");
+    await expect(spotlight.locator("#fixture-spotlight-title")).toHaveText("Borussia Dortmund vs Mainz");
+    await expect(spotlight.locator(".fixture-team")).toHaveCount(2);
+    await expect(spotlight.locator(".fixture-team img")).toHaveCount(2);
+    await expect(spotlight.locator("#spotlight-state")).toHaveText("UPCOMING FIXTURE");
+    await expect(spotlight.getByRole("link", { name: /Find official watch options/ })).toHaveAttribute("href", "./live.html#channels");
+  });
+
+});
+
+test.describe("PRYNCE SPORT big-screen arena", () => {
+  test("filters ten real broadcaster cards and combines category with channel search", async ({ page }) => {
+    await page.route("**/*", async route => {
+      const url = new URL(route.request().url());
+      if (url.origin === "http://127.0.0.1:4173") return route.continue();
+      return route.abort();
+    });
+    await page.goto("/player.html");
+    await expect(page.locator(".channel-choice")).toHaveCount(10);
+    await expect(page.locator(".channel-card-art")).toHaveCount(10);
+    await page.getByRole("button", { name: "Football", exact: true }).click();
+    await expect(page.locator(".channel-choice:visible")).toHaveCount(8);
+    await page.getByRole("button", { name: "Multi-sport", exact: true }).click();
+    await expect(page.locator(".channel-choice:visible")).toHaveCount(2);
+    await page.getByLabel("FIND A BROADCASTER").fill("SportyTV");
+    await expect(page.locator(".channel-choice:visible")).toHaveCount(1);
+    await expect(page.locator(".channel-choice:visible").first()).toContainText("SPORTYTV");
+    await page.getByLabel("FIND A BROADCASTER").fill("no such channel");
+    await expect(page.locator(".channel-filter-empty")).toHaveClass(/is-visible/);
+    await expect(page.locator("#channel-filter-status")).toContainText("0 of 10");
+  });
+
+  test("supports keyboard directional focus in the broadcaster grid", async ({ page }) => {
+    await page.route("**/*", async route => {
+      const url = new URL(route.request().url());
+      if (url.origin === "http://127.0.0.1:4173") return route.continue();
+      return route.abort();
+    });
+    await page.goto("/player.html");
+    const choices = page.locator(".channel-choice");
+    await choices.nth(0).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(choices.nth(1)).toBeFocused();
+    await page.keyboard.press("End");
+    await expect(choices.nth(9)).toBeFocused();
+  });
+});
+
+
+test.describe("Published Wix experience", () => {
+  const liveHome = "https://headless-orvvdsitnbd-prynceonline-140c.wix-site-host.com/";
+
+  test("live Wix homepage serves and runs the new unified discovery search", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
+    await page.goto(liveHome, { waitUntil: "domcontentloaded" });
+    const search = page.getByRole("searchbox", { name: "FIND YOUR NEXT GAME" });
+    await expect(search).toBeVisible();
+    await search.fill("Tennis");
+    await expect(page.locator(".sport-launch-card:visible")).toHaveCount(1);
+    await expect(page.locator(".sport-launch-card:visible")).toContainText("Tennis");
+    await search.fill("SportyTV");
+    await expect(page.locator(".broadcast-card:visible")).toHaveCount(2);
+  });
+
+  test("live Wix big-screen page retains all ten image-led broadcaster cards and filters", async ({ page }) => {
+    await page.goto(liveHome + "player.html", { waitUntil: "domcontentloaded" });
+    await expect(page.locator(".channel-choice")).toHaveCount(10);
+    await expect(page.locator(".channel-card-art")).toHaveCount(10);
+    await page.getByRole("button", { name: "Football", exact: true }).click();
+    await expect(page.locator(".channel-choice:visible")).toHaveCount(8);
+    await page.getByRole("button", { name: "Multi-sport", exact: true }).click();
+    await expect(page.locator(".channel-choice:visible")).toHaveCount(2);
+  });
+});

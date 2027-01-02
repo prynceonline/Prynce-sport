@@ -80,7 +80,11 @@ function showOfficialSportyTV(loadPreview=false){
     else{officialFrame.hidden=true;officialFrame.removeAttribute("src");placeholder.hidden=false;setStatus("READY · choose Load SportyTV preview or open the official live channel. No live video is claimed.");}
   }
   if(channelSubtitle)channelSubtitle.textContent="SPORTYTV · OFFICIAL CHANNEL · EMBED MAY BE RESTRICTED";
-  document.querySelectorAll(".channel-choice").forEach((node)=>node.classList.toggle("is-active",node.dataset.channel==="sportytv"));
+  document.querySelectorAll(".channel-choice").forEach((node)=>{
+    const active=node.dataset.channel==="sportytv";
+    node.classList.toggle("is-active",active);
+    if(node.tagName==="BUTTON")node.setAttribute("aria-pressed",String(active));
+  });
 }
 officialFrame?.addEventListener("load",()=>setStatus("YOUTUBE EMBED PAGE LOADED · video playback is not confirmed. If unavailable or error 150 appears, use the official live channel link or app."));
 officialFrame?.addEventListener("error",()=>setStatus("OFFICIAL EMBED UNAVAILABLE · open SportyTV’s verified live streams directly or choose another authorised broadcaster."));
@@ -92,6 +96,44 @@ const channelFilterStatus=document.getElementById("channel-filter-status");
 const channelChoices=[...document.querySelectorAll(".channel-choice")];
 const channelEmpty=document.createElement("p");channelEmpty.className="channel-filter-empty";channelEmpty.textContent="No broadcaster matches that search. Try another channel name.";channelEmpty.setAttribute("role","status");
 document.querySelector(".channel-switcher-grid")?.after(channelEmpty);
-channelSearch?.addEventListener("input",()=>{const query=channelSearch.value.trim().toLocaleLowerCase();let visible=0;channelChoices.forEach((choice)=>{const match=choice.textContent.toLocaleLowerCase().includes(query);choice.hidden=!match;if(match)visible++;});channelEmpty.classList.toggle("is-visible",visible===0);if(channelFilterStatus)channelFilterStatus.textContent=visible+" of "+channelChoices.length+" official destinations shown. "+(query?"Search results are filtered locally.":"SportyTV is the first destination.");});
+let activeChannelCategory="all";
+const channelFilterButtons=[...document.querySelectorAll("[data-channel-filter]")];
+function applyChannelFilters(){
+  const query=channelSearch?.value.trim().toLocaleLowerCase()||"";
+  let visible=0;
+  channelChoices.forEach((choice)=>{
+    const categoryMatch=activeChannelCategory==="all"||choice.dataset.category===activeChannelCategory;
+    const searchMatch=choice.textContent.toLocaleLowerCase().includes(query);
+    choice.hidden=!(categoryMatch&&searchMatch);
+    if(!choice.hidden)visible++;
+  });
+  channelEmpty.classList.toggle("is-visible",visible===0);
+  if(channelFilterStatus)channelFilterStatus.textContent=visible+" of "+channelChoices.length+" official destinations shown. "+(activeChannelCategory==="all"?"All sports":activeChannelCategory==="football"?"Football destinations":"Multi-sport destinations")+(query?" · search applied.":".");
+}
+channelSearch?.addEventListener("input",applyChannelFilters);
+channelFilterButtons.forEach((button)=>button.addEventListener("click",()=>{
+  activeChannelCategory=button.dataset.channelFilter||"all";
+  channelFilterButtons.forEach((item)=>item.setAttribute("aria-pressed",String(item===button)));
+  applyChannelFilters();
+}));
+/* Android TV / keyboard remote navigation for the broadcaster card grid. */
+const channelGrid=document.querySelector(".channel-switcher-grid");
+channelGrid?.addEventListener("keydown",(event)=>{
+  const keys=["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End"];
+  if(!keys.includes(event.key))return;
+  const visibleChoices=[...channelGrid.querySelectorAll(".channel-choice:not([hidden])")];
+  const currentIndex=visibleChoices.indexOf(document.activeElement);
+  if(currentIndex<0)return;
+  const columns=Math.max(1,getComputedStyle(channelGrid).gridTemplateColumns.split(" ").length);
+  let nextIndex=currentIndex;
+  if(event.key==="ArrowRight")nextIndex=Math.min(visibleChoices.length-1,currentIndex+1);
+  if(event.key==="ArrowLeft")nextIndex=Math.max(0,currentIndex-1);
+  if(event.key==="ArrowDown")nextIndex=Math.min(visibleChoices.length-1,currentIndex+columns);
+  if(event.key==="ArrowUp")nextIndex=Math.max(0,currentIndex-columns);
+  if(event.key==="Home")nextIndex=0;
+  if(event.key==="End")nextIndex=visibleChoices.length-1;
+  if(nextIndex!==currentIndex){event.preventDefault();visibleChoices[nextIndex].focus();}
+});
+
 const source=new URLSearchParams(window.location.search).get("src");if(source&&isHttpUrl(source)){if(officialFrame)officialFrame.hidden=true;if(video)video.hidden=false;urlInput.value=source;loadStream(source);}else{showOfficialSportyTV(false);}
 const year=document.getElementById("year");if(year)year.textContent=String(new Date().getFullYear());

@@ -7,8 +7,15 @@ const regionFilter = document.getElementById("region");
 const competitionFilter = document.getElementById("competition");
 const statusNode = document.querySelector("#matches .status");
 const matchArea = document.querySelector(".empty-state");
+const matchViewButtons = [...document.querySelectorAll("[data-match-view]")];
+const matchCountNode = document.getElementById("match-count");
+const scheduledCountNode = document.getElementById("scheduled-count");
+const finishedCountNode = document.getElementById("finished-count");
+const refreshButton = document.getElementById("refresh-matches");
+let activeMatchView = "all";
 const endpoint = window.PRYNCE_CONFIG?.matchesEndpoint?.trim();
-const season = new Date().getFullYear();
+const currentDate = new Date();
+const season = currentDate.getMonth() < 6 ? currentDate.getFullYear() - 1 : currentDate.getFullYear();
 const LEAGUES_URL = `https://api.openligadb.de/getavailableleagues/${season}`;
 const CACHE_TTL_MS = 5 * 60 * 1000;
 let availableLeagues = [];
@@ -16,6 +23,13 @@ let loadedMatches = [];
 
 function setStatus(message) {
   statusNode.lastChild.textContent = " " + message;
+}
+
+function updateMatchSummary(matches) {
+  const finished = matches.filter((match) => match.status === "Finished").length;
+  if (matchCountNode) matchCountNode.textContent = String(matches.length);
+  if (scheduledCountNode) scheduledCountNode.textContent = String(matches.length - finished);
+  if (finishedCountNode) finishedCountNode.textContent = String(finished);
 }
 
 function showMessage(title, message, statusText) {
@@ -40,9 +54,11 @@ function latestScore(match) {
 function normaliseMatch(match, league) {
   const score = latestScore(match);
   return {
-    home: match.team1?.teamName || "Home team",
-    away: match.team2?.teamName || "Away team",
-    competition: match.leagueName || league?.leagueName || "Competition",
+    home: match.team1?.teamName || match.home || "Home team",
+    away: match.team2?.teamName || match.away || "Away team",
+    homeLogo: match.team1?.teamIconUrl || match.team1?.teamLogoUrl || match.homeLogo || match.home_logo || "",
+    awayLogo: match.team2?.teamIconUrl || match.team2?.teamLogoUrl || match.awayLogo || match.away_logo || "",
+    competition: match.leagueName || league?.leagueName || match.competition || "Competition",
     country: "",
     leagueShortcut: match.leagueShortcut || league?.leagueShortcut || "",
     kickoff_at: match.matchDateTimeUTC || match.matchDateTime || null,
@@ -52,15 +68,71 @@ function normaliseMatch(match, league) {
   };
 }
 
+
+function renderFixtureSpotlight(matches) {
+  const root = document.getElementById("fixture-spotlight");
+  if (!root) return;
+  const state = document.getElementById("spotlight-state");
+  const competition = document.getElementById("spotlight-competition");
+  const title = document.getElementById("fixture-spotlight-title");
+  const note = document.getElementById("spotlight-note");
+  const matchup = document.getElementById("spotlight-matchup");
+  const availability = document.getElementById("spotlight-availability");
+  const usable = matches.filter((match) => match.home && match.away && match.kickoff_at && !Number.isNaN(new Date(match.kickoff_at).getTime()));
+  const next = usable.find((match) => match.status !== "Finished") || usable[0];
+  if (!next) {
+    state.textContent = "MATCHDAY SPOTLIGHT";
+    competition.textContent = "Your selected competition";
+    title.textContent = "Your matchday. Your front row seat.";
+    note.textContent = "No fixture with complete team and kickoff details is available in the current date window.";
+    matchup.replaceChildren();
+    availability.textContent = "Fixture and broadcast details appear only when verified data is returned.";
+    return;
+  }
+  const kickoff = new Date(next.kickoff_at);
+  const isFinished = next.status === "Finished";
+  state.textContent = isFinished ? "FULL TIME · VERIFIED RESULT" : "UPCOMING FIXTURE";
+  competition.textContent = next.competition || "Football";
+  title.textContent = next.home + " vs " + next.away;
+  note.textContent = (isFinished ? "Completed fixture · " : "Kick-off · ") + kickoff.toLocaleString(undefined, { weekday:"short", day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" });
+  matchup.replaceChildren();
+  function teamNode(name, logoUrl) {
+    const team = document.createElement("div");
+    team.className = "fixture-team";
+    const crest = document.createElement("span");
+    crest.className = "fixture-team-crest";
+    const initials = String(name).trim().split(/\s+/).slice(0,2).map((part)=>part[0]).join("").toUpperCase();
+    crest.textContent = initials || "FC";
+    if (typeof logoUrl === "string" && /^https?:\/\//i.test(logoUrl)) {
+      const image = document.createElement("img");
+      image.src = logoUrl; image.alt = ""; image.width = 80; image.height = 80; image.loading = "lazy"; image.decoding = "async"; image.referrerPolicy = "no-referrer";
+      image.addEventListener("error", () => image.remove(), { once:true });
+      crest.replaceChildren(image);
+    }
+    const label = document.createElement("b"); label.textContent = name;
+    team.append(crest,label); return team;
+  }
+  const versus = document.createElement("span"); versus.className = "fixture-versus"; versus.textContent = isFinished && next.home_score != null && next.away_score != null ? next.home_score + " – " + next.away_score : "VS";
+  matchup.append(teamNode(next.home,next.homeLogo),versus,teamNode(next.away,next.awayLogo));
+  availability.textContent = "Official watch availability varies by match, country and rights-holder. Check authorised destinations before kickoff.";
+}
+
 function renderMatches(matches, providerName) {
   matchArea.replaceChildren();
+  updateMatchSummary(matches);
+  renderFixtureSpotlight(matches);
   if (!matches.length) {
     showMessage("No fixtures in this date window", "The selected competition has no returned fixtures in the next or previous seven days. Choose another competition or date window.", providerName);
     return;
   }
   const list = document.createElement("div");
   list.className = "match-list";
-  matches.forEach((match) => {
+  const visibleMatches = matches.filter((match) => activeMatchView === "all" || (activeMatchView === "finished" ? match.status === "Finished" : match.status !== "Finished"));
+  if (!visibleMatches.length) {
+    showMessage(activeMatchView === "finished" ? "No completed matches in this window" : activeMatchView === "scheduled" ? "No scheduled matches in this window" : "No fixtures in this date window", "Try another competition or switch the match filter. The dashboard only displays fixtures and results returned by the provider.", providerName);
+    return;
+  }
+  visibleMatches.forEach((match) => {
     const card = document.createElement("article");
     card.className = "match-card";
 
@@ -71,17 +143,38 @@ function renderMatches(matches, providerName) {
     competition.textContent = match.competition;
     const state = document.createElement("span");
     state.className = "match-state";
-    state.textContent = match.status === "Finished" ? "FULL TIME" : "FIXTURE";
+    state.textContent = match.status === "Finished" ? "FULL TIME" : "SCHEDULED";
     header.append(competition, state);
 
     const matchup = document.createElement("div");
     matchup.className = "match-card-matchup";
-    const home = document.createElement("div");
-    home.className = "match-team";
-    const homeName = document.createElement("strong");
-    homeName.textContent = match.home;
-    home.append(homeName);
+    function createTeamNode(name, logoUrl, isAway) {
+      const team = document.createElement("div");
+      team.className = "match-team" + (isAway ? " match-team-away" : "");
+      const crest = document.createElement("span");
+      crest.className = "team-crest";
+      crest.setAttribute("aria-hidden", "true");
+      const initials = String(name || "Team").trim().split(/\s+/).slice(0, 2).map((part) => part.charAt(0)).join("").toUpperCase();
+      crest.textContent = initials || "FC";
+      if (typeof logoUrl === "string" && /^https?:\/\//i.test(logoUrl)) {
+        const image = document.createElement("img");
+        image.src = logoUrl;
+        image.alt = "";
+        image.width = 42;
+        image.height = 42;
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.referrerPolicy = "no-referrer";
+        image.addEventListener("error", () => image.remove(), { once: true });
+        crest.append(image);
+      }
+      const teamName = document.createElement("strong");
+      teamName.textContent = name || "Team";
+      team.append(crest, teamName);
+      return team;
+    }
 
+    const home = createTeamNode(match.home, match.homeLogo || match.home_logo || match.team1?.teamIconUrl, false);
     const scoreboard = document.createElement("div");
     scoreboard.className = "match-scoreboard";
     scoreboard.setAttribute("aria-label", match.home_score == null || match.away_score == null
@@ -92,12 +185,7 @@ function renderMatches(matches, providerName) {
       ? "VS"
       : match.home_score + " – " + match.away_score;
     scoreboard.append(score);
-
-    const away = document.createElement("div");
-    away.className = "match-team match-team-away";
-    const awayName = document.createElement("strong");
-    awayName.textContent = match.away;
-    away.append(awayName);
+    const away = createTeamNode(match.away, match.awayLogo || match.away_logo || match.team2?.teamIconUrl, true);
     matchup.append(home, scoreboard, away);
 
     const footer = document.createElement("div");
@@ -116,13 +204,18 @@ function renderMatches(matches, providerName) {
     const resultState = document.createElement("span");
     resultState.className = "match-result-state";
     resultState.textContent = match.status;
-    footer.append(date, resultState);
+    const watchLink = document.createElement("a");
+    watchLink.className = "match-watch-link";
+    watchLink.href = "./live.html#channels";
+    watchLink.textContent = "Official watch options ↗";
+    watchLink.setAttribute("aria-label", "Find official watch options for " + match.home + " versus " + match.away);
+    footer.append(date, resultState, watchLink);
 
     card.append(header, matchup, footer);
     list.append(card);
   });
   matchArea.append(list);
-  setStatus(matches.length + " fixtures · " + providerName);
+  setStatus(visibleMatches.length + " of " + matches.length + " matches · " + providerName);
 }
 
 function filterMatches(matches) {
@@ -162,9 +255,12 @@ async function discoverLeagues() {
   payload.forEach((league) => {
     const shortcut = league.leagueShortcut || league.LeagueShortcut;
     const name = league.leagueName || league.LeagueName;
-    if (shortcut && name) unique.set(shortcut, {
+    const sportId = Number(league.sport?.sportId || league.Sport?.SportId || 0);
+    const seasonName = String(name || "").trim();
+    const isTestEntry = /test|selbsteinschaetzung|inputtest/i.test(seasonName + " " + shortcut);
+    if (shortcut && seasonName.length >= 4 && [1, 79].includes(sportId) && !isTestEntry) unique.set(shortcut, {
       leagueShortcut: shortcut,
-      leagueName: name,
+      leagueName: seasonName,
       leagueSeason: Number(league.leagueSeason || league.LeagueSeason || season)
     });
   });
@@ -227,6 +323,7 @@ async function loadSelectedLeague() {
 }
 
 async function loadMatches() {
+  if (refreshButton) { refreshButton.disabled = true; refreshButton.setAttribute("aria-busy", "true"); }
   setStatus("Connecting…");
   try {
     if (!endpoint && !availableLeagues.length) {
@@ -236,8 +333,45 @@ async function loadMatches() {
     await loadSelectedLeague();
   } catch (error) {
     showMessage("Match data temporarily unavailable", error.message + ". The page will not display invented fixtures or scores. Please try again later.", "Connection error");
+  } finally {
+    if (refreshButton) { refreshButton.disabled = false; refreshButton.removeAttribute("aria-busy"); }
   }
 }
 
+matchViewButtons.forEach((button) => button.addEventListener("click", () => {
+  activeMatchView = button.dataset.matchView || "all";
+  matchViewButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+  renderMatches(filterMatches(loadedMatches), endpoint ? "Configured provider" : "OpenLigaDB");
+}));
+refreshButton?.addEventListener("click", () => {
+  try {
+    sessionStorage.removeItem("prynce-sport-leagues-" + season);
+    const league = availableLeagues.find((item) => item.leagueShortcut === competitionFilter.value);
+    if (league) sessionStorage.removeItem("prynce-sport-matches-" + league.leagueShortcut + "-" + league.leagueSeason);
+  } catch (_) {}
+  loadMatches();
+});
+
 [ sportFilter, regionFilter, competitionFilter ].forEach((filter) => filter.addEventListener("change", loadMatches));
 loadMatches();
+
+
+/* One search field makes the existing real-photo discovery rails easier to explore. */
+const discoveryInput = document.getElementById("sport-discovery-query");
+const discoveryStatus = document.getElementById("sport-discovery-status");
+const discoveryCards = [...document.querySelectorAll(".sport-launch-card, .broadcast-card, .global-sport-card")];
+function filterDiscoveryCards() {
+  if (!discoveryInput || !discoveryStatus) return;
+  const query = discoveryInput.value.trim().toLocaleLowerCase();
+  let visible = 0;
+  discoveryCards.forEach((card) => {
+    const matches = !query || card.textContent.toLocaleLowerCase().includes(query) ||
+      [...card.querySelectorAll("img[alt]")].some((image) => image.alt.toLocaleLowerCase().includes(query));
+    card.hidden = !matches;
+    if (matches) visible += 1;
+  });
+  discoveryStatus.textContent = query
+    ? visible + " matching cards across sports, competitions and official watch destinations."
+    : "Explore the cards below or search across sports, competitions and watch destinations.";
+}
+discoveryInput?.addEventListener("input", filterDiscoveryCards);
