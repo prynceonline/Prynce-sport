@@ -1,131 +1,96 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="PRYNCE SPORT — live sports, live scores and official sports channels in one clean screen.">
-  <title>PRYNCE SPORT — Live Sports</title>
-  <link rel="preconnect" href="https://www.youtube-nocookie.com">
-  <link rel="stylesheet" href="./styles.css?v=20270102-white-one-screen-1">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="PRYNCE SPORT — live matches, official sports broadcasters and one-tap watch destinations.">
+<title>PRYNCE SPORT — Live Arena</title>
+<link rel="preconnect" href="https://static.wixstatic.com">
+<link rel="preconnect" href="https://sporty.com">
+<link rel="stylesheet" href="./styles.css?v=20270102-white-arena-2">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<style id="prynce-white-arena-override">
+html,body,body.sports-home,body.sports-home main,body.sports-home #home-watch-now,body.sports-home #home-live-matches,body.sports-home .home-channel-section,body.sports-home .home-more-channels{background:#fff!important;background-image:none!important;color:#111827!important}
+body.sports-home{margin:0!important;min-height:100vh!important}
+body.sports-home .topbar{position:sticky!important;top:0!important;z-index:40!important;background:#fff!important;border-bottom:1px solid #e5e7eb!important;box-shadow:0 4px 18px #1018280b!important}
+body.sports-home main{width:100%!important;max-width:1440px!important;margin:0 auto!important;padding:0 clamp(12px,2.5vw,32px) 44px!important}
+body.sports-home #home-watch-now{margin:0!important;padding:18px 0 0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body.sports-home #home-watch-title,body.sports-home #home-live-matches-title,body.sports-home #home-channel-title,body.sports-home #home-more-title{color:#101828!important}
+body.sports-home .home-title-row h1{color:#101828!important;font-size:clamp(30px,5vw,54px)!important;line-height:1.04!important}
+body.sports-home .home-title-row h1 em{color:#6d28d9!important}
+body.sports-home .home-section-heading h2{color:#101828!important}
+body.sports-home .home-section-heading p:not(.eyebrow){color:#667085!important}
+body.sports-home .home-live-matches,body.sports-home .home-channel-section,body.sports-home .home-more-channels{background:#fff!important;color:#101828!important;border:0!important;box-shadow:none!important}
+body.sports-home .home-match-card{background:#fff!important;color:#101828!important;border:1px solid #e5e7eb!important;box-shadow:0 10px 30px #10182812!important}
+body.sports-home .home-match-empty{background:#f8fafc!important;color:#475467!important;border:1px dashed #cbd5e1!important}
+body.sports-home .home-tv-tab,body.sports-home .home-premium-card{background:#fff!important;color:#101828!important}
+body.sports-home [id*="wix-headless"],body.sports-home [class*="wix-headless"],body.sports-home [data-wix-headless-badge],body.sports-home iframe[title*="Wix"],body.sports-home [aria-label*="Built on Wix"],body.sports-home [title*="Built on Wix"]{display:none!important;visibility:hidden!important}
+</style>
 </head>
 <body class="sports-home">
-  <header class="topbar">
-    <a class="brand" href="./" aria-label="PRYNCE SPORT home"><span class="brand-mark">P</span><span>PRYNCE <b>SPORT</b></span></a>
-    <button class="install-app" id="install-app" type="button" hidden>Install app</button>
-  </header>
-  <main>
-    <section class="home-watch-now" id="home-watch-now" aria-labelledby="home-watch-title">
-      <div class="home-title-row">
-        <div><p class="eyebrow"><span class="live-pulse"></span> LIVE SPORTS · GHANA & WORLDWIDE</p><h1 id="home-watch-title">Watch live. <em>Right here.</em></h1></div>
-        <span id="home-watch-state" class="home-watch-state" aria-live="polite">CONNECTING TO SPORTYTV</span>
-      </div>
-      <div class="home-player-tools"><button type="button" id="home-fullscreen" aria-label="Enter full screen">⛶ Full screen</button></div>
-      <div class="home-watch-frame home-tv-stage">
-        <iframe id="home-sportytv-frame" title="SportyTV official live channel" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCwu87p766uwEyzG1p8dEMlg&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=1&amp;rel=0&amp;enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      </div>
-      <div class="home-player-feedback" id="home-player-feedback" aria-live="polite">
-        <span class="feedback-dot"></span><span id="home-player-message">Requesting SportyTV's official live channel. If autoplay is blocked, tap Play in the video.</span>
-        <a id="home-player-official" href="https://www.youtube.com/channel/UCwu87p766uwEyzG1p8dEMlg/live" target="_blank" rel="noopener noreferrer">Open official channel ↗</a>
-      </div>
-      <section class="home-live-matches" aria-labelledby="home-live-matches-title">
-        <div class="home-section-heading">
-          <div><p class="eyebrow">LIVE NOW · VERIFIED SCORES</p><h2 id="home-live-matches-title">Live matches</h2><p>Only games confirmed live by the match-data provider are shown.</p></div>
-          <div class="home-match-tools"><span id="home-match-status" class="home-match-status">CONNECTING</span><button type="button" id="home-refresh-matches">↻ Refresh</button></div>
-        </div>
-        <div id="home-match-cards" class="home-match-cards" aria-live="polite"><p class="home-match-empty">Loading live matches…</p></div>
-      </section>
-      <section class="home-channel-section" aria-labelledby="home-channel-title">
-        <div class="home-section-heading"><div><p class="eyebrow">ONE TAP · ONE PLAYER</p><h2 id="home-channel-title">Choose your channel</h2><p>Switch channels without leaving the home screen.</p></div></div>
-        <div class="home-tv-switch" role="group" aria-label="Choose an official live channel">
-          <button type="button" class="home-tv-tab is-active" data-home-mode="live" aria-pressed="true"><span class="channel-mark">S</span><span><b>SportyTV</b><small>Live sports</small></span><span class="channel-play">▶</span></button>
-          <button type="button" class="home-tv-tab" data-home-mode="maxtv" aria-pressed="false"><span class="channel-mark">M</span><span><b>MAX TV</b><small>Ghana live</small></span><span class="channel-play">▶</span></button>
-          <button type="button" class="home-tv-tab" data-home-mode="tv3" aria-pressed="false"><span class="channel-mark">3</span><span><b>TV3 Ghana</b><small>Live television</small></span><span class="channel-play">▶</span></button>
-          <button type="button" class="home-tv-tab" data-home-mode="onua" aria-pressed="false"><span class="channel-mark">O</span><span><b>Onua TV</b><small>Ghana live</small></span><span class="channel-play">▶</span></button>
-          <button type="button" class="home-tv-tab" data-home-mode="joyprime" aria-pressed="false"><span class="channel-mark">J</span><span><b>Joy Prime</b><small>Ghana live</small></span><span class="channel-play">▶</span></button>
-          <button type="button" class="home-tv-tab" data-home-mode="ghone" aria-pressed="false"><span class="channel-mark">G</span><span><b>GHOne TV</b><small>Ghana live</small></span><span class="channel-play">▶</span></button>
-          <button type="button" class="home-tv-tab" data-home-mode="highlights" aria-pressed="false"><span class="channel-mark">H</span><span><b>Sporty highlights</b><small>Recorded videos</small></span><span class="channel-play">▶</span></button>
-        </div>
-      </section>
-      <section class="home-more-channels" aria-labelledby="home-more-title">
-        <div class="home-section-heading"><div><p class="eyebrow">OFFICIAL SPORTS DESTINATIONS</p><h2 id="home-more-title">More sports channels</h2></div></div>
-        <div class="home-premium-grid">
-          <a class="home-premium-card" href="https://now.dstv.com/livetv/play/48c468a0-76b3-486a-858c-1a5012609d54" target="_blank" rel="noopener noreferrer"><b>SuperSport Blitz</b><small>Official DStv Stream · subscriber access</small><strong>Watch ↗</strong></a>
-          <a class="home-premium-card" href="https://now.dstv.com/livetv/play/e6058f06-43f1-4ba2-beb5-caab09b63ef6" target="_blank" rel="noopener noreferrer"><b>SuperSport LaLiga</b><small>Official DStv Stream · subscriber access</small><strong>Watch ↗</strong></a>
-          <a class="home-premium-card" href="https://now.dstv.com/livetv/play/6c2aede7-c1f6-463c-b1fa-b5444818aa7d" target="_blank" rel="noopener noreferrer"><b>SuperSport Kickoff</b><small>Official DStv Stream · subscriber access</small><strong>Watch ↗</strong></a>
-          <a class="home-premium-card" href="https://now.dstv.com/livetv/play/cf9ae0a9-c81d-4e73-a10b-97a84ed8abee" target="_blank" rel="noopener noreferrer"><b>SuperSport Africa</b><small>Official DStv Stream · subscriber access</small><strong>Watch ↗</strong></a>
-        </div>
-      </section>
-      <p class="home-watch-note">Live availability depends on the broadcaster's schedule, your location and viewing rights. Some official broadcasters do not allow playback inside third-party apps; use the official channel link shown above when embedding is blocked.</p>
-    </section>
-  </main>
-  <script src="./config.js"></script>
-  <script src="./app.js?v=20270102-white-one-screen-1"></script>
-  <script src="./pwa.js"></script>
-  <script>
-  (() => {
-    const frame=document.getElementById("home-sportytv-frame");
-    const state=document.getElementById("home-watch-state");
-    const message=document.getElementById("home-player-message");
-    const official=document.getElementById("home-player-official");
-    const tabs=[...document.querySelectorAll("[data-home-mode]")];
-    const full=document.getElementById("home-fullscreen");
-    const stage=document.querySelector(".home-tv-stage");
-    const channelIds={live:"UCwu87p766uwEyzG1p8dEMlg",maxtv:"UCj46FV4TFrJncXCshjBbg3w",onua:"UCTHR7PQdogwvExbFDuKH3kg",joyprime:"UC9hyY_wWSJnkUKPfrfOP4dQ",ghone:"UChdrRtYPXEIDLJgo-b_2YIg"};
-    const channelNames={live:"SportyTV",maxtv:"MAX TV Ghana",tv3:"TV3 Ghana",onua:"Onua TV",joyprime:"Joy Prime",ghone:"GHOne TV",highlights:"SportyTV highlights"};
-    const officialUrls={live:"https://www.youtube.com/channel/UCwu87p766uwEyzG1p8dEMlg/live",maxtv:"https://www.youtube.com/channel/UCj46FV4TFrJncXCshjBbg3w/live",tv3:"https://3news.com/live/tv3",onua:"https://www.youtube.com/channel/UCTHR7PQdogwvExbFDuKH3kg/live",joyprime:"https://www.youtube.com/channel/UC9hyY_wWSJnkUKPfrfOP4dQ/live",ghone:"https://www.youtube.com/channel/UChdrRtYPXEIDLJgo-b_2YIg/live",highlights:"https://www.youtube.com/channel/UCwu87p766uwEyzG1p8dEMlg/videos"};
-    const params="autoplay=1&mute=1&playsinline=1&controls=1&rel=0&enablejsapi=1&origin="+encodeURIComponent(location.origin);
-    let current="live",player=null,apiLoading=false,timeout=null;
-    const set=(label,copy)=>{state.textContent=label;message.textContent=copy;};
-    function select(mode){current=mode;tabs.forEach(tab=>{const active=tab.dataset.homeMode===mode;tab.classList.toggle("is-active",active);tab.setAttribute("aria-pressed",String(active));});}
-    function srcFor(mode){
-      if(mode==="tv3")return officialUrls.tv3;
-      if(mode==="highlights")return "https://www.youtube-nocookie.com/embed/videoseries?list=UUwu87p766uwEyzG1p8dEMlg&"+params;
-      return "https://www.youtube-nocookie.com/embed/live_stream?channel="+channelIds[mode]+"&"+params;
-    }
-    function load(mode){
-      if(!officialUrls[mode])return;
-      if(timeout)clearTimeout(timeout);
-      select(mode);player=null;
-      frame.title=channelNames[mode]+" official player";
-      frame.src=srcFor(mode);
-      official.href=officialUrls[mode];
-      official.textContent="Open "+channelNames[mode]+" ↗";
-      set(mode==="highlights"?"LOADING OFFICIAL HIGHLIGHTS":"REQUESTING "+channelNames[mode].toUpperCase(),mode==="highlights"?"Loading recorded videos from SportyTV's official channel. These are not live matches.":"Requesting the official "+channelNames[mode]+" feed. If autoplay is blocked, tap Play in the player. If no live broadcast is running, use Open "+channelNames[mode]+".");
-      if(mode!=="tv3"&&window.YT?.Player)attachPlayer();
-      else if(mode!=="tv3")loadApi();
-      timeout=setTimeout(()=>{if(current===mode&&state.textContent.startsWith("REQUESTING"))set("NO PLAYBACK CONFIRMED · "+channelNames[mode].toUpperCase(),"The official channel did not confirm playback inside this embedded player. The live channel may be offline, unavailable in this region or blocking embedding. Use the official channel link.");},18000);
-    }
-    function loadApi(){
-      if(window.YT?.Player){attachPlayer();return;}
-      if(apiLoading)return;
-      apiLoading=true;
-      if(document.querySelector('script[data-prynce-youtube-api]'))return;
-      const script=document.createElement("script");script.src="https://www.youtube.com/iframe_api";script.dataset.prynceYoutubeApi="true";
-      script.onerror=()=>{if(timeout)clearTimeout(timeout);set("PLAYER CONTROL UNAVAILABLE","YouTube's embedded player API could not load. Open the official broadcaster channel using the link beside this message.");};
-      document.head.append(script);
-    }
-    function attachPlayer(){
-      if(!window.YT?.Player||player||current==="tv3")return;
-      try{player=new YT.Player(frame,{events:{
-        onReady:e=>{e.target.mute();e.target.playVideo();},
-        onStateChange:e=>{
-          if(e.data===YT.PlayerState.PLAYING){if(timeout)clearTimeout(timeout);set(current==="highlights"?"OFFICIAL HIGHLIGHTS PLAYING":"LIVE PLAYER PLAYING · "+channelNames[current].toUpperCase(),current==="highlights"?"SportyTV's official recorded video is playing.":"The official embedded player reports active playback.");}
-          if(e.data===YT.PlayerState.PAUSED)set("PAUSED · "+channelNames[current].toUpperCase(),"Press Play in the video controls to resume.");
-        },
-        onError:e=>{if(timeout)clearTimeout(timeout);set("EMBED UNAVAILABLE · "+channelNames[current].toUpperCase(),"The broadcaster's official player returned error "+e.data+". Try its official channel link. No substitute or fake stream has been loaded.");}
-      }});}catch(_){set("PLAYER UNAVAILABLE","The official embedded player could not initialise. Use the official channel link.");}
-    }
-    window.onYouTubeIframeAPIReady=()=>{apiLoading=true;attachPlayer();};
-    tabs.forEach(tab=>tab.addEventListener("click",()=>load(tab.dataset.homeMode)));
-    full.addEventListener("click",async()=>{try{if(!document.fullscreenElement){await stage.requestFullscreen();full.textContent="Exit full screen";}else{await document.exitFullscreen();full.textContent="Full screen";}}catch(_){set("FULL SCREEN UNAVAILABLE","Use the video player's own full-screen control.");}});
-    document.addEventListener("fullscreenchange",()=>{full.textContent=document.fullscreenElement?"Exit full screen":"⛶ Full screen";});
-    window.addEventListener("prynce:play-live-match",event=>{load("live");set("LIVE MATCH · SPORTYTV", "Opening SportyTV's official live channel for "+[event.detail?.home,event.detail?.away].filter(Boolean).join(" vs ")+". Coverage depends on SportyTV's live schedule and match rights.");});
-    document.getElementById("home-refresh-matches").addEventListener("click",()=>window.dispatchEvent(new Event("prynce:refresh-matches")));
-    load("live");
-  })();
-  </script>
+<header class="topbar">
+<a class="brand" href="./" aria-label="PRYNCE SPORT home"><span class="brand-mark">P</span><span>PRYNCE <b>SPORT</b></span></a>
+<button class="install-app" id="install-app" type="button" hidden>Install app</button>
+</header>
+<main>
+<section class="home-watch-now" id="home-watch-now" aria-labelledby="home-watch-title">
+<div class="arena-hero" role="img" aria-label="Floodlit football stadium ready for live sports">
+<img class="arena-artwork" src="https://static.wixstatic.com/media/b4e436_24753b09553c456d98b9a520319dac93~mv2.png" alt="PRYNCE SPORT stadium artwork" fetchpriority="high" decoding="async">
+<div class="arena-shade"></div>
+<div class="arena-content">
+<p class="eyebrow"><span class="live-pulse"></span> PRYNCE SPORT · LIVE ARENA</p>
+<h1 id="home-watch-title">Every match.<br><em>One screen.</em></h1>
+<p class="arena-copy">Live sports, verified scores and official broadcasters — ready in one tap.</p>
+<div class="arena-actions">
+<a class="arena-play" href="https://sporty.com/sporty-tv" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> WATCH SPORTYTV LIVE</a>
+<a class="arena-secondary" href="https://play.google.com/store/apps/details?id=com.sporty.android" target="_blank" rel="noopener noreferrer">OPEN SPORTYTV APP ↗</a>
+<a class="arena-secondary" href="https://play.google.com/store/apps/details?id=com.sporty.android.tv" target="_blank" rel="noopener noreferrer">ANDROID TV APP ↗</a>
+</div>
+<p class="arena-note">SportyTV's official live player does not permit this site's YouTube embed (error 150). These buttons open SportyTV's own authorised player/app instead of showing a broken video.</p>
+</div>
+</div>
+<section class="home-live-matches" id="home-live-matches" aria-labelledby="home-live-matches-title">
+<div class="home-section-heading">
+<div><p class="eyebrow">LIVE NOW · VERIFIED SCORES</p><h2 id="home-live-matches-title">Live matches</h2><p>Live fixtures and real team crests appear here when confirmed by the data provider.</p></div>
+<div class="home-match-tools"><span id="home-match-status" class="home-match-status">CONNECTING</span><button type="button" id="home-refresh-matches">↻ Refresh live scores</button></div>
+</div>
+<div id="home-match-cards" class="home-match-cards" aria-live="polite"><p class="home-match-empty">Loading provider-confirmed live matches…</p></div>
+</section>
+<section class="home-channel-section" aria-labelledby="home-channel-title">
+<div class="home-section-heading"><div><p class="eyebrow">ONE TAP · OFFICIAL BROADCASTERS</p><h2 id="home-channel-title">Play a channel</h2><p>Choose a broadcaster. Official player opens directly — no broken embedded video.</p></div></div>
+<div class="home-tv-switch" role="group" aria-label="Official sports and Ghana TV channels">
+<a class="home-tv-tab sporty-card" href="https://sporty.com/sporty-tv" target="_blank" rel="noopener noreferrer"><span class="channel-mark">S</span><span><b>SportyTV</b><small>Official live sports</small></span><span class="channel-play">▶ PLAY</span></a>
+<a class="home-tv-tab max-card" href="https://max.com.gh/tv/" target="_blank" rel="noopener noreferrer"><span class="channel-mark">MAX</span><span><b>MAX TV</b><small>Ghana live TV</small></span><span class="channel-play">▶ PLAY</span></a>
+<a class="home-tv-tab tv3-card" href="https://3news.com/live/tv3" target="_blank" rel="noopener noreferrer"><span class="channel-mark">3</span><span><b>TV3 Ghana</b><small>Official live TV</small></span><span class="channel-play">▶ PLAY</span></a>
+<a class="home-tv-tab onua-card" href="https://www.youtube.com/@onuatv" target="_blank" rel="noopener noreferrer"><span class="channel-mark">O</span><span><b>Onua TV</b><small>Official channel</small></span><span class="channel-play">▶ PLAY</span></a>
+<a class="home-tv-tab joy-card" href="https://www.youtube.com/@JoyPrimeTV" target="_blank" rel="noopener noreferrer"><span class="channel-mark">J</span><span><b>Joy Prime</b><small>Official channel</small></span><span class="channel-play">▶ PLAY</span></a>
+<a class="home-tv-tab ghone-card" href="https://www.youtube.com/@GHOneTV" target="_blank" rel="noopener noreferrer"><span class="channel-mark">G</span><span><b>GHOne TV</b><small>Official channel</small></span><span class="channel-play">▶ PLAY</span></a>
+<a class="home-tv-tab highlight-card" href="https://www.youtube.com/@sportytvafrica/streams" target="_blank" rel="noopener noreferrer"><span class="channel-mark">H</span><span><b>SportyTV streams</b><small>Official YouTube streams</small></span><span class="channel-play">▶ OPEN</span></a>
+<a class="home-tv-tab gpl-card" href="https://www.gpl.com.gh/watch" target="_blank" rel="noopener noreferrer"><span class="channel-mark">GPL</span><span><b>Ghana Premier League</b><small>TV3 · Onua · Adesa+</small></span><span class="channel-play">▶ WATCH</span></a>
+</div>
+</section>
+<section class="home-more-channels" aria-labelledby="home-more-title">
+<div class="home-section-heading"><div><p class="eyebrow">OFFICIAL SPORTS NETWORKS</p><h2 id="home-more-title">More live sports</h2></div></div>
+<div class="home-premium-grid">
+<a class="home-premium-card" href="https://now.dstv.com/livetv/play/48c468a0-76b3-486a-858c-1a5012609d54" target="_blank" rel="noopener noreferrer"><b>SuperSport Blitz</b><small>DStv Stream · subscriber access</small><strong>WATCH ↗</strong></a>
+<a class="home-premium-card" href="https://now.dstv.com/livetv/play/e6058f06-43f1-4ba2-beb5-caab09b63ef6" target="_blank" rel="noopener noreferrer"><b>SuperSport LaLiga</b><small>DStv Stream · subscriber access</small><strong>WATCH ↗</strong></a>
+<a class="home-premium-card" href="https://now.dstv.com/livetv/play/6c2aede7-c1f6-463c-b1fa-b5444818aa7d" target="_blank" rel="noopener noreferrer"><b>SuperSport Kickoff</b><small>DStv Stream · subscriber access</small><strong>WATCH ↗</strong></a>
+<a class="home-premium-card" href="https://now.dstv.com/livetv/play/cf9ae0a9-c81d-4e73-a10b-97a84ed8abee" target="_blank" rel="noopener noreferrer"><b>SuperSport Africa</b><small>DStv Stream · subscriber access</small><strong>WATCH ↗</strong></a>
+</div>
+</section>
+<p class="home-watch-note">Live video depends on the broadcaster's schedule, Ghana rights and account access. PRYNCE SPORT never labels a fixture live or playable unless the source confirms it.</p>
+</section>
+</main>
+<script src="./config.js"></script>
+<script src="./app.js?v=20270102-white-arena-2"></script>
+<script src="./pwa.js"></script>
+<script>
+(() => {
+ const refresh=document.getElementById("home-refresh-matches");
+ refresh?.addEventListener("click",()=>window.dispatchEvent(new Event("prynce:refresh-matches")));
+})();
+</script>
 </body>
 </html>
