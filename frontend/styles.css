@@ -569,3 +569,12 @@ body.sports-home{color-scheme:light;background:#f5f5f7;color:#17171d}
 .home-sportytv-replay-frame{width:100%;aspect-ratio:16/9;max-height:62vh;overflow:hidden;border:1px solid #68478a;border-radius:10px;background:#050408}
 .home-sportytv-replay-frame iframe{width:100%;height:100%;display:block;border:0}
 @media(max-width:640px){.home-watch-actions{grid-template-columns:1fr}.home-watch-action{padding:12px}.home-watch-action b{font-size:11px}.home-watch-action small{font-size:10px}.home-sportytv-replay-head{align-items:flex-start;flex-direction:column;gap:8px}.home-sportytv-replay-frame{max-height:none}}
+
+/* PSS live-first SportyTV home screen */
+.home-live-match-cta{max-width:1320px;margin:12px auto 0;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid #65418a;border-radius:12px;background:linear-gradient(105deg,#211331,#130d1c)}
+.home-live-match-cta>div{display:flex;align-items:center;gap:11px}
+.home-live-match-cta b{display:block;font-size:12px;letter-spacing:.08em;color:#fff}
+.home-live-match-cta small{display:block;margin-top:4px;font-size:10px;color:#b9aecb}
+.home-live-match-cta>a{flex:none;padding:10px 13px;border-radius:9px;background:#7d42d0;color:white;font-size:10px;font-weight:900;text-decoration:none}
+.home-live-dot{width:10px;height:10px;flex:none;border-radius:50%;background:#ef405f;box-shadow:0 0 0 5px #ef405f22}
+@media(max-width:640px){.home-live-match-cta{align-items:stretch;flex-direction:column}.home-live-match-cta>a{text-align:center}.home-watch-fallback{align-items:center}}
