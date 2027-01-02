@@ -84,9 +84,9 @@ function renderMatches(matches, providerName) {
       const crest = document.createElement("span");
       crest.className = "team-crest";
       crest.setAttribute("aria-hidden", "true");
-      const initials = String(name || "Team").trim().split(/\\s+/).slice(0, 2).map((part) => part.charAt(0)).join("").toUpperCase();
+      const initials = String(name || "Team").trim().split(/\s+/).slice(0, 2).map((part) => part.charAt(0)).join("").toUpperCase();
       crest.textContent = initials || "FC";
-      if (typeof logoUrl === "string" && /^https?:\\/\\//i.test(logoUrl)) {
+      if (typeof logoUrl === "string" && /^https?:\/\//i.test(logoUrl)) {
         const image = document.createElement("img");
         image.src = logoUrl;
         image.alt = "";
