@@ -110,7 +110,7 @@
 @media(prefers-reduced-motion:reduce){.sport-launch-grid>a{transition:none}}
 
 /* PSS flagship art cards — original PRYNCE SPORT system, inspired by broadcast discovery conventions */
-.sport-launch-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sport-launch-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .sport-launch-grid>a.sport-launch-card{position:relative;display:block;min-height:190px;padding:0;overflow:hidden;border:1px solid #5b426f;background:#17111f;isolation:isolate}
 .sport-launch-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .45s ease}
 .sport-launch-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#08050a12 10%,#08050a38 42%,#08050af2 100%)}
@@ -121,6 +121,7 @@
 .sport-launch-arrow{z-index:2;position:absolute;right:14px;top:14px;display:grid;place-items:center;width:30px;height:30px;background:#100b17c9;border:1px solid #ffffff55;color:#fff}
 .sport-launch-card:hover .sport-launch-image{transform:scale(1.06)}
 .sport-launch-card:focus-visible{outline:2px solid #d7baff;outline-offset:3px}
+@media(max-width:1180px){.sport-launch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.sport-launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sport-launch-grid>a.sport-launch-card{min-height:180px}}
 @media(max-width:520px){.sport-launch-grid{grid-template-columns:1fr 1fr;gap:8px}.sport-launch-grid>a.sport-launch-card{min-height:155px}.sport-launch-content{left:11px;bottom:12px;gap:4px}.sport-launch-content b{font-size:16px}.sport-launch-content em{font-size:9px}.sport-launch-content small{font-size:7px}.sport-launch-arrow{width:25px;height:25px;right:9px;top:9px}}
 @media(prefers-reduced-motion:reduce){.sport-launch-image{transition:none}}
@@ -212,7 +213,7 @@
 .fan-quickstart-heading .eyebrow{margin:0 0 9px}
 .fan-quickstart-heading h2{margin:0;font-size:clamp(1.8rem,4vw,3.15rem);letter-spacing:-.045em}
 .fan-quickstart-heading>p:last-child{margin:9px 0 0;color:var(--muted)}
-.fan-quickstart-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1220px;margin:auto}
+.fan-quickstart-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1320px;margin:auto}
 .fan-quick-card{position:relative;isolation:isolate;display:flex;min-height:230px;overflow:hidden;align-items:flex-end;padding:22px;border:1px solid #ffffff22;border-radius:20px;color:#fff;text-decoration:none;background:#21132f;box-shadow:0 15px 35px #0003;transition:transform .18s ease,border-color .18s ease}
 .fan-quick-card:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,rgba(12,7,20,.98),rgba(12,7,20,.5) 55%,rgba(12,7,20,.08))}
 .fan-quick-card>img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
@@ -225,6 +226,7 @@
 .fan-quick-copy em{color:#eee5f6;font-size:.9rem;font-style:normal}
 .fan-quick-arrow{position:absolute;right:19px;bottom:22px;font-size:1.35rem;font-weight:900}
 .fan-quick-note{max-width:900px;margin:18px auto 0;color:var(--muted);font-size:.8rem;line-height:1.6;text-align:center}
+@media(max-width:1000px){.fan-quickstart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.fan-quickstart{padding:22px 15px 42px}.fan-quickstart-heading{text-align:left}.fan-quickstart-grid{grid-template-columns:1fr;gap:11px}.fan-quick-card{min-height:150px;padding:18px;border-radius:16px}.fan-quick-icon{top:14px;left:15px;width:38px;height:38px}.fan-quick-copy b{font-size:1.55rem}.fan-quick-arrow{right:17px;bottom:18px}}
 @media(prefers-reduced-motion:reduce){.fan-quick-card{transition:none}.fan-quick-card:hover{transform:none}}
 
@@ -512,3 +514,12 @@ body.sports-home{color-scheme:light;background:#f5f5f7;color:#17171d}
 .creator-live-hub button:focus-visible,.creator-live-hub input:focus-visible,.creator-live-hub a:focus-visible{outline:3px solid #b85caa;outline-offset:3px}
 @media(max-width:800px){.creator-live-grid{grid-template-columns:1fr}.creator-live-heading{align-items:start;flex-direction:column}.creator-live-art{height:165px}}
 @media(max-width:560px){.creator-live-hub{padding:40px 14px 46px}.creator-live-card-copy,.creator-highlight-card{padding:17px}.creator-live-input-row button{padding:0 11px;font-size:.76rem}.creator-highlight-player iframe{min-height:390px}}
+
+
+/* PSS · direct paths to free publisher-video libraries from the automatic recap shelf. */
+.recap-library-actions{max-width:1220px;margin:16px auto 0;display:flex;flex-wrap:wrap;gap:10px}
+.recap-library-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border:1px solid #d8c8e8;border-radius:11px;background:#fff;color:#60358f;text-decoration:none;font-size:.78rem;font-weight:850}
+.recap-library-actions a:hover,.recap-library-actions a:focus-visible{background:#f2eafa;border-color:#7040b5}
+.recap-library-actions a:focus-visible{outline:3px solid #b85caa;outline-offset:3px}
+.recap-directory{margin-top:-7px;background:#fff!important;color:#7040b5!important;border:1px solid #e1d4ef}
+@media(max-width:560px){.recap-library-actions{display:grid;grid-template-columns:1fr}.recap-library-actions a{width:100%}}
