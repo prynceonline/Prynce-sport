@@ -29,7 +29,7 @@ assert.ok(home.includes('href="./live.html"'), "quick-start must link to officia
 assert.ok(home.includes('href="./player.html"'), "quick-start must link to the big-screen player");
 assert.ok(appJs.includes("function renderFixtureSpotlight"), "fixture spotlight must render from source-backed match data");
 assert.ok(appJs.includes("Official watch availability varies"), "fixture spotlight must disclose broadcaster availability");
-assert.ok(home.includes("styles.css?v=20270102-pss-easy-access"), "homepage must cache-bust the matchday dashboard styling");
+assert.ok(home.includes("styles.css?v=20270102-psl-fan-dock-1"), "homepage must cache-bust the matchday dashboard styling");
 assert.ok(home.includes("MATCHDAY CONTROL ROOM") && home.includes("id=\"match-count\"") && home.includes("data-match-view=\"finished\""), "homepage must include source-backed matchday summary and fixture filters");
 assert.ok(appJs.includes("currentDate.getMonth() < 6") && appJs.includes("sportId") && appJs.includes("isTestEntry"), "competition discovery must resolve the current football season and exclude non-football/test records");
 assert.ok(appJs.includes("updateMatchSummary") && appJs.includes("matchIsFinished") && appJs.includes("refreshButton?.addEventListener") && home.includes("Refresh fixtures"), "matchday dashboard must derive counts from returned match data and expose refresh");
@@ -74,4 +74,11 @@ assert.ok(styles.includes("@media(max-width:760px){.match-list"), "match cards m
 
 assert.ok(credits.includes("CC BY-SA 4.0"), "photography licence credits must remain visible");
 assert.ok(credits.includes("JaumeBG") && credits.includes("All Blacks vs Argentina"), "rugby photograph author and source must be credited");
-console.log("PRYNCE SPORT QA PASS — 47 assertions");
+
+assert.equal(count(home, /class="fan-access-dock"/g), 1, "homepage must have one persistent four-action quick-access dock");
+assert.ok(home.includes('aria-current="page"') && home.includes('>Home</b>') && home.includes('>Watch</b>') && home.includes('>Matches</b>') && home.includes('>Big screen</b>'), "homepage dock must expose four simple named destinations");
+assert.equal(count(player, /class="fan-access-dock"/g), 1, "big-screen page must have one persistent four-action quick-access dock");
+assert.ok(player.includes('aria-current="page"') && player.includes('>Big screen</b>'), "big-screen dock must identify the current destination");
+assert.ok(styles.includes(".fan-access-dock{") && styles.includes("position:fixed") && styles.includes("env(safe-area-inset-bottom)"), "quick-access dock must remain reachable on small phones and respect safe areas");
+assert.ok(styles.includes(".fan-access-dock a:focus-visible") && styles.includes("@media(max-width:360px)"), "quick-access dock must be remote/keyboard focusable and fit narrow phones");
+console.log("PRYNCE SPORT QA PASS — 53 assertions");
