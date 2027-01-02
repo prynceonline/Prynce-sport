@@ -32,6 +32,9 @@ test.describe("PRYNCE SPORT homepage", () => {
     await page.goto("/");
     const search = page.getByRole("searchbox", { name: "FIND YOUR NEXT GAME" });
     await expect(search).toBeVisible();
+    await expect(page.locator("#fixture-spotlight")).toBeVisible();
+    await expect(page.locator("#spotlight-state")).toHaveText("MATCHDAY SPOTLIGHT");
+    await expect(page.locator(".fixture-watch-cta")).toHaveAttribute("href", "./live.html#channels");
     await search.fill("Tennis");
     await expect(page.locator(".sport-launch-card:visible")).toHaveCount(1);
     await expect(page.locator(".sport-launch-card:visible")).toContainText("Tennis");
