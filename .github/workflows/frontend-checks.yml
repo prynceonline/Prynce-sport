@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "frontend/**"
+      - "scripts/**"
       - ".github/workflows/frontend-checks.yml"
   push:
     branches: [main]
@@ -32,6 +33,8 @@ jobs:
           node --check frontend/live.js
           node --check frontend/service-worker.js
           grep -q 'service-worker.js' frontend/pwa.js
+      - name: Run PRYNCE SPORT static quality checks
+        run: node scripts/qa.mjs
       - name: Validate PWA assets and live player screens
         run: |
           test -s frontend/index.html
