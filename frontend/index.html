@@ -66,6 +66,17 @@
  const note=document.getElementById("home-tv-note");
  const state=document.getElementById("home-watch-state");
  const tabs=document.querySelectorAll("[data-home-mode]");
+ const fullButton=document.getElementById("home-fullscreen");
+ const refreshButton=document.getElementById("home-refresh-matches");
+ fullButton?.addEventListener("click",async()=>{
+  const stage=document.querySelector(".home-tv-stage");
+  try{
+   if(!document.fullscreenElement){await stage?.requestFullscreen?.();fullButton.textContent="✕ EXIT FULL SCREEN";}
+   else{await document.exitFullscreen();fullButton.textContent="⛶ FULL SCREEN";}
+  }catch(_){setStatus("FULL SCREEN UNAVAILABLE","Use the video player's own full-screen control in this browser.");}
+ });
+ document.addEventListener("fullscreenchange",()=>{if(fullButton)fullButton.textContent=document.fullscreenElement?"✕ EXIT FULL SCREEN":"⛶ FULL SCREEN";});
+ refreshButton?.addEventListener("click",()=>window.dispatchEvent(new Event("prynce:refresh-matches")));
  if(!frame||!poster||!tabs.length)return;
  const channel="UCwu87p766uwEyzG1p8dEMlg";
  const uploads="UUwu87p766uwEyzG1p8dEMlg";
