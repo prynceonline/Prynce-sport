@@ -99,7 +99,7 @@ assert.ok(styles.includes("body.sports-home{color-scheme:light;background:#f5f5f
 assert.ok(styles.includes(".fixture-spotlight{min-height:410px") && styles.includes(".fixture-team-crest{background:#fff"), "featured match card must use the clean light match presentation");
 assert.ok(styles.includes(".sports-home .topbar{position:sticky") && styles.includes("background:rgba(255,255,255,.94)"), "homepage header must use premium sticky light navigation");
 assert.ok(home.includes('id="match-recaps"') && home.includes('id="recap-grid"') && home.includes("AFTER THE FINAL WHISTLE"), "homepage must include the automatic completed-match recap shelf");
-assert.ok(home.includes("Official clubs, leagues and broadcasters") && home.includes("Check the publisher before watching"), "recap shelf must explain official source discovery and rights limits");
+assert.ok(home.includes("from official clubs, leagues and broadcasters") && home.includes("Check the publisher before watching"), "recap shelf must explain official source discovery and rights limits");
 assert.ok(appJs.includes("function renderMatchRecaps") && appJs.includes("function buildOfficialRecapSearch") && appJs.includes('status === "Finished"'), "completed match cards must automatically populate recap discovery from finished results");
 assert.ok(appJs.includes("youtube.com/results?search_query=") && appJs.includes("official highlights full match replay"), "recap action must search for match-specific official highlights and replay results");
 assert.ok(appJs.includes("now - 30 * 24 * 60 * 60 * 1000") && appJs.includes(".slice(0, 8)"), "match centre must retain a 30-day recap window and show the eight newest completed matches");
