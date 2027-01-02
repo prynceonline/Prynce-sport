@@ -83,7 +83,7 @@ function showOfficialSportyTV(){
   if(channelSubtitle)channelSubtitle.textContent="SPORTYTV · OFFICIAL LIVE CHANNEL · AUTOPLAY MUTED";
   document.querySelectorAll(".channel-choice").forEach((node)=>node.classList.toggle("is-active",node.dataset.channel==="sportytv"));
 }
-officialFrame?.addEventListener("load",()=>setStatus("OFFICIAL SPORTYTV PLAYER LOADED · if no live picture appears, the channel may not be broadcasting on YouTube right now. Open SportyTV directly or choose another broadcaster."));
+officialFrame?.addEventListener("load",()=>setStatus("OFFICIAL YOUTUBE PLAYER FRAME LOADED · this page cannot verify video inside the broadcaster iframe. If the screen is blank or no match appears, use “Open live channel” or the official SportyTV app."));\nofficialFrame?.addEventListener("error",()=>setStatus("OFFICIAL EMBED UNAVAILABLE · open SportyTV’s verified live streams directly or choose another authorised broadcaster."));
 document.querySelectorAll('[data-channel="sportytv"]').forEach((button)=>button.addEventListener("click",showOfficialSportyTV));
 
 const source=new URLSearchParams(window.location.search).get("src");if(source&&isHttpUrl(source)){if(officialFrame)officialFrame.hidden=true;if(video)video.hidden=false;urlInput.value=source;loadStream(source);}else{showOfficialSportyTV();}
