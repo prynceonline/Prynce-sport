@@ -580,7 +580,7 @@ body.sports-home{color-scheme:light;background:#f5f5f7;color:#17171d}
 @media(max-width:640px){.home-live-match-cta{align-items:stretch;flex-direction:column}.home-live-match-cta>a{text-align:center}.home-watch-fallback{align-items:center}}
 
 /* PSS Max TV channel selector and live broadcaster card */
-.home-tv-switch{max-width:1320px;margin:10px auto 0;display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:stretch}
+.home-tv-switch{max-width:1320px;margin:10px auto 0;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:9px;align-items:stretch}
 .home-tv-tab{display:grid;gap:4px;text-align:left;padding:12px 15px;border:1px solid #59416e;border-radius:11px;background:#1a1125;color:#fff;cursor:pointer;font:inherit}
 .home-tv-tab b{font-size:12px;letter-spacing:.05em}.home-tv-tab small{font-size:10px;color:#b9a9c9}
 .home-tv-tab.is-active{border-color:#bd91ff;background:linear-gradient(110deg,#6331a5,#29163e);box-shadow:inset 0 0 0 1px #bd91ff44}
@@ -588,3 +588,5 @@ body.sports-home{color-scheme:light;background:#f5f5f7;color:#17171d}
 .broadcast-card-max{border-color:#9c6dca;box-shadow:0 0 0 1px #9b65ff22,0 14px 35px #0003}
 .broadcast-card-max .card-overline{color:#d5aaff}
 @media(max-width:640px){.home-tv-switch{grid-template-columns:1fr 1fr}.home-tv-tab{padding:11px 9px}.home-tv-tab b{font-size:10px}.home-tv-tab small{font-size:9px}.home-tv-open{grid-column:1/-1;min-height:42px}}
+
+.home-tv-tab{min-height:58px}.home-tv-tab:focus-visible,.home-tv-open:focus-visible{outline:3px solid #fff;outline-offset:3px}
