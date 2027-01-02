@@ -186,6 +186,26 @@ test.describe("PRYNCE SPORT big-screen arena", () => {
     await page.keyboard.press("End");
     await expect(choices.nth(9)).toBeFocused();
   });
+
+  test("big-screen SportyTV card exposes a clear PLAY action and opens its official preview", async ({ page }) => {
+    await page.route("**/*", async route => {
+      const url = new URL(route.request().url());
+      if (url.origin === "http://127.0.0.1:4173") return route.continue();
+      if (url.origin === "https://www.youtube-nocookie.com") {
+        return route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>Official SportyTV preview test</title>" });
+      }
+      return route.abort();
+    });
+    await page.goto("/player.html");
+    const sporty = page.locator('.channel-choice[data-channel="sportytv"]');
+    await expect(sporty).toHaveAttribute("aria-label", "PLAY SPORTYTV LIVE · OFFICIAL CHANNEL");
+    await expect(sporty).toContainText("PLAY ▶");
+    await sporty.click();
+    const frame = page.locator("#official-live-frame");
+    await expect(frame).toBeVisible();
+    await expect(frame).toHaveAttribute("src", /youtube-nocookie.com\/embed\/live_stream.*channel=UCwu87p766uwEyzG1p8dEMlg/);
+    await expect(page.locator("#video-placeholder")).toBeHidden();
+  });
 });
 
 
