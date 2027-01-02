@@ -7,7 +7,7 @@
   <meta name="description" content="PRYNCE SPORT — Ghana-first live sports TV, match centre and official broadcaster directory.">
   <title>PRYNCE SPORT — The Matchday Destination</title>
   <link rel="preconnect" href="https://static.wixstatic.com">
-  <link rel="stylesheet" href="./styles.css?v=20270102-pss-artwork">
+  <link rel="stylesheet" href="./styles.css?v=20270102-pss-matchcards">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 </head>
@@ -101,10 +101,11 @@
         <span class="status"><i class="ready-dot"></i> Feed connection pending</span>
       </div>
       <div class="filters" aria-label="Match filters">
-        <label>Sport<select id="sport"><option value="all">All sports</option><option>Football</option><option>Basketball</option><option>Tennis</option></select></label>
-        <label>Region<select id="region"><option value="all">All available regions</option></select></label>
+        <label>Sport<select id="sport"><option value="all">All available football</option><option>Football</option><option disabled>Basketball · data integration pending</option><option disabled>Tennis · data integration pending</option></select></label>
+        <label>Region<select id="region"><option value="all">All available football regions</option></select></label>
         <label>Competition<select id="competition"><option value="all">Discovering competitions…</option></select></label>
       </div>
+      <p class="match-source-note">Current fixture provider: OpenLigaDB football competitions. Basketball and tennis cards are discovery destinations; their live fixture feeds are not connected yet.</p>
       <div class="empty-state"><div class="empty-icon">◷</div><h3>Match data is connecting</h3><p>Competition choices are discovered from the OpenLigaDB public directory. Coverage depends on leagues maintained by that community source. No invented matches or scores are displayed.</p></div>
     </section>
 
