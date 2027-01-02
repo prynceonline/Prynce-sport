@@ -59,4 +59,4 @@ assert.ok(styles.includes("@media(max-width:760px){.match-list"), "match cards m
 
 assert.ok(credits.includes("CC BY-SA 4.0"), "photography licence credits must remain visible");
 assert.ok(credits.includes("JaumeBG") && credits.includes("All Blacks vs Argentina"), "rugby photograph author and source must be credited");
-console.log("PRYNCE SPORT QA PASS — 36 assertions");
+console.log("PRYNCE SPORT QA PASS — 37 assertions");
