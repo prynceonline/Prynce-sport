@@ -122,7 +122,7 @@ assert.equal((player.match(/<a href="https:\/\//g)||[]).length>0,true,"big-scree
 assert.ok(player.includes("eurovisionsport.com/en") && player.includes("1highlight.com") && player.includes("Boxing & combat"),"big-screen rail must include free replay, live sports and boxing destinations");
 assert.ok(player.includes("./index.html#match-recaps") && appJs.includes("1highlight.com") && appJs.includes("Browse free official videos"),"player and automatic recap cards must expose free watch-again destinations");
 
-const inlineHomepageScripts = [...home.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
+const inlineHomepageScripts = [...home.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 assert.equal(inlineHomepageScripts.length, 1, "homepage must have one controlled inline feed script");
 assert.doesNotThrow(() => new Script(inlineHomepageScripts[0][1]), "homepage feed script must parse as valid JavaScript");
 assert.ok(home.includes('id="home-watch-poster"') && home.includes('id="load-home-sportytv"'), "homepage must show a clear, real-photo poster before loading a live preview");
