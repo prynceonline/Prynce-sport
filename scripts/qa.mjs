@@ -43,3 +43,9 @@ const scripts = [...home.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 assert.equal(scripts.length, 1, "homepage must have one controlled inline player script");
 assert.doesNotThrow(() => new Script(scripts[0][1]), "homepage inline player script must parse");
 console.log("PRYNCE SPORT focused live-screen QA passed.");
+
+assert.ok(home.includes("maxtv:{src:youtube(\"live_stream?channel=\"+maxChannel)"), "MAX TV live must use its verified YouTube channel in the homepage player, not a third-party-blocked webpage iframe");
+assert.ok(home.includes("maxsports:{src:youtube(\"videoseries?list=\"+maxSportsPlaylist)"), "MAX Sports fallback must load the official highlights playlist");
+assert.ok(home.includes("if(mode===\"maxtv\")playbackTimer=setTimeout") && home.includes("fallbackToMaxSports"), "MAX TV live must automatically fall back to official sports highlights if no live stream starts");
+assert.ok(home.includes("OPEN VERIFIED MAX TV LIVE") && home.includes("max.com.gh/tv/"), "MAX TV must retain direct links to verified official destinations");
+assert.ok(styles.includes(".sports-home .home-match-matchup b{color:#f2eaff") && styles.includes(".sports-home .home-live-matches h2{color:#fff"), "homepage match text and headings must remain readable on dark backgrounds");
