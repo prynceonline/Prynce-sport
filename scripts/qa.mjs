@@ -14,7 +14,7 @@ assert.equal(ids.length, new Set(ids).size, "homepage IDs must be unique");
 assert.ok(home.includes('id="home-sportytv-frame"'), "homepage must open on the live TV player");
 assert.ok(home.includes('id="home-match-cards"'), "live match shelf must sit on the homepage");
 assert.ok(home.includes('class="home-tv-switch"'), "channel controls must stay on the homepage");
-assert.ok(home.includes('id="home-fullscreen"') && app.includes("requestFullscreen"), "viewer must offer a full-screen player control");
+assert.ok(home.includes('id="home-fullscreen"') && home.includes("requestFullscreen"), "viewer must offer a full-screen player control");
 assert.ok(home.includes('id="home-refresh-matches"') && app.includes("prynce:refresh-matches"), "viewer must offer a one-tap live match refresh");
 assert.ok(home.includes("home-live-matches") && home.indexOf("home-live-matches") < home.indexOf("home-tv-switch"), "live games must appear before channel controls");
 assert.ok(!home.includes("fan-access-dock") && !home.includes("sports-footer"), "homepage must not show navigation dock or decorative footer");
