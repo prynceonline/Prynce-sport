@@ -7,7 +7,7 @@
   <meta name="description" content="PRYNCE SPORT — Live sports TV and provider-confirmed live matches on one screen.">
   <title>PRYNCE SPORT LIVE — Watch Now</title>
   <link rel="preconnect" href="https://static.wixstatic.com">
-  <link rel="stylesheet" href="./styles.css?v=20270102-psl-max-tv-repair-13">
+  <link rel="stylesheet" href="./styles.css?v=20270102-psl-max-tv-repair-14">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 </head>
@@ -127,7 +127,7 @@
   highlights:{src:youtube("videoseries?list="+uploads),title:"SportyTV latest official videos and match highlights",state:"SPORTYTV HIGHLIGHTS · LOADING",note:"Loading SportyTV’s official uploads playlist in the homepage player. Playback still depends on video availability, region and browser autoplay permissions."},
   tv3:{src:"https://3news.com/live/tv3",officialPage:true,title:"TV3 Ghana official live television",state:"TV3 GHANA · OFFICIAL LIVE PLAYER",note:"Loading TV3’s official Media General live-TV page inside the PRYNCE SPORT player. If the broadcaster blocks embedding, use the official TV3 Watch Live link below."},
   maxtv:{src:youtube("live_stream?channel="+maxChannel),title:"MAX TV GHANA verified official live YouTube channel",state:"MAX TV GHANA · CHECKING OFFICIAL LIVE",note:"Loading MAX TV GHANA’s verified official YouTube live channel in the homepage player. If no live broadcast is active or YouTube blocks playback, PRYNCE SPORT will switch to the official Max Sports highlights playlist."},
-  maxsports:{src:youtube("videoseries?list="+maxSportsPlaylist),title:"MAX TV GHANA official Max Sports highlights playlist",state:"MAX SPORTS HIGHLIGHTS · LOADING",note:"Loading the official MAX TV GHANA Max Sports playlist in the homepage player. Available match highlights play here without opening another page."},
+  maxsports:{src:youtube(maxSportsVideo),title:"MAX TV GHANA verified football match highlight · Malawi vs Ghana",state:"MAX SPORTS MATCH HIGHLIGHT · LOADING",note:"Playing a specific football match highlight published by the verified MAX TV GHANA channel: Malawi vs Ghana at WAFCON 2026. This is a recorded highlight, not a live match. Live matches only play when MAX TV starts an authorised live broadcast."},
   onua:{src:youtube("live_stream?channel="+onuaChannel),title:"Onua TV official live channel",state:"ONUA TV LIVE · CHECKING BROADCAST",note:"Loading the verified Onua TV official channel in the homepage player. A live programme must be available for live video to start."},
   joyprime:{src:youtube("live_stream?channel="+joyPrimeChannel),title:"Joy Prime official live channel",state:"JOY PRIME LIVE · CHECKING BROADCAST",note:"Loading the verified Joy Prime official channel in the homepage player. A live programme must be available for live video to start."},
   ghone:{src:youtube("live_stream?channel="+ghOneChannel),title:"GHOne TV official live channel",state:"GHONE TV LIVE · CHECKING BROADCAST",note:"Loading the verified GHOne TV official channel in the homepage player. A live programme must be available for live video to start."}
@@ -178,7 +178,7 @@
   if(["live","highlights","maxsports","onua","joyprime","ghone"].includes(mode))startYoutubeApi();
   if(mode==="live")playbackTimer=setTimeout(()=>{if(currentMode==="live"&&!playbackStarted)fallbackToHighlights("No active SportyTV YouTube live broadcast started in the homepage player after 25 seconds.");},25000);
   if(mode==="maxtv")playbackTimer=setTimeout(()=>{if(currentMode==="maxtv"&&!playbackStarted)fallbackToMaxSports("No active MAX TV YouTube live broadcast started in the homepage player after 25 seconds.");},25000);
-  if(mode==="maxsports")playbackTimer=setTimeout(()=>{if(currentMode==="maxsports"&&!playbackStarted)showPoster("The official MAX TV Max Sports playlist did not start in the embedded player. Open the verified MAX TV channel or official live page below.");},30000);
+  if(mode==="maxsports")playbackTimer=setTimeout(()=>{if(currentMode==="maxsports"&&!playbackStarted)showPoster("The official MAX TV match highlight did not start in the embedded player. Open the verified MAX TV sports library or official live page below.");},30000);
  }
  function fallbackToHighlights(reason){
   if(currentMode!=="live"||fallbackUsed)return;
@@ -220,7 +220,7 @@
       else if(currentMode==="maxtv"&&event.data===window.YT.PlayerState.PLAYING){if(playbackTimer)clearTimeout(playbackTimer);setStatus("MAX TV GHANA · PLAYING", "The verified MAX TV GHANA YouTube player reports that its live broadcast has started.");}
       else if(currentMode==="tv3"&&event.data===window.YT.PlayerState.PLAYING){if(playbackTimer)clearTimeout(playbackTimer);setStatus("TV3 GHANA LIVE · PLAYING", "The official TV3 Ghana YouTube player reports that its live broadcast has started.");}
       else if(currentMode==="maxsports"&&event.data===window.YT.PlayerState.PLAYING)
-       setStatus("MAX SPORTS HIGHLIGHTS · PLAYING", "The official MAX TV GHANA match-highlight video reports that playback has started.");
+       setStatus("MAX SPORTS HIGHLIGHTS · PLAYING", "The verified MAX TV GHANA football match highlight reports that playback has started.");
       else if(currentMode==="onua"&&event.data===window.YT.PlayerState.PLAYING)
        setStatus("ONUA TV · PLAYING", "The verified Onua TV channel reports that playback has started.");
       else if(currentMode==="joyprime"&&event.data===window.YT.PlayerState.PLAYING)
@@ -245,7 +245,7 @@
    else if(currentMode==="highlights")showPoster("The embedded player could not initialise. Open the official SportyTV video library below.");
    else if(currentMode==="maxtv")fallbackToMaxSports("The embedded Max TV player could not initialise. ");
    else if(currentMode==="tv3")showPoster("The embedded TV3 player could not initialise. Open the official TV3 Ghana live page below.");
-   else if(currentMode==="maxsports")showPoster("The Max TV match highlight could not initialise. Open the official Max TV sports video library below.");
+   else if(currentMode==="maxsports")showPoster("The verified Max TV match highlight could not initialise. Open the official Max TV sports video library below.");
    else showPoster("The official Ghanaian TV channel could not initialise in the embedded player.");
   }
  }
