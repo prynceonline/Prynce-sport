@@ -97,11 +97,11 @@ function startOfficialYoutube(url,mode){
     sportyYoutubePlayer=new YT.Player(officialFrame,{events:{
       onReady:(event)=>{event.target.mute();event.target.playVideo();},
       onStateChange:(event)=>{
-        if(event.data===YT.PlayerState.PLAYING){if(sportyPlayFallback)sportyPlayFallback.hidden=true;setStatus(sportyMode==="live"?"PLAYING · SportyTV live channel video confirmed.":"PLAYING · SportyTV official highlights confirmed.");}
+        if(event.data===YT.PlayerState.PLAYING){if(placeholder)placeholder.hidden=true;if(sportyPlayFallback)sportyPlayFallback.hidden=true;setStatus(sportyMode==="live"?"PLAYING · SportyTV live channel video confirmed.":"PLAYING · SportyTV official highlights confirmed.");}
         else if(event.data===YT.PlayerState.BUFFERING)setStatus("BUFFERING · waiting for SportyTV video data.");
       },
-      onAutoplayBlocked:()=>{if(sportyPlayMessage)sportyPlayMessage.textContent="Android blocked automatic playback";if(sportyPlayFallback)sportyPlayFallback.hidden=false;setStatus("READY · tap PLAY IN THIS SCREEN to start SportyTV.");},
-      onError:(event)=>{if(sportyPlayMessage)sportyPlayMessage.textContent="This SportyTV video cannot be embedded here";if(sportyPlayFallback)sportyPlayFallback.hidden=false;setStatus("EMBED UNAVAILABLE · SportyTV/YouTube has restricted this video or region. The official app remains available.");}
+      onAutoplayBlocked:()=>{if(placeholder)placeholder.hidden=false;if(sportyPlayMessage)sportyPlayMessage.textContent="Android blocked automatic playback";if(sportyPlayFallback)sportyPlayFallback.hidden=false;setStatus("READY · tap PLAY IN THIS SCREEN to start SportyTV.");},
+      onError:(event)=>{if(placeholder)placeholder.hidden=false;if(sportyPlayMessage)sportyPlayMessage.textContent="This SportyTV video cannot be embedded here";if(sportyPlayFallback)sportyPlayFallback.hidden=false;setStatus("EMBED UNAVAILABLE · SportyTV/YouTube has restricted this video or region. The official app remains available.");}
     }});
   }).catch(()=>{if(sportyPlayMessage)sportyPlayMessage.textContent="SportyTV player could not load";if(sportyPlayFallback)sportyPlayFallback.hidden=false;setStatus("YouTube player controls could not load. Use the official SportyTV app.");});
 }
@@ -129,7 +129,7 @@ function showSportyLiveMatch(detail={}){
     officialFrame.hidden=false;
     startOfficialYoutube(SPORTY_LIVE_EMBED,"live");
   }
-  if(placeholder)placeholder.hidden=true;
+  if(placeholder){placeholder.hidden=false;const title=placeholder.querySelector("strong");if(title)title.textContent="Waiting for SportyTV’s live broadcast";const note=placeholder.querySelector("span");if(note)note.textContent="The official live video will appear here when SportyTV has a public, embeddable match available in Ghana. The player will not claim LIVE until video starts.";}
   if(channelSubtitle)channelSubtitle.textContent="SPORTYTV · OFFICIAL LIVE MATCH CHANNEL";
   const matchup=[detail.home,detail.away].filter(Boolean).join(" vs ");
   setStatus((matchup?matchup+" · ":"")+"REQUESTING SPORTYTV'S OFFICIAL LIVE CHANNEL IN THIS PLAYER. Video appears only when SportyTV is broadcasting a public, embeddable event in Ghana; otherwise choose official highlights.");
@@ -147,9 +147,9 @@ function showOfficialSportyTV(openOfficial=false){
   document.querySelectorAll(".channel-choice").forEach((node)=>node.classList.toggle("is-active",node.dataset.channel==="sportytv"));
   if(openOfficial)window.open("https://www.youtube.com/@sportytvafrica/live","_blank","noopener,noreferrer");
 }
-document.querySelectorAll('[data-channel="sportytv"]').forEach((button)=>button.addEventListener("click",()=>showOfficialSportyTV(true)));
+document.querySelectorAll('[data-channel="sportytv"]').forEach((button)=>button.addEventListener("click",()=>showSportyLiveMatch({source:"channel-selection"})));
 document.querySelectorAll('[data-channel="sporty-highlights"]').forEach((button)=>button.addEventListener("click",showSportyHighlights));
-officialPreviewButton?.addEventListener("click",()=>showOfficialSportyTV(true));
+officialPreviewButton?.addEventListener("click",()=>showSportyLiveMatch({source:"manual-retry"}));
 
 const channelSearch=document.getElementById("channel-search");
 const channelFilterStatus=document.getElementById("channel-filter-status");
