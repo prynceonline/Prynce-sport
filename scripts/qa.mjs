@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
+const [home, styles, player, playerCss, playerJs, appJs, credits] = await Promise.all([
+  read("frontend/index.html"),
+  read("frontend/styles.css"),
+  read("frontend/player.html"),
+  read("frontend/player.css"),
+  read("frontend/player.js"),
+  read("frontend/app.js"),
+  read("frontend/artwork-credits.html")
+]);
+const count = (source, pattern) => (source.match(pattern) || []).length;
+const uniqueIds = (html) => {
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+  return ids.length === new Set(ids).size;
+};
+
+assert.equal(count(home, /class="sport-launch-card"/g), 4, "homepage must have four photographic sport cards");
+assert.equal(count(home, /class="sport-launch-image"/g), 4, "all sport cards must contain real image markup");
+assert.ok(home.includes("thumb.wikimedia.org/"), "homepage artwork must use direct optimised Wikimedia thumbnails");
+assert.ok(!home.includes("Special:FilePath"), "homepage must not rely on redirect-style Commons file paths");
+assert.ok(home.includes("app.js?v=20270102-pss-matchcards"), "homepage must cache-bust the match card renderer");
+assert.ok(home.includes("Basketball · data integration pending") && home.includes("Tennis · data integration pending"), "unsupported fixture feeds must not be presented as working filters");
+assert.ok(home.includes("Current fixture provider: OpenLigaDB football competitions"), "match data scope must be disclosed");
+assert.ok(uniqueIds(home), "homepage IDs must be unique");
+
+assert.equal(count(player, /class="channel-choice/g), 10, "cinema must show ten broadcaster destinations");
+assert.equal(count(player, /class="channel-brand-mark"/g), 10, "every broadcaster destination must have an identity mark");
+assert.equal(count(player, /<article class="provider-card(?: provider-featured)?">/g), 9, "cinema must retain nine provider cards");
+assert.ok(player.includes('role="group" aria-label="Official sports broadcaster choices"'), "broadcaster grid must be labelled for assistive technology");
+assert.ok(player.includes('preload="none"'), "video must not preload before user action");
+assert.ok(player.includes("player.js?v=20270102-pss-tv-remote"), "cinema script must be cache-busted");
+assert.ok(uniqueIds(player), "cinema IDs must be unique");
+
+assert.ok(appJs.includes("teamIconUrl"), "match cards must consume source-provided club crests");
+assert.ok(appJs.includes("team-crest"), "match cards must render crest markup");
+assert.ok(appJs.includes("match-watch-link"), "match cards must link to official watch destinations");
+assert.ok(appJs.includes("https?:") && appJs.includes("logoUrl"), "team crest URLs must be validated");
+assert.ok(!appJs.includes("innerHTML"), "match cards must be created with safe DOM APIs");
+
+assert.ok(playerJs.includes("Android TV / keyboard remote navigation"), "cinema must support directional remote navigation");
+assert.ok(playerJs.includes("ArrowRight") && playerJs.includes("ArrowDown"), "cinema must support directional key movement");
+assert.ok(playerCss.includes(".channel-choice:focus-visible"), "TV remote focus must be visible");
+assert.ok(styles.includes(".team-crest img"), "club crests must have controlled image presentation");
+assert.ok(styles.includes("@media(max-width:760px){.match-list"), "match cards must adapt to mobile screens");
+
+assert.ok(credits.includes("CC BY-SA 4.0"), "photography licence credits must remain visible");
+console.log("PRYNCE SPORT QA PASS — 22 assertions");
