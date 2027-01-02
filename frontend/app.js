@@ -32,7 +32,6 @@ function updateMatchSummary(matches) {
 }
 
 function showMessage(title, message, statusText) {
-  updateMatchSummary([]);
   matchArea.replaceChildren();
   const heading = document.createElement("h3");
   heading.textContent = title;
@@ -70,13 +69,13 @@ function normaliseMatch(match, league) {
 
 function renderMatches(matches, providerName) {
   matchArea.replaceChildren();
+  updateMatchSummary(matches);
   if (!matches.length) {
     showMessage("No fixtures in this date window", "The selected competition has no returned fixtures in the next or previous seven days. Choose another competition or date window.", providerName);
     return;
   }
   const list = document.createElement("div");
   list.className = "match-list";
-  updateMatchSummary(matches);
   const visibleMatches = matches.filter((match) => activeMatchView === "all" || (activeMatchView === "finished" ? match.status === "Finished" : match.status !== "Finished"));
   if (!visibleMatches.length) {
     showMessage(activeMatchView === "finished" ? "No completed matches in this window" : activeMatchView === "scheduled" ? "No scheduled matches in this window" : "No fixtures in this date window", "Try another competition or switch the match filter. The dashboard only displays fixtures and results returned by the provider.", providerName);
@@ -270,6 +269,7 @@ async function loadSelectedLeague() {
 }
 
 async function loadMatches() {
+  if (refreshButton) { refreshButton.disabled = true; refreshButton.setAttribute("aria-busy", "true"); }
   setStatus("Connecting…");
   try {
     if (!endpoint && !availableLeagues.length) {
@@ -279,8 +279,24 @@ async function loadMatches() {
     await loadSelectedLeague();
   } catch (error) {
     showMessage("Match data temporarily unavailable", error.message + ". The page will not display invented fixtures or scores. Please try again later.", "Connection error");
+  } finally {
+    if (refreshButton) { refreshButton.disabled = false; refreshButton.removeAttribute("aria-busy"); }
   }
 }
+
+matchViewButtons.forEach((button) => button.addEventListener("click", () => {
+  activeMatchView = button.dataset.matchView || "all";
+  matchViewButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+  renderMatches(filterMatches(loadedMatches), endpoint ? "Configured provider" : "OpenLigaDB");
+}));
+refreshButton?.addEventListener("click", () => {
+  try {
+    sessionStorage.removeItem("prynce-sport-leagues-" + season);
+    const league = availableLeagues.find((item) => item.leagueShortcut === competitionFilter.value);
+    if (league) sessionStorage.removeItem("prynce-sport-matches-" + league.leagueShortcut + "-" + league.leagueSeason);
+  } catch (_) {}
+  loadMatches();
+});
 
 [ sportFilter, regionFilter, competitionFilter ].forEach((filter) => filter.addEventListener("change", loadMatches));
 loadMatches();
