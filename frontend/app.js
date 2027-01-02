@@ -7,6 +7,12 @@ const regionFilter = document.getElementById("region");
 const competitionFilter = document.getElementById("competition");
 const statusNode = document.querySelector("#matches .status");
 const matchArea = document.querySelector(".empty-state");
+const matchViewButtons = [...document.querySelectorAll("[data-match-view]")];
+const matchCountNode = document.getElementById("match-count");
+const scheduledCountNode = document.getElementById("scheduled-count");
+const finishedCountNode = document.getElementById("finished-count");
+const refreshButton = document.getElementById("refresh-matches");
+let activeMatchView = "all";
 const endpoint = window.PRYNCE_CONFIG?.matchesEndpoint?.trim();
 const season = new Date().getFullYear();
 const LEAGUES_URL = `https://api.openligadb.de/getavailableleagues/${season}`;
@@ -18,7 +24,15 @@ function setStatus(message) {
   statusNode.lastChild.textContent = " " + message;
 }
 
+function updateMatchSummary(matches) {
+  const finished = matches.filter((match) => match.status === "Finished").length;
+  if (matchCountNode) matchCountNode.textContent = String(matches.length);
+  if (scheduledCountNode) scheduledCountNode.textContent = String(matches.length - finished);
+  if (finishedCountNode) finishedCountNode.textContent = String(finished);
+}
+
 function showMessage(title, message, statusText) {
+  updateMatchSummary([]);
   matchArea.replaceChildren();
   const heading = document.createElement("h3");
   heading.textContent = title;
@@ -62,7 +76,13 @@ function renderMatches(matches, providerName) {
   }
   const list = document.createElement("div");
   list.className = "match-list";
-  matches.forEach((match) => {
+  updateMatchSummary(matches);
+  const visibleMatches = matches.filter((match) => activeMatchView === "all" || (activeMatchView === "finished" ? match.status === "Finished" : match.status !== "Finished"));
+  if (!visibleMatches.length) {
+    showMessage(activeMatchView === "finished" ? "No completed matches in this window" : activeMatchView === "scheduled" ? "No scheduled matches in this window" : "No fixtures in this date window", "Try another competition or switch the match filter. The dashboard only displays fixtures and results returned by the provider.", providerName);
+    return;
+  }
+  visibleMatches.forEach((match) => {
     const card = document.createElement("article");
     card.className = "match-card";
 
@@ -73,7 +93,7 @@ function renderMatches(matches, providerName) {
     competition.textContent = match.competition;
     const state = document.createElement("span");
     state.className = "match-state";
-    state.textContent = match.status === "Finished" ? "FULL TIME" : "FIXTURE";
+    state.textContent = match.status === "Finished" ? "FULL TIME" : "SCHEDULED";
     header.append(competition, state);
 
     const matchup = document.createElement("div");
@@ -145,7 +165,7 @@ function renderMatches(matches, providerName) {
     list.append(card);
   });
   matchArea.append(list);
-  setStatus(matches.length + " fixtures · " + providerName);
+  setStatus(visibleMatches.length + " of " + matches.length + " matches · " + providerName);
 }
 
 function filterMatches(matches) {
