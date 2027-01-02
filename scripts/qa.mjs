@@ -143,7 +143,7 @@ assert.ok(home.includes('function fallbackToMaxSports(reason)') && home.includes
 assert.ok(home.includes('MAX SPORTS HIGHLIGHTS · PLAYING'), "Max Sports must only show playing after the official player reports playback");
 assert.ok(home.includes('data-home-mode="maxsports"'), "Max Sports must be selectable without navigating away from the homepage");
 assert.ok(home.includes('maxtv:{src:youtube("live_stream?channel="+maxChannel)'), "Max TV tab must load the official channel live endpoint inside the homepage player, not iframe the blocked website page");
-assert.ok(home.includes('href="https://max.com.gh/tv/"') && home.includes('href="https://www.youtube.com/@maxtvghana/videos"'), "Max TV official live website and verified video library must remain available as fallback links");
+assert.ok(home.includes('href="https://max.com.gh/tv/"') && home.includes('href="https://www.youtube.com/playlist?list=PLyLZF1xlLyAGrWYMAJbDjUnGO26TGDOjN"'), "Max TV official live website and verified video library must remain available as fallback links");
 assert.ok(home.includes('MAX TV GHANA · PLAYING') && home.includes('MAX TV live broadcast when available'), "Max TV playback status must depend on the official player state and use an honest fallback poster");
 assert.ok(home.includes('currentMode==="maxtv"?"MAX TV GHANA · TAP PLAY"'), "Max TV autoplay-blocked state must instruct viewers to tap play in the same player");
 console.log("PRYNCE SPORT QA PASS — 111 assertions");
