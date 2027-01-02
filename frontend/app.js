@@ -241,3 +241,66 @@ async function loadMatches() {
 
 [ sportFilter, regionFilter, competitionFilter ].forEach((filter) => filter.addEventListener("change", loadMatches));
 loadMatches();
+
+
+// PRYNCE SPORT · Homepage-first SportyTV live player.
+// Official SportyTV YouTube channel. Live availability and embedding remain broadcaster-controlled.
+(() => {
+  if (document.getElementById("prynce-home-live")) return;
+  const channelId = "UCwu87p766uwEyzG1p8dEMlg";
+  const uploadsPlaylist = "UUwu87p766uwEyzG1p8dEMlg";
+  const liveUrl = "https://www.youtube-nocookie.com/embed/live_stream?channel=" + channelId + "&autoplay=1&mute=1&playsinline=1&controls=1&rel=0";
+  const highlightsUrl = "https://www.youtube-nocookie.com/embed/videoseries?list=" + uploadsPlaylist + "&autoplay=1&mute=1&playsinline=1&controls=1&rel=0";
+  const section = document.createElement("section");
+  section.id = "prynce-home-live";
+  section.setAttribute("aria-label", "PRYNCE SPORT live sports player");
+  section.innerHTML = `
+    <div class="ps-live-head">
+      <div><span class="ps-live-kicker">PRYNCE SPORT · WATCH NOW</span><h2>Live sport. Front row.</h2><p>Official SportyTV live coverage and highlights, right on the home screen.</p></div>
+      <span class="ps-live-status"><i></i> LIVE CHANNEL</span>
+    </div>
+    <div class="ps-live-frame"><iframe id="ps-sportytv-frame" title="SportyTV official live sports stream" src="${liveUrl}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="ps-live-controls">
+      <div class="ps-live-tabs" role="group" aria-label="Choose sports video">
+        <button type="button" class="is-active" data-ps-mode="live">▶ Live channel</button>
+        <button type="button" data-ps-mode="highlights">Highlights</button>
+      </div>
+      <a href="https://www.youtube.com/@sportytvafrica/live" target="_blank" rel="noopener noreferrer">Open official SportyTV ↗</a>
+    </div>
+    <p class="ps-live-note" id="ps-live-note">Trying the official live channel. If no event is currently streaming or embedding is restricted, choose Highlights or open SportyTV directly.</p>
+  `;
+  const style = document.createElement("style");
+  style.textContent = `
+    #prynce-home-live{padding:24px clamp(16px,5vw,72px);background:#09070d;color:#fff;border-bottom:1px solid #ffffff20}
+    #prynce-home-live .ps-live-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 auto 14px;max-width:1440px}
+    #prynce-home-live .ps-live-kicker{font-size:10px;font-weight:900;letter-spacing:.16em;color:#c59aff}
+    #prynce-home-live h2{margin:7px 0;font-size:clamp(24px,4vw,38px);letter-spacing:-.05em}
+    #prynce-home-live .ps-live-head p{margin:0;color:#bcb4c6;font-size:12px}
+    #prynce-home-live .ps-live-status{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:10px;font-weight:900;letter-spacing:.1em}
+    #prynce-home-live .ps-live-status i{width:9px;height:9px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 5px #ef444422}
+    #prynce-home-live .ps-live-frame{max-width:1440px;margin:auto;aspect-ratio:16/9;background:#000;overflow:hidden}
+    #prynce-home-live iframe{display:block;width:100%;height:100%;border:0}
+    #prynce-home-live .ps-live-controls{max-width:1440px;margin:12px auto 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    #prynce-home-live .ps-live-tabs{display:flex;gap:8px}
+    #prynce-home-live button{border:1px solid #57436e;background:#1b1423;color:#fff;border-radius:999px;padding:10px 15px;font-weight:800;font-size:11px}
+    #prynce-home-live button.is-active{background:#8c54eb;border-color:#b78bea}
+    #prynce-home-live a{color:#d8bdff;font-size:11px;font-weight:800;text-decoration:none}
+    #prynce-home-live .ps-live-note{max-width:1440px;margin:10px auto 0;color:#aaa1b4;font-size:10px;line-height:1.5}
+    @media(max-width:600px){#prynce-home-live{padding:16px 0}#prynce-home-live .ps-live-head,#prynce-home-live .ps-live-controls,#prynce-home-live .ps-live-note{margin-left:14px;margin-right:14px}#prynce-home-live .ps-live-head p{max-width:245px}#prynce-home-live .ps-live-status{font-size:8px}#prynce-home-live .ps-live-controls{align-items:flex-start;flex-direction:column}#prynce-home-live button{padding:9px 12px}}
+  `;
+  document.head.appendChild(style);
+  const main = document.querySelector("main");
+  if (main) main.prepend(section);
+  const frame = section.querySelector("#ps-sportytv-frame");
+  const note = section.querySelector("#ps-live-note");
+  section.querySelectorAll("[data-ps-mode]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const mode = button.dataset.psMode;
+      frame.src = mode === "highlights" ? highlightsUrl : liveUrl;
+      section.querySelectorAll("[data-ps-mode]").forEach((item) => item.classList.toggle("is-active", item === button));
+      note.textContent = mode === "highlights"
+        ? "Playing the official SportyTV channel uploads playlist. Select Live channel to try the current live broadcast again."
+        : "Trying the official live channel. Availability and in-page playback are controlled by SportyTV and YouTube.";
+    });
+  });
+})();
