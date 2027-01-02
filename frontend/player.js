@@ -96,7 +96,26 @@ const channelFilterStatus=document.getElementById("channel-filter-status");
 const channelChoices=[...document.querySelectorAll(".channel-choice")];
 const channelEmpty=document.createElement("p");channelEmpty.className="channel-filter-empty";channelEmpty.textContent="No broadcaster matches that search. Try another channel name.";channelEmpty.setAttribute("role","status");
 document.querySelector(".channel-switcher-grid")?.after(channelEmpty);
-channelSearch?.addEventListener("input",()=>{const query=channelSearch.value.trim().toLocaleLowerCase();let visible=0;channelChoices.forEach((choice)=>{const match=choice.textContent.toLocaleLowerCase().includes(query);choice.hidden=!match;if(match)visible++;});channelEmpty.classList.toggle("is-visible",visible===0);if(channelFilterStatus)channelFilterStatus.textContent=visible+" of "+channelChoices.length+" official destinations shown. "+(query?"Search results are filtered locally.":"SportyTV is the first destination.");});
+let activeChannelCategory="all";
+const channelFilterButtons=[...document.querySelectorAll("[data-channel-filter]")];
+function applyChannelFilters(){
+  const query=channelSearch?.value.trim().toLocaleLowerCase()||"";
+  let visible=0;
+  channelChoices.forEach((choice)=>{
+    const categoryMatch=activeChannelCategory==="all"||choice.dataset.category===activeChannelCategory;
+    const searchMatch=choice.textContent.toLocaleLowerCase().includes(query);
+    choice.hidden=!(categoryMatch&&searchMatch);
+    if(!choice.hidden)visible++;
+  });
+  channelEmpty.classList.toggle("is-visible",visible===0);
+  if(channelFilterStatus)channelFilterStatus.textContent=visible+" of "+channelChoices.length+" official destinations shown. "+(activeChannelCategory==="all"?"All sports":activeChannelCategory==="football"?"Football destinations":"Multi-sport destinations")+(query?" · search applied.":".");
+}
+channelSearch?.addEventListener("input",applyChannelFilters);
+channelFilterButtons.forEach((button)=>button.addEventListener("click",()=>{
+  activeChannelCategory=button.dataset.channelFilter||"all";
+  channelFilterButtons.forEach((item)=>item.setAttribute("aria-pressed",String(item===button)));
+  applyChannelFilters();
+}));
 /* Android TV / keyboard remote navigation for the broadcaster card grid. */
 const channelGrid=document.querySelector(".channel-switcher-grid");
 channelGrid?.addEventListener("keydown",(event)=>{
