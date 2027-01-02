@@ -682,3 +682,17 @@ body.sports-home{color-scheme:light;background:#f5f5f7;color:#17171d}
 .home-match-play{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-top:10px;padding:0 14px;border:0;border-radius:9px;background:#6d35ad;color:#fff;font:800 .7rem/1 inherit;letter-spacing:.035em;cursor:pointer}
 .home-match-play:hover{background:#51238a}
 .home-match-play:focus-visible{outline:3px solid #c78cf2;outline-offset:3px}
+
+
+/* Premium live-match artwork: use the official team crests supplied by the score provider. */
+.home-match-card{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,rgba(112,55,174,.24),transparent 68%),linear-gradient(155deg,#191324,#0c0a10 78%);border-color:rgba(202,169,255,.32);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.home-match-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#b887ff,#f4d68a,transparent);opacity:.9}
+.home-match-art{display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,32px);min-height:112px;margin:10px 0 7px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:radial-gradient(circle at 50% 45%,rgba(125,78,176,.24),transparent 58%),linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.012))}
+.home-team-art{width:clamp(54px,7vw,76px);height:clamp(54px,7vw,76px);object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.42))}
+.home-match-versus{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.09);color:#e5d5f5;font-size:10px;font-weight:900;letter-spacing:.08em}
+.home-match-matchup{gap:8px}
+.home-match-matchup b{font-size:clamp(11px,1.2vw,13px)}
+.home-match-state.is-live{font-weight:900;letter-spacing:.08em}
+.home-match-play{width:100%;min-height:44px;margin-top:12px;background:linear-gradient(100deg,#8d4cdb,#5b2b99);box-shadow:0 7px 18px rgba(104,48,166,.25)}
+.home-match-empty{grid-column:1/-1;padding:22px;border:1px dashed rgba(208,178,245,.35);border-radius:12px;color:#ddd0eb;text-align:center;background:rgba(10,8,15,.4)}
+@media(max-width:640px){.home-match-art{min-height:96px}.home-team-art{width:58px;height:58px}.home-match-card{padding:12px}}
