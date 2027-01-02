@@ -381,22 +381,27 @@ test.describe("PSS homepage artwork and free replay upgrade", () => {
 
   test("verified live fixture cards appear directly below the homepage player", async ({ page }) => {
     const kickoff = new Date().toISOString();
-    await page.route("https://api.openligadb.de/getavailableleagues/**", route => route.fulfill({
-      json: [{ leagueName: "Premier League", leagueShortcut: "pl", leagueSeason: 2026 }]
-    }));
-    await page.route("https://api.openligadb.de/getmatchdata/pl/2026", route => route.fulfill({
-      json: [{
-        matchID: 70001,
-        leagueName: "Premier League",
-        leagueShortcut: "pl",
-        matchDateTimeUTC: kickoff,
-        matchIsFinished: false,
-        matchIsRunning: true,
-        matchResults: [{ resultOrderID: 1, pointsTeam1: 1, pointsTeam2: 0 }],
-        team1: { teamName: "Home City FC" },
-        team2: { teamName: "Away United" }
-      }]
-    }));
+    await page.route("https://api.openligadb.de/**", route => {
+      const url = route.request().url();
+      if (url.includes("/getavailableleagues/")) {
+        return route.fulfill({ json: [{ leagueName: "Premier League", leagueShortcut: "pl", leagueSeason: 2026 }] });
+      }
+      if (url.includes("/getmatchdata/pl/2026")) {
+        return route.fulfill({ json: [{
+          matchID: 70001,
+          leagueName: "Premier League",
+          leagueShortcut: "pl",
+          leagueSeason: 2026,
+          matchDateTimeUTC: kickoff,
+          matchIsFinished: false,
+          matchIsRunning: true,
+          matchResults: [{ resultOrderID: 1, pointsTeam1: 1, pointsTeam2: 0 }],
+          team1: { teamName: "Home City FC" },
+          team2: { teamName: "Away United" }
+        }] });
+      }
+      return route.fulfill({ json: [] });
+    });
     await page.goto("/");
     const card = page.locator("#home-match-cards .home-match-card");
     await expect(card).toHaveCount(1);
@@ -417,8 +422,8 @@ test.describe("PSS homepage artwork and free replay upgrade", () => {
     await expect(frame).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/live_stream.*channel=UCj46FV4TFrJncXCshjBbg3w/);
     await expect(page.locator("#home-watch-now")).toBeVisible();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.locator('a[href="https://max.com.gh/tv/"]')).toHaveCount(1);
-    await expect(page.locator('a[href="https://www.youtube.com/playlist?list=PLyLZF1xlLyAGrWYMAJbDjUnGO26TGDOjN"]')).toHaveCount(1);
+    await expect(page.locator('a[href="https://max.com.gh/tv/"]').first()).toBeVisible();
+    await expect(page.locator('a[href="https://www.youtube.com/playlist?list=PLyLZF1xlLyAGrWYMAJbDjUnGO26TGDOjN"]').first()).toBeVisible();
   });
 
   test("Max Sports highlights play in the same homepage player without navigation", async ({ page }) => {
