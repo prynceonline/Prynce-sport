@@ -39,5 +39,12 @@ if (frame) {
     if (state) state.textContent = "OFFICIAL PLAYER OPEN · LIVE EVENT DEPENDS ON BROADCAST SCHEDULE";
   });
 }
+// A homepage PLAY tap carries explicit intent to load this official channel.
+const launchAction = new URLSearchParams(window.location.search).get("play");
+if (launchAction === "sportytv") {
+  loadSportyTV();
+  document.getElementById("watch-title")?.scrollIntoView({ behavior: "auto", block: "start" });
+}
+
 const year = document.getElementById("year");
 if (year) year.textContent = String(new Date().getFullYear());
