@@ -249,9 +249,8 @@
 
 /* PSL Phase 4 — PRYNCE SPORT premium light matchday system.
    Original Prynce styling; broad editorial and navigation patterns only. */
-:root{color-scheme:light;--bg:#f5f5f7;--panel:#fff;--purple:#7040b5;--pink:#b85caa;--muted:#696775;--line:#e6e3eb}
-html{background:#f5f5f7}
-body.sports-home{background:#f5f5f7;color:#17171d}
+:root{--bg:#f5f5f7;--panel:#fff;--purple:#7040b5;--pink:#b85caa;--muted:#696775;--line:#e6e3eb}
+body.sports-home{color-scheme:light;background:#f5f5f7;color:#17171d}
 .sports-home .topbar{position:sticky;top:0;z-index:900;height:72px;padding:0 clamp(16px,4vw,64px);background:rgba(255,255,255,.94);border-bottom:1px solid #e9e7ee;box-shadow:0 4px 18px #17121d08;backdrop-filter:blur(18px)}
 .sports-home .brand{color:#17171d}
 .sports-home .brand b{color:#7040b5}
