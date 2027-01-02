@@ -3,7 +3,7 @@
   "name": "PRYNCE SPORT",
   "short_name": "PRYNCE SPORT",
   "description": "Sports discovery, match centre and authorised sports streaming links.",
-  "start_url": "./index.html",
+  "start_url": "./player.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

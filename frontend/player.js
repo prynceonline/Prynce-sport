@@ -23,5 +23,25 @@ video?.addEventListener("waiting",()=>setStatus("BUFFERING · waiting for broadc
 video?.addEventListener("pause",()=>{if(!video.ended&&video.currentTime>0)setStatus("PAUSED · press play to continue.");});
 video?.addEventListener("ended",()=>setStatus("PLAYBACK ENDED · return to the match guide for another fixture."));
 window.addEventListener("beforeunload",()=>{if(player)player.destroy();});
-const source=new URLSearchParams(window.location.search).get("src");if(source&&isHttpUrl(source)){urlInput.value=source;loadStream(source);}
+
+const officialFrame=document.getElementById("official-live-frame");
+const channelSubtitle=document.getElementById("channel-subtitle");
+const SPORTY_CHANNEL_ID="UCwu87p766uwEyzG1p8dEMlg";
+const SPORTY_LIVE_EMBED="https://www.youtube-nocookie.com/embed/live_stream?channel="+SPORTY_CHANNEL_ID+"&autoplay=1&mute=1&playsinline=1&rel=0";
+function showOfficialSportyTV(){
+  if(player){player.unload().catch(()=>{});}
+  if(video)video.hidden=true;
+  if(officialFrame){
+    officialFrame.hidden=false;
+    if(!officialFrame.src)officialFrame.src=SPORTY_LIVE_EMBED;
+    placeholder.hidden=true;
+    setStatus("LOADING OFFICIAL SPORTYTV LIVE CHANNEL · muted autoplay requested; actual playback depends on a current live broadcast and YouTube availability.");
+  }
+  if(channelSubtitle)channelSubtitle.textContent="SPORTYTV · OFFICIAL LIVE CHANNEL · AUTOPLAY MUTED";
+  document.querySelectorAll(".channel-choice").forEach((node)=>node.classList.toggle("is-active",node.dataset.channel==="sportytv"));
+}
+officialFrame?.addEventListener("load",()=>setStatus("OFFICIAL SPORTYTV PLAYER LOADED · if no live picture appears, the channel may not be broadcasting on YouTube right now. Open SportyTV directly or choose another broadcaster."));
+document.querySelectorAll('[data-channel="sportytv"]').forEach((button)=>button.addEventListener("click",showOfficialSportyTV));
+
+const source=new URLSearchParams(window.location.search).get("src");if(source&&isHttpUrl(source)){if(officialFrame)officialFrame.hidden=true;if(video)video.hidden=false;urlInput.value=source;loadStream(source);}else{showOfficialSportyTV();}
 const year=document.getElementById("year");if(year)year.textContent=String(new Date().getFullYear());
