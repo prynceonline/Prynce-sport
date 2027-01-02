@@ -155,7 +155,7 @@ assert.ok(home.includes('MAX SPORTS HIGHLIGHTS · PLAYING'), "Max Sports must on
 assert.ok(home.includes('data-home-mode="maxsports"'), "Max Sports must be selectable without navigating away from the homepage");
 assert.ok(home.includes('maxtv:{src:"https://max.com.gh/tv/",officialPage:true'), "MAX TV official live page must load inside the shared homepage player");
 assert.ok(home.includes('href="https://max.com.gh/tv/"') && home.includes('href="https://3news.com/live/tv3"'), "MAX TV and TV3 official live pages must remain available as fallback links");
-assert.ok(home.includes('MAX TV GHANA · PLAYING') && home.includes('MAX TV live broadcast when available'), "Max TV playback status must depend on the official player state and use an honest fallback poster");
+assert.ok(home.includes('MAX TV GHANA · OFFICIAL LIVE PLAYER') && home.includes('MAX TV live broadcast when available'), "Max TV must load its official live page and use an honest fallback poster without claiming unverified playback");
 assert.ok(home.includes('currentMode==="maxtv"?"MAX TV GHANA · TAP PLAY"'), "Max TV autoplay-blocked state must instruct viewers to tap play in the same player");
 assert.ok(appJs.includes("const MATCH_CACHE_TTL_MS = 45 * 1000") && appJs.includes("window.setInterval(() =>") && appJs.includes("document.visibilityState === \"visible\""), "live match scores must refresh automatically every minute only while the page is visible");
 assert.ok(appJs.includes('.filter((match) => match.home && match.away && match.status === "Live")') && appJs.includes("home-match-art") && appJs.includes("home-team-art"), "homepage must show only provider-confirmed live matches with club-crest artwork");
