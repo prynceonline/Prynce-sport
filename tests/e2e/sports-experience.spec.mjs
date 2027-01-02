@@ -125,3 +125,30 @@ test.describe("PRYNCE SPORT big-screen arena", () => {
     await expect(choices.nth(9)).toBeFocused();
   });
 });
+
+
+test.describe("Published Wix experience", () => {
+  const liveHome = "https://headless-orvvdsitnbd-prynceonline-140c.wix-site-host.com/";
+
+  test("live Wix homepage serves and runs the new unified discovery search", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
+    await page.goto(liveHome, { waitUntil: "domcontentloaded" });
+    const search = page.getByRole("searchbox", { name: "FIND YOUR NEXT GAME" });
+    await expect(search).toBeVisible();
+    await search.fill("Tennis");
+    await expect(page.locator(".sport-launch-card:visible")).toHaveCount(1);
+    await expect(page.locator(".sport-launch-card:visible")).toContainText("Tennis");
+    await search.fill("SportyTV");
+    await expect(page.locator(".broadcast-card:visible")).toHaveCount(2);
+  });
+
+  test("live Wix big-screen page retains all ten image-led broadcaster cards and filters", async ({ page }) => {
+    await page.goto(liveHome + "player.html", { waitUntil: "domcontentloaded" });
+    await expect(page.locator(".channel-choice")).toHaveCount(10);
+    await expect(page.locator(".channel-card-art")).toHaveCount(10);
+    await page.getByRole("button", { name: "Football", exact: true }).click();
+    await expect(page.locator(".channel-choice:visible")).toHaveCount(8);
+    await page.getByRole("button", { name: "Multi-sport", exact: true }).click();
+    await expect(page.locator(".channel-choice:visible")).toHaveCount(2);
+  });
+});
