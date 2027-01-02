@@ -48,7 +48,7 @@ jobs:
           test -s frontend/service-worker.js
           grep -q 'manifest.json' frontend/index.html
           grep -q 'home-live-matches' frontend/index.html
-          grep -q 'b4e436_24753b09553c456d98b9a520319dac93~mv2.png' frontend/index.html
+          grep -q 'b4e436_482b57fab66944cfaeefe0b952034fb9~mv2.webp' frontend/index.html
           grep -q 'https://sporty.com/sporty-tv' frontend/index.html
           grep -q 'com.sporty.android' frontend/index.html
           grep -q 'https://max.com.gh/tv/' frontend/index.html

@@ -9,7 +9,7 @@ const [home,styles,app,player,playerCss,playerJs,credits,sw,manifest]=await Prom
 ]);
 const ids=[...home.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
 assert.equal(ids.length,new Set(ids).size,"homepage IDs must be unique");
-assert.ok(home.includes("b4e436_24753b09553c456d98b9a520319dac93~mv2.png"),"real stadium artwork must be present");
+assert.ok(home.includes("b4e436_482b57fab66944cfaeefe0b952034fb9~mv2.webp"),"real stadium artwork must be present");
 assert.ok(home.includes('id="home-live-matches"')&&home.includes('id="home-match-cards"'),"live match cards must be on the homepage");
 assert.ok(home.indexOf('id="home-live-matches"')<home.indexOf('id="home-channel-title"'),"live matches must appear before channel selection");
 for(const link of ["https://sporty.com/sporty-tv","https://max.com.gh/tv/","https://3news.com/live/tv3","https://www.gpl.com.gh/watch"])assert.ok(home.includes(link),"official channel destination missing: "+link);
