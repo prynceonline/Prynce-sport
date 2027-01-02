@@ -371,7 +371,8 @@
   frame.src=feed.src;
   setStatus(feed.state,feed.note);selectTab(mode);
   if(mode==="live"||mode==="highlights"||mode==="maxtv"||mode==="maxsports")startYoutubeApi();
-  if(mode==="maxtv")playbackTimer=setTimeout(()=>{if(currentMode==="maxtv")fallbackToMaxSports("No active Max TV live broadcast started in the player.");},15000);
+  if(mode==="live")playbackTimer=setTimeout(()=>{if(currentMode==="live")fallbackToHighlights("No active SportyTV YouTube live broadcast started in the homepage player.");},10000);
+  if(mode==="maxtv")playbackTimer=setTimeout(()=>{if(currentMode==="maxtv")fallbackToMaxSports("No active Max TV live broadcast started in the player.");},12000);
  }
  function fallbackToHighlights(reason){
   if(currentMode!=="live"||fallbackUsed)return;
