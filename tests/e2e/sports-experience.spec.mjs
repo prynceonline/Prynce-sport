@@ -93,6 +93,25 @@ test.describe("PRYNCE SPORT homepage", () => {
     await expect(page.locator(".match-card")).toContainText("Find official highlights");
   });
 
+  test("recap shelf retains recent completed matches but excludes matches older than 30 days", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", async route => {
+      const url = new URL(route.request().url());
+      if (url.pathname.includes("getavailableleagues")) {
+        return route.fulfill({ json: [{ leagueShortcut: "bl1", leagueName: "Bundesliga", leagueSeason: new Date().getMonth() < 6 ? new Date().getFullYear()-1 : new Date().getFullYear(), sport: { sportId: 1 } }] });
+      }
+      const now = Date.now();
+      return route.fulfill({ json: [
+        { matchID: 9101, matchDateTimeUTC: new Date(now - 20*86400000).toISOString(), matchIsFinished: true, leagueShortcut:"bl1", leagueName:"Bundesliga", team1:{teamName:"Recent United"}, team2:{teamName:"Recent City"}, matchResults:[{resultOrderID:1,pointsTeam1:1,pointsTeam2:0}] },
+        { matchID: 9102, matchDateTimeUTC: new Date(now - 35*86400000).toISOString(), matchIsFinished: true, leagueShortcut:"bl1", leagueName:"Bundesliga", team1:{teamName:"Archive Town"}, team2:{teamName:"Archive Rovers"}, matchResults:[{resultOrderID:1,pointsTeam1:3,pointsTeam2:2}] }
+      ]});
+    });
+    await page.goto("/");
+    const shelf = page.locator("#match-recaps");
+    await expect(shelf.locator(".recap-card")).toHaveCount(1);
+    await expect(shelf).toContainText("Recent United");
+    await expect(shelf).not.toContainText("Archive Town");
+  });
+
   test("refresh clears fixture cache and requests the source again", async ({ page }) => {
     let fixtureRequests = 0;
     await page.route("https://api.openligadb.de/**", async route => {
