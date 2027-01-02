@@ -45,7 +45,7 @@ assert.ok(home.includes("Basketball · data integration pending") && home.includ
 assert.ok(home.includes("Source: OpenLigaDB public football competition and match data"), "match data scope must be disclosed");
 assert.ok(uniqueIds(home), "homepage IDs must be unique");
 
-assert.ok(player.includes('class="arena-shortcuts"') && player.includes("REMOTE READY · 4 DESTINATIONS"), "big-screen player must include a dedicated destination control desk");
+assert.ok(player.includes('class="arena-shortcuts"') && player.includes("REMOTE READY · 6 DESTINATIONS"), "big-screen player must include a dedicated destination control desk");
 assert.equal(count(player, /class="channel-choice/g), 10, "cinema must show ten broadcaster destinations");
 assert.equal(count(player, /class="channel-brand-mark"/g), 10, "every broadcaster destination must have an identity mark");
 assert.equal(count(player, /class="channel-card-art"/g), 10, "all broadcaster choices must use real photographic card artwork");
