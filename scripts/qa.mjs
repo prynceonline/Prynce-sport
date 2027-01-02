@@ -20,6 +20,7 @@ const uniqueIds = (html) => {
 assert.equal(count(home, /class="sport-launch-card"/g), 4, "homepage must have four photographic sport cards");
 assert.equal(count(home, /class="sport-launch-image"/g), 4, "all sport cards must contain real image markup");
 assert.ok(home.includes("thumb.wikimedia.org/"), "homepage artwork must use direct optimised Wikimedia thumbnails");
+assert.ok(home.includes("All_Blacks_vs_Argentina_-_10_August_2024.jpg"), "more-sports card must use real rugby match photography");
 assert.ok(!home.includes("Special:FilePath"), "homepage must not rely on redirect-style Commons file paths");
 assert.ok(home.includes("app.js?v=20270102-pss-matchcards"), "homepage must cache-bust the match card renderer");
 assert.ok(home.includes("Basketball · data integration pending") && home.includes("Tennis · data integration pending"), "unsupported fixture feeds must not be presented as working filters");
@@ -47,4 +48,5 @@ assert.ok(styles.includes(".team-crest img"), "club crests must have controlled 
 assert.ok(styles.includes("@media(max-width:760px){.match-list"), "match cards must adapt to mobile screens");
 
 assert.ok(credits.includes("CC BY-SA 4.0"), "photography licence credits must remain visible");
-console.log("PRYNCE SPORT QA PASS — 25 assertions");
+assert.ok(credits.includes("JaumeBG") && credits.includes("All Blacks vs Argentina"), "rugby photograph author and source must be credited");
+console.log("PRYNCE SPORT QA PASS — 27 assertions");
