@@ -25,7 +25,7 @@ assert.equal(count(home, /class="sport-launch-image"/g), 4, "all sport cards mus
 assert.ok(home.includes("upload.wikimedia.org/") && !home.includes("thumb.wikimedia.org/"), "homepage sport photography must use the working Wikimedia upload host, not the broken thumb host");
 assert.ok(home.includes("All_Blacks_vs_Argentina_-_10_August_2024.jpg"), "more-sports card must use real rugby match photography");
 assert.ok(!home.includes("Special:FilePath"), "homepage must not rely on redirect-style Commons file paths");
-assert.ok(home.includes("app.js?v=20270102-pss-easy-access"), "homepage must cache-bust the matchday control room renderer");
+assert.ok(home.includes("app.js?v=20270102-psl-phase6-creator-live"), "homepage must cache-bust the matchday control room renderer");
 assert.ok(home.includes('id="fixture-spotlight"'), "homepage must include the image-led fixture spotlight card");
 assert.ok(home.includes('id="quick-start"'), "homepage must include the simple fan quick-start section");
 assert.ok(home.includes('href="./live.html"'), "quick-start must link to official sports destinations");
@@ -107,4 +107,10 @@ assert.ok(appJs.includes('className = "match-recap-link"') && appJs.includes("Fi
 assert.ok(styles.includes(".recap-library{") && styles.includes(".recap-card{") && styles.includes("@media(max-width:560px){.recap-library"), "recap cards must use the premium responsive light design");
 assert.ok(liveHtml.includes("live.css?v=20270102-psl-phase5-hidden-state"), "live page must request the hidden-state fix without stale CSS");
 assert.ok(liveCss.includes("#video-placeholder[hidden]{display:none!important}"), "live player placeholder must respect the native hidden state after video launch");
-console.log("PRYNCE SPORT QA PASS — 75 assertions");
+assert.ok(home.includes('id="creator-live"') && home.includes('id="tiktok-creator-handle"') && home.includes('id="open-tiktok-creator-live"'), "homepage must provide a clear TikTok creator LIVE hand-off");
+assert.ok(home.includes('id="tiktok-highlight-url"') && home.includes('id="tiktok-highlight-autoplay"') && home.includes('id="tiktok-highlight-player"'), "homepage must include an official TikTok post player and optional muted autoplay controls");
+assert.ok(home.includes("TikTok's official Embed Player supports public video posts and playlists") && home.includes("LIVE viewing therefore opens TikTok"), "homepage must distinguish embeddable posts from non-embedded TikTok LIVE streams");
+assert.ok(appJs.includes("function videoIdFromUrl") && appJs.includes("https://www.tiktok.com/player/v1/") && appJs.includes("prynce-sport-tiktok-highlight-autoplay"), "TikTok highlight player must validate official post URLs and save optional autoplay preference");
+assert.ok(appJs.includes("https://www.tiktok.com/@") && appJs.includes("/live"), "creator LIVE action must open the selected creator's official TikTok LIVE destination");
+assert.ok(styles.includes(".creator-live-hub{") && styles.includes(".creator-live-card{") && styles.includes(".creator-highlight-card{") && styles.includes("@media(max-width:560px){.creator-live-hub"), "creator LIVE and highlight cards must use premium responsive real markup");
+console.log("PRYNCE SPORT QA PASS — 81 assertions");
