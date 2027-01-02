@@ -69,6 +69,43 @@ video?.addEventListener("ended",()=>setStatus("PLAYBACK ENDED · return to the m
 window.addEventListener("beforeunload",()=>{stopHls();if(player)player.destroy();});
 
 const officialFrame=document.getElementById("official-live-frame");
+const sportyPlayFallback=document.getElementById("sporty-play-fallback");
+const sportyPlayMessage=document.getElementById("sporty-play-message");
+const sportyPlayButton=document.getElementById("sporty-play-button");
+let sportyYoutubePlayer=null;
+let sportyMode="highlights";
+let youtubeApiPromise=null;
+function ensureYouTubeApi(){
+  if(window.YT&&window.YT.Player)return Promise.resolve();
+  if(youtubeApiPromise)return youtubeApiPromise;
+  youtubeApiPromise=new Promise((resolve,reject)=>{
+    const previous=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=()=>{if(typeof previous==="function")previous();resolve();};
+    const script=document.createElement("script");script.src="https://www.youtube.com/iframe_api";script.onerror=()=>reject(new Error("YouTube player API could not load."));document.head.appendChild(script);
+  });
+  return youtubeApiPromise;
+}
+function startOfficialYoutube(url,mode){
+  sportyMode=mode;
+  if(sportyPlayFallback)sportyPlayFallback.hidden=true;
+  if(!officialFrame)return;
+  if(sportyYoutubePlayer){try{sportyYoutubePlayer.destroy();}catch(_){}sportyYoutubePlayer=null;}
+  officialFrame.hidden=false;
+  const separator=url.includes("?")?"&":"?";
+  officialFrame.src=url+separator+"enablejsapi=1&origin="+encodeURIComponent(window.location.origin);
+  ensureYouTubeApi().then(()=>{
+    sportyYoutubePlayer=new YT.Player(officialFrame,{events:{
+      onReady:(event)=>{event.target.mute();event.target.playVideo();},
+      onStateChange:(event)=>{
+        if(event.data===YT.PlayerState.PLAYING){if(sportyPlayFallback)sportyPlayFallback.hidden=true;setStatus(sportyMode==="live"?"PLAYING · SportyTV live channel video confirmed.":"PLAYING · SportyTV official highlights confirmed.");}
+        else if(event.data===YT.PlayerState.BUFFERING)setStatus("BUFFERING · waiting for SportyTV video data.");
+      },
+      onAutoplayBlocked:()=>{if(sportyPlayMessage)sportyPlayMessage.textContent="Android blocked automatic playback";if(sportyPlayFallback)sportyPlayFallback.hidden=false;setStatus("READY · tap PLAY IN THIS SCREEN to start SportyTV.");},
+      onError:(event)=>{if(sportyPlayMessage)sportyPlayMessage.textContent="This SportyTV video cannot be embedded here";if(sportyPlayFallback)sportyPlayFallback.hidden=false;setStatus("EMBED UNAVAILABLE · SportyTV/YouTube has restricted this video or region. The official app remains available.");}
+    }});
+  }).catch(()=>{if(sportyPlayMessage)sportyPlayMessage.textContent="SportyTV player could not load";if(sportyPlayFallback)sportyPlayFallback.hidden=false;setStatus("YouTube player controls could not load. Use the official SportyTV app.");});
+}
+sportyPlayButton?.addEventListener("click",()=>{if(sportyYoutubePlayer){sportyYoutubePlayer.unMute();sportyYoutubePlayer.playVideo();}else if(sportyMode==="live"){startOfficialYoutube(SPORTY_LIVE_EMBED,"live");}else{startOfficialYoutube("https://www.youtube-nocookie.com/embed/videoseries?list=UUwu87p766uwEyzG1p8dEMlg&autoplay=1&mute=1&playsinline=1&rel=0","highlights");}});
 const channelSubtitle=document.getElementById("channel-subtitle");
 const SPORTY_CHANNEL_ID="UCwu87p766uwEyzG1p8dEMlg";
 const SPORTY_LIVE_EMBED="https://www.youtube-nocookie.com/embed/live_stream?channel="+SPORTY_CHANNEL_ID+"&autoplay=1&mute=1&playsinline=1&rel=0";
@@ -77,7 +114,7 @@ function showSportyHighlights(){
   if(video){video.pause();video.hidden=true;}
   if(officialFrame){
     officialFrame.hidden=false;
-    officialFrame.src="https://www.youtube-nocookie.com/embed/videoseries?list=UUwu87p766uwEyzG1p8dEMlg&autoplay=1&mute=1&playsinline=1&rel=0";
+    startOfficialYoutube("https://www.youtube-nocookie.com/embed/videoseries?list=UUwu87p766uwEyzG1p8dEMlg&autoplay=1&mute=1&playsinline=1&rel=0","highlights");
   }
   if(placeholder)placeholder.hidden=true;
   if(channelSubtitle)channelSubtitle.textContent="SPORTYTV · OFFICIAL HIGHLIGHTS";
@@ -90,7 +127,7 @@ function showSportyLiveMatch(detail={}){
   if(video){video.pause();video.hidden=true;}
   if(officialFrame){
     officialFrame.hidden=false;
-    officialFrame.src=SPORTY_LIVE_EMBED;
+    startOfficialYoutube(SPORTY_LIVE_EMBED,"live");
   }
   if(placeholder)placeholder.hidden=true;
   if(channelSubtitle)channelSubtitle.textContent="SPORTYTV · OFFICIAL LIVE MATCH CHANNEL";
