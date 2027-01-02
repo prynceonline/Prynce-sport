@@ -176,3 +176,31 @@
 .sport-discovery-search p{margin:0 0 5px;color:var(--muted,#b9b2c8);font-size:.82rem;line-height:1.55}
 .sport-launch-card[hidden],.broadcast-card[hidden],.global-sport-card[hidden]{display:none!important}
 @media(max-width:680px){.sport-discovery-search{grid-template-columns:1fr;gap:10px;padding:15px}.sport-discovery-search p{margin:0}}
+
+
+/* Matchday spotlight: responsive, image-led fixture feature using credited existing stadium photography. */
+.fixture-spotlight{position:relative;isolation:isolate;overflow:hidden;min-height:490px;margin:28px clamp(16px,5vw,76px) 54px;border:1px solid rgba(255,255,255,.12);border-radius:26px;background:#171021;color:#fff}
+.fixture-spotlight-backdrop{position:absolute;z-index:-2;inset:0;background-image:linear-gradient(90deg,rgba(10,7,16,.97) 0%,rgba(10,7,16,.88) 43%,rgba(10,7,16,.32) 100%),url("https://static.wixstatic.com/media/b4e436_102a11bfa536427896adc3f275f23bf4~mv2.jpg");background-size:cover;background-position:center 48%;transform:scale(1.015)}
+.fixture-spotlight:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,rgba(10,7,16,.74),transparent 45%);pointer-events:none}
+.fixture-spotlight-inner{max-width:1040px;padding:clamp(24px,5vw,58px);position:relative}
+.fixture-spotlight-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.fixture-spotlight-heading .eyebrow{margin:0}
+.fixture-live-state{display:inline-flex;padding:8px 12px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(0,0,0,.28);font-size:.67rem;font-weight:850;letter-spacing:.1em}
+.fixture-spotlight-copy{max-width:670px;margin:38px 0 24px}
+.fixture-competition{margin:0 0 10px;color:#e4d4ff;font-weight:750;letter-spacing:.04em}
+.fixture-spotlight-copy h2{margin:0;font-size:clamp(2.25rem,6.2vw,5.2rem);line-height:.98;letter-spacing:-.055em;text-wrap:balance}
+.fixture-spotlight-copy h2 em{color:#d2b5ff;font-style:normal}
+.fixture-spotlight-note{margin:16px 0 0;color:#e5deed;line-height:1.6}
+.fixture-matchup{display:flex;align-items:center;gap:clamp(14px,4vw,42px);max-width:650px;margin:28px 0}
+.fixture-team{display:grid;justify-items:center;gap:10px;min-width:90px;text-align:center}
+.fixture-team-crest{display:grid;place-items:center;width:clamp(64px,9vw,94px);height:clamp(64px,9vw,94px);padding:7px;border-radius:22px;background:rgba(255,255,255,.96);color:#171021;font-size:1.05rem;font-weight:900;box-shadow:0 12px 34px #0004}
+.fixture-team-crest img{width:100%;height:100%;object-fit:contain}
+.fixture-team b{max-width:150px;font-size:clamp(.82rem,1.6vw,1rem)}
+.fixture-versus{color:#d7c6f3;font-size:.76rem;font-weight:900;letter-spacing:.16em}
+.fixture-spotlight-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px}
+.fixture-watch-cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:12px;background:#fff;color:#171021;text-decoration:none;font-weight:850;transition:transform .2s ease,background .2s ease}
+.fixture-watch-cta:hover{transform:translateY(-2px);background:#e9dcff}
+.fixture-more-link{color:#fff;font-weight:750;text-decoration:none}
+.fixture-availability{margin:18px 0 0;color:#d5cddd;font-size:.78rem;line-height:1.5}
+@media(max-width:640px){.fixture-spotlight{min-height:0;margin:18px 14px 38px;border-radius:19px}.fixture-spotlight-backdrop{background-image:linear-gradient(180deg,rgba(10,7,16,.76),rgba(10,7,16,.9) 58%,rgba(10,7,16,.97)),url("https://static.wixstatic.com/media/b4e436_102a11bfa536427896adc3f275f23bf4~mv2.jpg");background-position:center}.fixture-spotlight-inner{padding:22px 18px}.fixture-spotlight-copy{margin:30px 0 18px}.fixture-matchup{justify-content:space-between;gap:8px;margin:22px 0}.fixture-team{min-width:0;flex:1}.fixture-team b{max-width:120px}.fixture-spotlight-actions{gap:14px}.fixture-watch-cta{width:100%}}
+@media(prefers-reduced-motion:reduce){.fixture-watch-cta{transition:none}}
