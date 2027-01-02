@@ -38,72 +38,71 @@ function renderHomeMatchPreview(matches) {
   const state = document.getElementById("home-match-status");
   if (!root) return;
   root.replaceChildren();
-  const now = Date.now();
   const valid = (Array.isArray(matches) ? matches : [])
-    .filter((match) => match.home && match.away);
-  const kickoff = (match) => {
-    const value = new Date(match.kickoff_at || 0).getTime();
-    return Number.isFinite(value) ? value : 0;
-  };
-  const live = valid.filter((match) => match.status === "Live")
-    .sort((a, b) => kickoff(a) - kickoff(b));
-  const upcoming = valid.filter((match) => match.status !== "Live" && match.status !== "Finished" &&
-      kickoff(match) >= now && kickoff(match) <= now + 7 * 24 * 60 * 60 * 1000)
-    .sort((a, b) => kickoff(a) - kickoff(b));
-  const recentFinished = valid.filter((match) => match.status === "Finished" &&
-      kickoff(match) <= now && kickoff(match) >= now - 24 * 60 * 60 * 1000)
-    .sort((a, b) => kickoff(b) - kickoff(a));
-  const nextFixtures = valid.filter((match) => match.status !== "Live" && match.status !== "Finished" &&
-      kickoff(match) > now)
-    .sort((a, b) => kickoff(a) - kickoff(b));
-  const latestResults = valid.filter((match) => match.status === "Finished")
-    .sort((a, b) => kickoff(b) - kickoff(a));
-  const fallbackResults = latestResults.filter((match) => !recentFinished.includes(match));
-  const usable = [...live, ...upcoming, ...recentFinished, ...nextFixtures, ...fallbackResults].slice(0, 3);
-  if (!usable.length) {
-    if (state) state.textContent = "FIXTURES CONNECTING";
+    .filter((match) => match.home && match.away && match.status === "Live")
+    .sort((a, b) => String(a.competition || "").localeCompare(String(b.competition || "")));
+  if (!valid.length) {
+    if (state) state.textContent = "NO VERIFIED LIVE MATCHES";
     const empty = document.createElement("p");
     empty.className = "home-match-empty";
-    empty.textContent = "No verified fixtures are available in the selected competition window yet. Try refreshing the match centre.";
+    empty.textContent = "No provider-confirmed live matches are available right now. The live TV player remains ready above; upcoming fixtures and finished results are intentionally hidden here.";
     root.append(empty);
     return;
   }
-  if (state) state.textContent = usable.some((match) => match.status === "Live") ? "LIVE GAMES VERIFIED" : "VERIFIED MATCH DATA";
-  usable.forEach((match) => {
+  if (state) state.textContent = valid.length + (valid.length === 1 ? " LIVE MATCH" : " LIVE MATCHES");
+  valid.slice(0, 6).forEach((match) => {
     const card = document.createElement("article");
     card.className = "home-match-card";
     const competition = document.createElement("p");
     competition.className = "home-match-competition";
-    competition.textContent = match.competition || "Football";
+    competition.textContent = match.competition || "Live football";
     const status = document.createElement("span");
-    status.className = "home-match-state" + (match.status === "Live" ? " is-live" : "");
-    status.textContent = match.status === "Live" ? "● LIVE NOW" : match.status === "Finished" ? "FULL TIME" : "UPCOMING";
+    status.className = "home-match-state is-live";
+    status.textContent = "● LIVE NOW";
+    const artwork = document.createElement("div");
+    artwork.className = "home-match-art";
+    const addCrest = (url, name) => {
+      if (!url || typeof url !== "string") return;
+      try {
+        const parsed = new URL(url, window.location.href);
+        if (!["https:", "http:"].includes(parsed.protocol)) return;
+        const image = document.createElement("img");
+        image.className = "home-team-art";
+        image.src = parsed.href;
+        image.alt = name + " crest";
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.referrerPolicy = "no-referrer";
+        image.onerror = () => image.remove();
+        artwork.append(image);
+      } catch (_) {}
+    };
+    addCrest(match.homeLogo, match.home);
+    const versus = document.createElement("span");
+    versus.className = "home-match-versus";
+    versus.textContent = "VS";
+    artwork.append(versus);
+    addCrest(match.awayLogo, match.away);
     const matchup = document.createElement("div");
     matchup.className = "home-match-matchup";
     const home = document.createElement("b");
     home.textContent = match.home;
     const score = document.createElement("strong");
     score.textContent = match.home_score != null && match.away_score != null
-      ? match.home_score + " – " + match.away_score : "VS";
+      ? match.home_score + " – " + match.away_score : "LIVE";
     const away = document.createElement("b");
     away.textContent = match.away;
     matchup.append(home, score, away);
     const time = document.createElement("small");
     time.className = "home-match-time";
-    if (match.status === "Finished") time.textContent = "Verified full-time result";
-    else if (match.status === "Live") time.textContent = "Live status supplied by match data provider";
-    else if (match.kickoff_at && !Number.isNaN(new Date(match.kickoff_at).getTime())) {
-      time.textContent = new Date(match.kickoff_at).toLocaleString(undefined, { weekday:"short", day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" });
-    } else time.textContent = "Kick-off time not supplied";
-    if (match.status === "Live") {
-      const play = document.createElement("button");
-      play.type = "button";
-      play.className = "home-match-play";
-      play.textContent = "WATCH IN HOME PLAYER ▶";
-      play.setAttribute("aria-label", "Load official live sports channel for " + match.home + " versus " + match.away);
-      play.addEventListener("click", () => window.dispatchEvent(new CustomEvent("prynce:play-live-match", { detail: { home: match.home, away: match.away, competition: match.competition } })));
-      card.append(competition, status, matchup, time, play);
-    } else card.append(competition, status, matchup, time);
+    time.textContent = "Live status supplied by the match data provider";
+    const play = document.createElement("button");
+    play.type = "button";
+    play.className = "home-match-play";
+    play.textContent = "OPEN LIVE TV PLAYER ▶";
+    play.setAttribute("aria-label", "Open the live sports TV player for " + match.home + " versus " + match.away);
+    play.addEventListener("click", () => window.dispatchEvent(new CustomEvent("prynce:play-live-match", { detail: { home: match.home, away: match.away, competition: match.competition } })));
+    card.append(competition, status, artwork, matchup, time, play);
     root.append(card);
   });
 }
