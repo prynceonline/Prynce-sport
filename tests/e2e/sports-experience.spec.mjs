@@ -112,6 +112,38 @@ test.describe("PRYNCE SPORT homepage", () => {
     await expect(shelf).not.toContainText("Archive Town");
   });
 
+  test("TikTok creator LIVE opens the creator's official LIVE destination without pretending to embed the stream", async ({ page }) => {
+    await page.goto("/");
+    await page.getByLabel("TikTok username").fill("matchday.ghana");
+    await page.getByRole("button", { name: "Open LIVE" }).click();
+    await expect(page.locator("#tiktok-live-status")).toContainText("Opening @matchday.ghana on TikTok");
+    await expect(page.getByRole("link", { name: "Explore TikTok LIVE" })).toHaveAttribute("href", "https://www.tiktok.com/live");
+  });
+
+  test("official TikTok video posts can be embedded and saved for optional muted autoplay", async ({ page }) => {
+    await page.addInitScript(() => {
+      const store = {};
+      window.localStorage.setItem = (key, value) => { store[key] = String(value); };
+      window.localStorage.getItem = (key) => store[key] ?? null;
+    });
+    await page.goto("/");
+    await page.getByLabel("TikTok highlight URL").fill("https://www.tiktok.com/@officialclub/video/7420000000000000000");
+    await page.getByLabel("Autoplay my saved highlight muted").check();
+    await page.getByRole("button", { name: "Save highlight and play" }).click();
+    const frame = page.frameLocator("#tiktok-highlight-player iframe");
+    await expect(page.locator("#tiktok-highlight-player")).toBeVisible();
+    await expect(page.locator("#tiktok-highlight-player iframe")).toHaveAttribute("src", /tiktok.com\/player\/v1\/7420000000000000000\?controls=1&description=1&autoplay=1&muted=1/);
+    await expect(page.locator("#tiktok-highlight-status")).toContainText("Muted autoplay is enabled");
+  });
+
+  test("TikTok highlight URL validation rejects non-TikTok and short-link destinations", async ({ page }) => {
+    await page.goto("/");
+    await page.getByLabel("TikTok highlight URL").fill("https://example.com/video/123456789");
+    await page.getByRole("button", { name: "Save highlight and play" }).click();
+    await expect(page.locator("#tiktok-highlight-status")).toContainText("not a supported public TikTok video post");
+    await expect(page.locator("#tiktok-highlight-player")).toBeHidden();
+  });
+
   test("refresh clears fixture cache and requests the source again", async ({ page }) => {
     let fixtureRequests = 0;
     await page.route("https://api.openligadb.de/**", async route => {
