@@ -24,7 +24,7 @@ assert.ok(home.includes("All_Blacks_vs_Argentina_-_10_August_2024.jpg"), "more-s
 assert.ok(!home.includes("Special:FilePath"), "homepage must not rely on redirect-style Commons file paths");
 assert.ok(home.includes("app.js?v=20270102-pss-matchday-control-room"), "homepage must cache-bust the matchday control room renderer");
 assert.ok(home.includes("MATCHDAY CONTROL ROOM") && home.includes("id=\"match-count\"") && home.includes("data-match-view=\"finished\""), "homepage must include source-backed matchday summary and fixture filters");
-assert.ok(appJs.includes("updateMatchSummary") && appJs.includes("matchIsFinished") && appJs.includes("Refresh fixtures"), "matchday dashboard must derive counts from returned match data and expose refresh");
+assert.ok(appJs.includes("updateMatchSummary") && appJs.includes("matchIsFinished") && appJs.includes("refreshButton?.addEventListener") && home.includes("Refresh fixtures"), "matchday dashboard must derive counts from returned match data and expose refresh");
 assert.equal(count(home, /class="hero-mini-card"/g), 2, "homepage hero must show two additional real-photo sport cards");
 assert.ok(home.includes("hero-photo-stack") && home.includes("Basketball_Game_TD_Garden.jpg") && home.includes("AG_23_Tennis_50.jpg"), "homepage hero stack must use real basketball and tennis photography");
 assert.ok(!home.includes('alt="El Wak Stadium during a Ghana Premier League match"'), "rugby artwork must have accurate alternative text");
