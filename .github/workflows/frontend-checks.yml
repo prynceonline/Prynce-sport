@@ -55,7 +55,7 @@ jobs:
           grep -q 'shaka-player@5.4.0/dist/shaka-player.ui.js' frontend/player.html
           ! grep -q './vendor/shaka-player.ui.js' frontend/player.html
           grep -q 'creativecommons.org/licenses/by-sa/4.0' frontend/artwork-credits.html
-          grep -q 'width="960" height="540"' frontend/index.html
+          grep -q 'home-live-matches' frontend/index.html
           grep -q 'shaka-player@5.4.0/dist/shaka-player.ui.js' frontend/player.html
           grep -q 'id="cinema-screen"' frontend/player.html
           grep -q 'id="fullscreen-player"' frontend/player.html
