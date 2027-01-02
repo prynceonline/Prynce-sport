@@ -387,9 +387,9 @@ test.describe("PSS homepage artwork and free replay upgrade", () => {
     await page.goto("/");
     const frame = page.locator("#home-sportytv-frame");
     await page.getByRole("button", { name: /MAX TV GHANA/ }).click();
-    await expect(frame).toHaveAttribute("src", /youtube-nocookie\\.com\\/embed\\/live_stream.*channel=UCj46FV4TFrJncXCshjBbg3w/);
+    await expect(frame).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/live_stream.*channel=UCj46FV4TFrJncXCshjBbg3w/);
     await expect(page.locator("#home-watch-now")).toBeVisible();
-    await expect(page).toHaveURL(/\\/$/);
+    await expect(page).toHaveURL(/\/$/);
     await expect(page.locator('a[href="https://max.com.gh/tv/"]')).toHaveCount(1);
     await expect(page.locator('a[href="https://www.youtube.com/@maxtvghana/videos"]')).toHaveCount(1);
   });
