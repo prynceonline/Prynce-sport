@@ -76,9 +76,8 @@ function showOfficialSportyTV(loadPreview=false){
   stopHls();if(player){player.unload().catch(()=>{});}
   if(video){video.pause();video.hidden=true;}
   if(officialFrame){
-    officialFrame.hidden=false;
-    if(loadPreview){officialFrame.src=SPORTY_LIVE_EMBED;placeholder.hidden=true;setStatus("REQUESTING OFFICIAL SPORTYTV PREVIEW · waiting for broadcaster video. Playback is not confirmed.");}
-    else{officialFrame.removeAttribute("src");placeholder.hidden=false;setStatus("READY · choose Load SportyTV preview or open the official live channel. No live video is claimed.");}
+    if(loadPreview){officialFrame.hidden=false;officialFrame.src=SPORTY_LIVE_EMBED;placeholder.hidden=true;setStatus("REQUESTING OFFICIAL SPORTYTV PREVIEW · waiting for broadcaster video. Playback is not confirmed.");}
+    else{officialFrame.hidden=true;officialFrame.removeAttribute("src");placeholder.hidden=false;setStatus("READY · choose Load SportyTV preview or open the official live channel. No live video is claimed.");}
   }
   if(channelSubtitle)channelSubtitle.textContent="SPORTYTV · OFFICIAL CHANNEL · EMBED MAY BE RESTRICTED";
   document.querySelectorAll(".channel-choice").forEach((node)=>node.classList.toggle("is-active",node.dataset.channel==="sportytv"));
