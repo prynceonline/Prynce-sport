@@ -20,7 +20,7 @@
 
   <main>
     <section class="home-watch-now" id="home-watch-now" aria-labelledby="home-watch-title">
-      <div class="home-watch-head"><div><p class="eyebrow"><span class="live-pulse"></span> YOUR FRONT-ROW SCREEN · SPORTYTV + MAX TV + TV3</p><h1 id="home-watch-title">LIVE SPORT. <em>ONE SCREEN.</em></h1><p>Your live TV player and currently live games. Choose a broadcaster without leaving this screen.</p></div><span class="home-watch-state" id="home-watch-state">SPORTYTV HIGHLIGHTS · AUTO-PLAY REQUESTED</span></div>
+      <div class="home-watch-head"><div><p class="eyebrow"><span class="live-pulse"></span> YOUR FRONT-ROW SCREEN · SPORTYTV + MAX TV + TV3</p><h1 id="home-watch-title">LIVE SPORT. <em>ONE SCREEN.</em></h1><p>Your live TV player and currently live games. Choose a broadcaster without leaving this screen.</p></div><span class="home-watch-state" id="home-watch-state">SPORTYTV LIVE · CHECKING BROADCAST</span></div>
       <div class="home-player-tools"><button type="button" id="home-fullscreen" aria-label="Enter full screen">⛶ FULL SCREEN</button></div>
       <div class="home-watch-frame home-tv-stage">
         <div class="home-watch-poster" id="home-watch-poster" hidden>
@@ -32,12 +32,16 @@
             <button id="load-home-sportytv" type="button">LOAD SPORTYTV PREVIEW ▶</button>
           </div>
         </div>
-        <iframe id="home-sportytv-frame" title="SportyTV official live channel" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUwu87p766uwEyzG1p8dEMlg&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=1&amp;rel=0&amp;enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <iframe id="home-sportytv-frame" title="SportyTV official live channel" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCwu87p766uwEyzG1p8dEMlg&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=1&amp;rel=0&amp;enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
  
+      <section class="home-live-matches" aria-labelledby="home-live-matches-title">
+        <div class="home-live-matches-heading"><div><p class="eyebrow">LIVE GAMES · LIVE SCORES</p><h2 id="home-live-matches-title">The game is on.</h2><p>Only provider-confirmed live games appear here. Upcoming fixtures and old results stay out of your live screen.</p></div><div class="home-match-tools"><span id="home-match-status" class="home-match-status">MATCH FEED CONNECTING</span><button type="button" id="home-refresh-matches">↻ REFRESH LIVE GAMES</button></div></div>
+        <div id="home-match-cards" class="home-match-cards" aria-live="polite"><p class="home-match-empty">Loading verified fixtures and scores…</p></div>
+      </section>
      <div class="home-tv-switch" role="group" aria-label="Choose a live sports channel">
-        <button type="button" class="home-tv-tab" data-home-mode="live" aria-pressed="false"><b>▶ SPORTYTV LIVE</b><small>Play the official live feed here</small></button>
-        <button type="button" class="home-tv-tab is-active" data-home-mode="highlights" aria-pressed="true"><b>↺ SPORTYTV HIGHLIGHTS</b><small>Play official match highlights here without leaving the home screen</small></button>
+        <button type="button" class="home-tv-tab is-active" data-home-mode="live" aria-pressed="true"><b>▶ SPORTYTV LIVE</b><small>Play the official live feed here</small></button>
+        <button type="button" class="home-tv-tab" data-home-mode="highlights" aria-pressed="false"><b>↺ SPORTYTV HIGHLIGHTS</b><small>Play official match highlights here without leaving the home screen</small></button>
         <button type="button" class="home-tv-tab" data-home-mode="maxtv" aria-pressed="false"><b>● MAX TV GHANA LIVE</b><small>Official live channel · same player</small></button>
         <button type="button" class="home-tv-tab" data-home-mode="tv3" aria-pressed="false"><b>▶ TV3 GHANA LIVE</b><small>Official Media General live channel · same player</small></button>
         <button type="button" class="home-tv-tab" data-home-mode="onua" aria-pressed="false"><b>▶ ONUA TV LIVE</b><small>Verified official channel · same player</small></button>
@@ -77,10 +81,7 @@
         </div>
         <p class="home-premium-note">Live viewing requires an eligible DStv subscription and DStv Connect sign-in. Channel availability and match rights depend on your Ghana package. These official links open DStv Stream in a separate tab; PRYNCE SPORT's homepage player remains available here.</p>
       </section>
-      <section class="home-live-matches" aria-labelledby="home-live-matches-title">
-        <div class="home-live-matches-heading"><div><p class="eyebrow">LIVE GAMES · LIVE SCORES</p><h2 id="home-live-matches-title">The game is on.</h2><p>Only provider-confirmed live games appear here. Upcoming fixtures and old results stay out of your live screen.</p></div><div class="home-match-tools"><span id="home-match-status" class="home-match-status">MATCH FEED CONNECTING</span><button type="button" id="home-refresh-matches">↻ REFRESH LIVE GAMES</button></div></div>
-        <div id="home-match-cards" class="home-match-cards" aria-live="polite"><p class="home-match-empty">Loading verified fixtures and scores…</p></div>
-      </section>
+
       <p class="home-watch-note" id="home-tv-note">The live player stays at the top of your home screen. Playback depends on an active broadcaster feed, regional availability and Android autoplay permissions. Tap Play if your phone blocks automatic playback.</p>
     </section>
   
@@ -132,7 +133,7 @@
   joyprime:{src:youtube("live_stream?channel="+joyPrimeChannel),title:"Joy Prime official live channel",state:"JOY PRIME LIVE · CHECKING BROADCAST",note:"Loading the verified Joy Prime official channel in the homepage player. A live programme must be available for live video to start."},
   ghone:{src:youtube("live_stream?channel="+ghOneChannel),title:"GHOne TV official live channel",state:"GHONE TV LIVE · CHECKING BROADCAST",note:"Loading the verified GHOne TV official channel in the homepage player. A live programme must be available for live video to start."}
  };
- let currentMode="highlights",player=null,apiRequested=false,fallbackUsed=false,maxFallbackUsed=false,playbackTimer=null,playbackStarted=false;
+ let currentMode="live",player=null,apiRequested=false,fallbackUsed=false,maxFallbackUsed=false,playbackTimer=null,playbackStarted=false;
  function setStatus(label,message){
   if(state)state.textContent=label;
   if(note)note.textContent=message;
@@ -251,7 +252,7 @@
  }
  window.onYouTubeIframeAPIReady=attachYoutubePlayer;
  loadButton?.addEventListener("click",()=>loadFeed(currentMode));
- selectTab("highlights");
+ loadFeed("live");
  window.addEventListener("prynce:play-live-match",event=>{
   const match=event.detail||{};
   loadFeed("live");
