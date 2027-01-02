@@ -174,7 +174,7 @@ test.describe("PRYNCE SPORT homepage", () => {
     await expect(quick.locator(".fan-quick-card")).toHaveCount(4);
   });
 
-  test("homepage live preview stays unloaded until the fan explicitly requests it", async ({ page }) => {
+  test("homepage automatically loads the official SportyTV live player without navigation", async ({ page }) => {
     await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
     await page.route("https://www.youtube-nocookie.com/**", route => route.fulfill({
       status: 200,
@@ -187,16 +187,17 @@ test.describe("PRYNCE SPORT homepage", () => {
     });
     await page.goto("/");
     const frame = page.locator("#home-sportytv-frame");
-    await expect(page.locator("#home-watch-poster")).toBeVisible();
-    await expect(frame).toBeHidden();
-    expect(await frame.getAttribute("src")).toBeNull();
-    expect(videoRequests).toHaveLength(0);
-    await page.getByRole("button", { name: /LOAD SPORTYTV PREVIEW/ }).click();
     await expect(frame).toBeVisible();
-    await expect(frame).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/live_stream.*channel=UCwu87p766uwEyzG1p8dEMlg/);
+    await expect(frame).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/live_stream.*channel=UCwu87p766uwEyzG1p8dEMlg.*autoplay=1.*mute=1/);
     await expect(page.locator("#home-watch-poster")).toBeHidden();
-    await expect(page.locator("#home-tv-note")).toContainText("video playback is not confirmed");
+    await expect(page.locator("#home-watch-state")).toContainText("AUTO-PLAY REQUESTED");
+    await expect.poll(() => videoRequests.length).toBeGreaterThan(0);
+    await page.getByRole("button", { name: /MATCH HIGHLIGHTS/ }).click();
+    await expect(frame).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/tDSPqqH0t04/);
+    await expect(page.locator("#home-watch-now")).toBeVisible();
+    await expect(page).toHaveURL(/\/$/);
   });
+
 
   test("one homepage PLAY tap loads the official SportyTV channel and keeps Watch navigation visible", async ({ page }) => {
     await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
