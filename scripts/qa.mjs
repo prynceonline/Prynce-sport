@@ -170,4 +170,5 @@ assert.ok(home.includes("GTV 24") && home.includes("GTV Life") && home.includes(
 assert.ok(appJs.includes('className = "home-match-play"') && appJs.includes('prynce:play-live-match'), "live match cards must offer a one-tap action into the homepage player without internal navigation");
 assert.ok(home.includes('window.addEventListener("prynce:play-live-match"') && home.includes('loadFeed("live")'), "live match handoff must load the official sports feed in the existing homepage player");
 assert.ok(styles.includes(".home-match-play{") && styles.includes(".home-match-play:focus-visible"), "one-tap live match player controls must be styled and keyboard accessible");
-console.log("PRYNCE SPORT QA PASS — 126 assertions");
+assert.ok(!home.includes("\\n      else") && !home.includes("\\n   else"), "homepage inline player script must not contain escaped line-break tokens");
+console.log("PRYNCE SPORT QA PASS — 127 assertions");
