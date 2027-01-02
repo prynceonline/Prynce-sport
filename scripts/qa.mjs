@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { Script } from "node:vm";
 
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 const [home, styles, player, playerCss, playerJs, appJs, credits, liveHtml, liveJs, liveCss] = await Promise.all([
@@ -121,9 +122,12 @@ assert.equal((player.match(/<a href="https:\/\//g)||[]).length>0,true,"big-scree
 assert.ok(player.includes("eurovisionsport.com/en") && player.includes("1highlight.com") && player.includes("Boxing & combat"),"big-screen rail must include free replay, live sports and boxing destinations");
 assert.ok(player.includes("./index.html#match-recaps") && appJs.includes("1highlight.com") && appJs.includes("Browse free official videos"),"player and automatic recap cards must expose free watch-again destinations");
 
+const inlineHomepageScripts = [...home.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
+assert.equal(inlineHomepageScripts.length, 1, "homepage must have one controlled inline feed script");
+assert.doesNotThrow(() => new Script(inlineHomepageScripts[0][1]), "homepage feed script must parse as valid JavaScript");
 assert.ok(home.includes('id="home-watch-poster"') && home.includes('id="load-home-sportytv"'), "homepage must show a clear, real-photo poster before loading a live preview");
 assert.ok(/<iframe id="home-sportytv-frame"[^>]*\shidden(?:\s|>)/.test(home) && !/<iframe id="home-sportytv-frame"[^>]*\ssrc=/.test(home), "homepage must not request a broadcaster video or consume data before fan action");
 assert.ok(home.includes("loadButton?.addEventListener") && home.includes("frame.hidden=false") && home.includes("poster.hidden=true"), "official preview must load only after an explicit fan action");
 assert.ok(home.includes("video playback is not confirmed") && home.includes("PREVIEW UNAVAILABLE"), "homepage must not confuse an iframe page load with confirmed video playback");
 assert.ok(styles.includes(".home-watch-poster") && styles.includes(".home-watch-poster-copy>button:focus-visible") && styles.includes("@media(max-width:640px){.home-watch-poster-copy"), "live preview poster must be responsive and keyboard accessible");
-console.log("PRYNCE SPORT QA PASS — 93 assertions");
+console.log("PRYNCE SPORT QA PASS — 95 assertions");
