@@ -143,6 +143,7 @@ test.describe("PRYNCE SPORT homepage", () => {
   });
 
   test("one homepage PLAY tap loads the official SportyTV channel and keeps Watch navigation visible", async ({ page }) => {
+    await page.addStyleTag({ content: "#video-placeholder[hidden]{display:none!important}" });
     await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
     await page.route("https://www.youtube.com/**", route => route.fulfill({
       status: 200,
@@ -161,6 +162,7 @@ test.describe("PRYNCE SPORT homepage", () => {
   });
 
   test("shows a rich fixture spotlight with verified teams, crests, competition and kickoff", async ({ page }) => {
+    await page.route("https://assets.example.test/**", route => route.fulfill({ status: 200, contentType: "image/svg+xml", body: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"42\" height=\"42\"><circle cx=\"21\" cy=\"21\" r=\"20\" fill=\"#7040b5\"/></svg>" }));
     await page.route("https://api.openligadb.de/**", async route => {
       const url = new URL(route.request().url());
       if (url.pathname.includes("getavailableleagues")) {
