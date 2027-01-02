@@ -95,7 +95,15 @@ function renderHomeMatchPreview(matches) {
     else if (match.kickoff_at && !Number.isNaN(new Date(match.kickoff_at).getTime())) {
       time.textContent = new Date(match.kickoff_at).toLocaleString(undefined, { weekday:"short", day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" });
     } else time.textContent = "Kick-off time not supplied";
-    card.append(competition, status, matchup, time);
+    if (match.status === "Live") {
+      const play = document.createElement("button");
+      play.type = "button";
+      play.className = "home-match-play";
+      play.textContent = "WATCH IN HOME PLAYER ▶";
+      play.setAttribute("aria-label", "Load official live sports channel for " + match.home + " versus " + match.away);
+      play.addEventListener("click", () => window.dispatchEvent(new CustomEvent("prynce:play-live-match", { detail: { home: match.home, away: match.away, competition: match.competition } })));
+      card.append(competition, status, matchup, time, play);
+    } else card.append(competition, status, matchup, time);
     root.append(card);
   });
 }
