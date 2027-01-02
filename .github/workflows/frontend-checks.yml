@@ -47,8 +47,9 @@ jobs:
           test -s frontend/manifest.json
           test -s frontend/service-worker.js
           grep -q 'manifest.json' frontend/index.html
-          grep -q 'alt="Accra Sports Stadium in Ghana"' frontend/index.html
-          grep -q 'artwork-credits.html' frontend/index.html
+          grep -q 'id="home-watch-poster"' frontend/index.html
+          grep -q 'id="home-sportytv-frame"' frontend/index.html
+          grep -q 'SPORTYTV LIVE · AUTO-PLAY REQUESTED' frontend/index.html
           grep -q 'static.wixstatic.com/media' frontend/index.html
           grep -q 'static.wixstatic.com/media' frontend/live.html
           grep -q 'shaka-player@5.4.0/dist/shaka-player.ui.js' frontend/player.html
