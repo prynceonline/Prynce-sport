@@ -38,7 +38,7 @@
         <button type="button" class="home-tv-tab is-active" data-home-mode="live" aria-pressed="true"><b>▶ SPORTYTV LIVE</b><small>Play the official live feed here</small></button>
         <button type="button" class="home-tv-tab" data-home-mode="highlights" aria-pressed="false"><b>↺ LATEST VIDEOS &amp; HIGHLIGHTS</b><small>Play the official SportyTV uploads playlist here</small></button>
         <button type="button" class="home-tv-tab" data-home-mode="maxtv" aria-pressed="false"><b>● MAX TV GHANA LIVE</b><small>Official live channel · same player</small></button>
-        <button type="button" class="home-tv-tab" data-home-mode="maxsports" aria-pressed="false"><b>▶ MAX SPORTS HIGHLIGHTS</b><small>Official Max Sports playlist · same player</small></button>
+        <button type="button" class="home-tv-tab" data-home-mode="maxsports" aria-pressed="false"><b>▶ MAX SPORTS HIGHLIGHTS</b><small>Official Max TV match highlight · same player</small></button>
         <a class="home-tv-open" href="https://www.youtube.com/channel/UCwu87p766uwEyzG1p8dEMlg/live" target="_blank" rel="noopener noreferrer">OPEN SPORTYTV LIVE ↗</a>
       </div>
       <div class="home-watch-actions">
@@ -354,7 +354,7 @@
    if(button){button.textContent="RETRY MAX TV LIVE ▶";button.onclick=()=>loadFeed("maxtv");}
   }else if(currentMode==="maxsports"){
    if(label)label.textContent="MAX TV GHANA · MAX SPORTS";
-   if(heading)heading.textContent="Official Max Sports highlights are temporarily unavailable.";
+   if(heading)heading.textContent="The official Max TV match highlight is temporarily unavailable.";
    if(button){button.textContent="RETRY MAX SPORTS ▶";button.onclick=()=>loadFeed("maxsports");}
   }else{
    if(label)label.textContent="OFFICIAL SPORTYTV CHANNEL";
@@ -427,7 +427,7 @@
    if(currentMode==="live")fallbackToHighlights("The embedded player could not initialise.");
    else if(currentMode==="highlights")showPoster("The embedded player could not initialise. Open the official SportyTV video library below.");
    else if(currentMode==="maxtv")fallbackToMaxSports("The embedded Max TV player could not initialise. ");
-   else if(currentMode==="maxsports")showPoster("The Max TV sports playlist could not initialise. Open the official Max TV sports video library below.");
+   else if(currentMode==="maxsports")showPoster("The Max TV match highlight could not initialise. Open the official Max TV sports video library below.");
   }
  }
  window.onYouTubeIframeAPIReady=attachYoutubePlayer;
@@ -440,7 +440,7 @@
   if(currentMode==="live")fallbackToHighlights("The official SportyTV live page could not load.");
   else if(currentMode==="highlights")showPoster("The official highlights player could not load. Open SportyTV’s official video library below.");
   else if(currentMode==="maxtv")fallbackToMaxSports("The embedded Max TV live preview could not load. ");
-  else showPoster("The Max TV sports playlist could not load. Open the official Max TV sports video library below.");
+  else showPoster("The Max TV match highlight could not load. Open the official Max TV sports video library below.");
  });
  if(frame.src.includes("youtube-nocookie.com"))startYoutubeApi();
 })();
