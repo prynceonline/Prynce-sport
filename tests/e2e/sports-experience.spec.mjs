@@ -21,7 +21,8 @@ async function mockFeeds(page, includeLive = false) {
         { leagueShortcut: "ucl", leagueName: "UEFA Champions League", leagueSeason: 2026, sport: { sportId: 1 } }
       ] });
     }
-    return route.fulfill({ json: includeLive && url.pathname.includes("/pl/") ? [LIVE] : [] });
+    const UPCOMING = { ...LIVE, matchID: 702, matchDateTimeUTC: new Date(Date.now() + 60 * 60 * 1000).toISOString(), matchIsRunning: false, matchResults: [] };
+    return route.fulfill({ json: includeLive && url.pathname.includes("/pl/") ? [LIVE, UPCOMING] : [] });
   });
   await page.route("https://www.youtube-nocookie.com/**", route => route.fulfill({
     status: 200, contentType: "text/html", body: "<!doctype html><title>Official live player test</title>"
@@ -36,7 +37,10 @@ test.describe("PRYNCE SPORT one-screen live experience", () => {
     await expect(page.locator("#home-match-cards")).toBeVisible();
     await expect(page.locator(".home-tv-switch")).toBeVisible();
     await expect(page.locator(".fan-access-dock")).toHaveCount(0);
-    await expect(page.locator(".home-premium-sports")).toHaveCount(0);
+    await expect(page.locator(".home-premium-sports")).toHaveCount(1);
+    const liveBeforePremium = await page.locator(".home-live-matches").evaluate((node) =>
+      Boolean(node.compareDocumentPosition(document.querySelector(".home-premium-sports")) & Node.DOCUMENT_POSITION_FOLLOWING));
+    expect(liveBeforePremium).toBe(true);
     await expect(page.locator(".home-watch-actions")).toHaveCount(0);
     await expect(page.locator("main > section")).toHaveCount(1);
   });
@@ -54,6 +58,7 @@ test.describe("PRYNCE SPORT one-screen live experience", () => {
     await expect(card).toContainText("Accra United");
     await expect(card).toContainText("Kumasi Stars");
     await expect(card.locator("img.home-team-art")).toHaveCount(2);
+    await expect(page.locator("#home-match-status")).toHaveText("1 LIVE NOW");
     await expect(card.getByRole("button", { name: /OPEN LIVE TV PLAYER/ })).toBeVisible();
   });
 
@@ -63,7 +68,7 @@ test.describe("PRYNCE SPORT one-screen live experience", () => {
     const frame = page.locator("#home-sportytv-frame");
     const homeUrl = page.url();
     await page.getByRole("button", { name: /MAX TV GHANA LIVE/ }).click();
-    await expect(frame).toHaveAttribute("src", "https://max.com.gh/tv/");
+    await expect(frame).toHaveAttribute("src", /embed\/live_stream\?channel=UCj46FV4TFrJncXCshjBbg3w/);
     await expect(page).toHaveURL(homeUrl);
     await page.getByRole("button", { name: /TV3 GHANA LIVE/ }).click();
     await expect(frame).toHaveAttribute("src", "https://3news.com/live/tv3");
