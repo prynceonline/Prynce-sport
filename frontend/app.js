@@ -240,7 +240,7 @@ function renderMatchRecaps(matches) {
   const summary = document.getElementById("recap-summary");
   if (!grid || !summary) return;
   const finished = matches
-    .filter((match) => match.status === "Finished" && match.kickoff_at && Number.isFinite(new Date(match.kickoff_at).getTime()))
+    .filter((match) => match.status === "Finished" && match.kickoff_at && Number.isFinite(new Date(match.kickoff_at).getTime()) && new Date(match.kickoff_at).getTime() <= Date.now() && new Date(match.kickoff_at).getTime() >= Date.now() - 30 * 24 * 60 * 60 * 1000)
     .sort((a, b) => new Date(b.kickoff_at).getTime() - new Date(a.kickoff_at).getTime())
     .slice(0, 8);
   grid.replaceChildren();
