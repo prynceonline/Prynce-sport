@@ -21,7 +21,7 @@ const uniqueIds = (html) => {
 
 assert.equal(count(home, /class="sport-launch-card"/g), 4, "homepage must have four photographic sport cards");
 assert.equal(count(home, /class="sport-launch-image"/g), 4, "all sport cards must contain real image markup");
-assert.ok(home.includes("thumb.wikimedia.org/"), "homepage artwork must use direct optimised Wikimedia thumbnails");
+assert.ok(home.includes("upload.wikimedia.org/") && !home.includes("thumb.wikimedia.org/"), "homepage sport photography must use the working Wikimedia upload host, not the broken thumb host");
 assert.ok(home.includes("All_Blacks_vs_Argentina_-_10_August_2024.jpg"), "more-sports card must use real rugby match photography");
 assert.ok(!home.includes("Special:FilePath"), "homepage must not rely on redirect-style Commons file paths");
 assert.ok(home.includes("app.js?v=20270102-pss-easy-access"), "homepage must cache-bust the matchday control room renderer");
@@ -92,4 +92,9 @@ assert.ok(liveHtml.includes("styles.css?v=20270102-psl-phase3-one-tap"), "live p
 assert.ok(liveHtml.includes('id="watch-title"') && liveHtml.includes('id="sportytv-frame"'), "one-tap route must target the real live player and official iframe");
 assert.ok(player.includes('aria-label="PLAY SPORTYTV LIVE · OFFICIAL CHANNEL"') && player.includes("<small>Free · selected live events · tap to play</small>") && player.includes(">PLAY ▶</span>"), "big-screen SportyTV card must show an unmistakable PLAY action");
 assert.ok(playerCss.includes('.channel-choice[data-channel="sportytv"] .channel-card-arrow') && playerCss.includes("background:#fff;color:#241333"), "SportyTV PLAY action must remain visually distinct on the big-screen card");
-console.log("PRYNCE SPORT QA PASS — 62 assertions");
+assert.ok(home.indexOf('<section class="fixture-spotlight"') < home.indexOf('<section class="fan-quickstart"'), "featured match card must appear immediately after the hero, above quick-start cards");
+assert.ok(home.includes('<meta name="theme-color" content="#ffffff">'), "homepage browser chrome must use the premium light theme");
+assert.ok(styles.includes("color-scheme:light") && styles.includes("body.sports-home{background:#f5f5f7;color:#17171d}"), "homepage must use the light premium palette");
+assert.ok(styles.includes(".fixture-spotlight{min-height:410px") && styles.includes(".fixture-team-crest{background:#fff"), "featured match card must use the clean light match presentation");
+assert.ok(styles.includes(".sports-home .topbar{position:sticky") && styles.includes("background:rgba(255,255,255,.94)"), "homepage header must use premium sticky light navigation");
+console.log("PRYNCE SPORT QA PASS — 67 assertions");
