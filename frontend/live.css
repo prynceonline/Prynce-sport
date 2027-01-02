@@ -21,3 +21,7 @@
 .live-footer a{color:#d5b8ff;text-decoration:none;font-weight:800}
 @media(max-width:760px){.arena-art{height:190px}.arena-art img{min-height:190px}}
 @media(max-width:520px){.arena-art{height:170px}.arena-art img{min-height:170px}.channel-photo{height:170px}}
+
+
+/* Ensure the native hidden state wins over the live-player placeholder layout. */
+#video-placeholder[hidden]{display:none!important}

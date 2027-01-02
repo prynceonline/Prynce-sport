@@ -72,6 +72,46 @@ test.describe("PRYNCE SPORT homepage", () => {
     await expect(page.locator(".match-watch-link")).toHaveCount(2);
   });
 
+  test("automatically adds completed matches to the recap shelf and links to match-specific official searches", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", async route => {
+      const url = new URL(route.request().url());
+      if (url.pathname.includes("getavailableleagues")) {
+        return route.fulfill({ json: [{ leagueShortcut: "bl1", leagueName: "Bundesliga", leagueSeason: new Date().getMonth() < 6 ? new Date().getFullYear()-1 : new Date().getFullYear(), sport: { sportId: 1 } }] });
+      }
+      return route.fulfill({ json: fixturePayload() });
+    });
+    await page.goto("/");
+    const shelf = page.locator("#match-recaps");
+    await expect(shelf).toBeVisible();
+    await expect(shelf.locator(".recap-card")).toHaveCount(1);
+    await expect(shelf).toContainText("Cape Coast FC");
+    await expect(shelf).toContainText("Tamale City");
+    await expect(shelf.locator(".recap-matchup strong")).toHaveText("2 – 1");
+    await expect(shelf.getByRole("link", { name: /Find official highlights or replay for Cape Coast FC versus Tamale City/ })).toHaveAttribute("href", /youtube.com\/results\?search_query=.*Cape/);
+    await expect(shelf.locator(".recap-status")).toHaveText("FULL TIME");
+    await page.getByRole("button", { name: "Full time" }).click();
+    await expect(page.locator(".match-card")).toContainText("Find official highlights");
+  });
+
+  test("recap shelf retains recent completed matches but excludes matches older than 30 days", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", async route => {
+      const url = new URL(route.request().url());
+      if (url.pathname.includes("getavailableleagues")) {
+        return route.fulfill({ json: [{ leagueShortcut: "bl1", leagueName: "Bundesliga", leagueSeason: new Date().getMonth() < 6 ? new Date().getFullYear()-1 : new Date().getFullYear(), sport: { sportId: 1 } }] });
+      }
+      const now = Date.now();
+      return route.fulfill({ json: [
+        { matchID: 9101, matchDateTimeUTC: new Date(now - 20*86400000).toISOString(), matchIsFinished: true, leagueShortcut:"bl1", leagueName:"Bundesliga", team1:{teamName:"Recent United"}, team2:{teamName:"Recent City"}, matchResults:[{resultOrderID:1,pointsTeam1:1,pointsTeam2:0}] },
+        { matchID: 9102, matchDateTimeUTC: new Date(now - 35*86400000).toISOString(), matchIsFinished: true, leagueShortcut:"bl1", leagueName:"Bundesliga", team1:{teamName:"Archive Town"}, team2:{teamName:"Archive Rovers"}, matchResults:[{resultOrderID:1,pointsTeam1:3,pointsTeam2:2}] }
+      ]});
+    });
+    await page.goto("/");
+    const shelf = page.locator("#match-recaps");
+    await expect(shelf.locator(".recap-card")).toHaveCount(1);
+    await expect(shelf).toContainText("Recent United");
+    await expect(shelf).not.toContainText("Archive Town");
+  });
+
   test("refresh clears fixture cache and requests the source again", async ({ page }) => {
     let fixtureRequests = 0;
     await page.route("https://api.openligadb.de/**", async route => {
@@ -121,6 +161,7 @@ test.describe("PRYNCE SPORT homepage", () => {
   });
 
   test("shows a rich fixture spotlight with verified teams, crests, competition and kickoff", async ({ page }) => {
+    await page.route("https://assets.example.test/**", route => route.fulfill({ status: 200, contentType: "image/svg+xml", body: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"42\" height=\"42\"><circle cx=\"21\" cy=\"21\" r=\"20\" fill=\"#7040b5\"/></svg>" }));
     await page.route("https://api.openligadb.de/**", async route => {
       const url = new URL(route.request().url());
       if (url.pathname.includes("getavailableleagues")) {

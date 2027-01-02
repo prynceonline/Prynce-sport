@@ -7,7 +7,7 @@
   <meta name="description" content="PRYNCE SPORT — Ghana-first live sports TV, match centre and official broadcaster directory.">
   <title>PRYNCE SPORT — The Matchday Destination</title>
   <link rel="preconnect" href="https://static.wixstatic.com">
-  <link rel="stylesheet" href="./styles.css?v=20270102-psl-phase4-premium-light">
+  <link rel="stylesheet" href="./styles.css?v=20270102-psl-phase5-match-recaps">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 </head>
@@ -170,6 +170,18 @@
       <div class="empty-state"><div class="empty-icon">◷</div><h3>Match data is connecting</h3><p>Competition choices are discovered from the OpenLigaDB public directory. Coverage depends on leagues maintained by that community source. No invented matches or scores are displayed.</p></div>
     </section>
 
+    <section class="recap-library" id="match-recaps" aria-labelledby="match-recaps-title">
+      <div class="recap-library-heading">
+        <div><p class="eyebrow">AFTER THE FINAL WHISTLE</p><h2 id="match-recaps-title">Missed the match? <em>Catch the moments.</em></h2><p>Completed matches appear here automatically when results arrive. Find published highlights or full-match replays from official clubs, leagues and broadcasters.</p></div>
+        <a class="section-link" href="#matches">Back to fixtures ↑</a>
+      </div>
+      <div class="recap-summary" id="recap-summary" aria-live="polite">Loading completed matches…</div>
+      <div class="recap-grid" id="recap-grid">
+        <div class="recap-empty"><span aria-hidden="true">▶</span><b>Your match recaps will appear here</b><p>Choose a competition above. Completed results are added automatically as the match data updates.</p></div>
+      </div>
+      <p class="recap-rights-note">PRYNCE SPORT discovers recap searches; it does not host or re-upload match footage. Video availability, full-match access and territory restrictions are controlled by the original rights-holder. Check the publisher before watching.</p>
+    </section>
+
 
     <section class="global-sport-rail" id="global-sport-rail" aria-labelledby="global-sport-title">
       <div class="global-sport-heading"><div><p class="eyebrow">THE WORLD OF SPORT · CURATED DESTINATIONS</p><h2 id="global-sport-title">Your next big game<br><em>starts here.</em></h2><p>Explore established competitions and their official homes. Fixture availability and broadcast rights are checked at the destination.</p></div><a class="section-link" href="./live.html">Explore official live TV ↗</a></div>
@@ -200,7 +212,7 @@
 
   <footer class="sports-footer"><a class="brand" href="./"><span class="brand-mark">P</span><span>PRYNCE <b>SPORT</b></span></a><span>Ghana first · Global sports · Built for fans</span><span>© <span id="year"></span> PRYNCE SPORT</span><span id="install-status">Connected to the world.</span></footer>
   <script src="./config.js"></script>
-  <script src="./app.js?v=20270102-pss-easy-access"></script>
+  <script src="./app.js?v=20270102-psl-phase5-match-recaps"></script>
   <script src="./pwa.js"></script>
 </body>
 </html>

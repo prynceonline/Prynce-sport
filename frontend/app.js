@@ -54,6 +54,7 @@ function latestScore(match) {
 function normaliseMatch(match, league) {
   const score = latestScore(match);
   return {
+    matchId: match.matchID || match.matchId || null,
     home: match.team1?.teamName || match.home || "Home team",
     away: match.team2?.teamName || match.away || "Away team",
     homeLogo: match.team1?.teamIconUrl || match.team1?.teamLogoUrl || match.homeLogo || match.home_logo || "",
@@ -121,6 +122,7 @@ function renderMatches(matches, providerName) {
   matchArea.replaceChildren();
   updateMatchSummary(matches);
   renderFixtureSpotlight(matches);
+  renderMatchRecaps(loadedMatches);
   if (!matches.length) {
     showMessage("No fixtures in this date window", "The selected competition has no returned fixtures in the next or previous seven days. Choose another competition or date window.", providerName);
     return;
@@ -210,6 +212,16 @@ function renderMatches(matches, providerName) {
     watchLink.textContent = "Official watch options ↗";
     watchLink.setAttribute("aria-label", "Find official watch options for " + match.home + " versus " + match.away);
     footer.append(date, resultState, watchLink);
+    if (match.status === "Finished") {
+      const recapLink = document.createElement("a");
+      recapLink.className = "match-recap-link";
+      recapLink.href = buildOfficialRecapSearch(match);
+      recapLink.target = "_blank";
+      recapLink.rel = "noopener noreferrer";
+      recapLink.textContent = "Find official highlights ↗";
+      recapLink.setAttribute("aria-label", "Search official highlights for " + match.home + " versus " + match.away);
+      footer.append(recapLink);
+    }
 
     card.append(header, matchup, footer);
     list.append(card);
@@ -218,12 +230,57 @@ function renderMatches(matches, providerName) {
   setStatus(visibleMatches.length + " of " + matches.length + " matches · " + providerName);
 }
 
+function buildOfficialRecapSearch(match) {
+  const query = [match.home, match.away, match.competition, "official highlights full match replay"].filter(Boolean).join(" ");
+  return "https://www.youtube.com/results?search_query=" + encodeURIComponent(query);
+}
+
+function renderMatchRecaps(matches) {
+  const grid = document.getElementById("recap-grid");
+  const summary = document.getElementById("recap-summary");
+  if (!grid || !summary) return;
+  const finished = matches
+    .filter((match) => match.status === "Finished" && match.kickoff_at && Number.isFinite(new Date(match.kickoff_at).getTime()) && new Date(match.kickoff_at).getTime() <= Date.now() && new Date(match.kickoff_at).getTime() >= Date.now() - 30 * 24 * 60 * 60 * 1000)
+    .sort((a, b) => new Date(b.kickoff_at).getTime() - new Date(a.kickoff_at).getTime())
+    .slice(0, 8);
+  grid.replaceChildren();
+  summary.textContent = finished.length
+    ? finished.length + " completed " + (finished.length === 1 ? "match" : "matches") + " · newest first"
+    : "No completed matches returned yet for this competition.";
+  if (!finished.length) {
+    const empty = document.createElement("div");
+    empty.className = "recap-empty";
+    const icon = document.createElement("span"); icon.setAttribute("aria-hidden", "true"); icon.textContent = "▶";
+    const title = document.createElement("b"); title.textContent = "Your match recaps will appear here";
+    const note = document.createElement("p"); note.textContent = "Completed results are added automatically when the selected competition feed marks a match as finished.";
+    empty.append(icon, title, note); grid.append(empty); return;
+  }
+  finished.forEach((match) => {
+    const card = document.createElement("article");
+    card.className = "recap-card";
+    const top = document.createElement("div"); top.className = "recap-card-top";
+    const competition = document.createElement("span"); competition.className = "recap-competition"; competition.textContent = match.competition || "Football";
+    const status = document.createElement("span"); status.className = "recap-status"; status.textContent = "FULL TIME";
+    top.append(competition, status);
+    const matchup = document.createElement("div"); matchup.className = "recap-matchup";
+    const home = document.createElement("b"); home.textContent = match.home;
+    const score = document.createElement("strong"); score.textContent = match.home_score == null || match.away_score == null ? "FT" : match.home_score + " – " + match.away_score;
+    const away = document.createElement("b"); away.textContent = match.away;
+    matchup.append(home, score, away);
+    const date = document.createElement("time"); date.className = "recap-date";
+    const kickoff = new Date(match.kickoff_at); date.dateTime = kickoff.toISOString(); date.textContent = kickoff.toLocaleDateString(undefined, { day:"numeric", month:"short", year:"numeric" });
+    const action = document.createElement("a"); action.className = "recap-watch"; action.href = buildOfficialRecapSearch(match); action.target = "_blank"; action.rel = "noopener noreferrer"; action.textContent = "Find official recap ▶";
+    action.setAttribute("aria-label", "Find official highlights or replay for " + match.home + " versus " + match.away);
+    card.append(top, matchup, date, action); grid.append(card);
+  });
+}
+
 function filterMatches(matches) {
   const selectedSport = sportFilter.value;
   const selectedRegion = regionFilter.value;
   const selectedCompetition = competitionFilter.value;
   const now = Date.now();
-  const from = now - 7 * 24 * 60 * 60 * 1000;
+  const from = now - 30 * 24 * 60 * 60 * 1000;
   const to = now + 7 * 24 * 60 * 60 * 1000;
   return matches.filter((match) => {
     const date = match.kickoff_at ? new Date(match.kickoff_at).getTime() : NaN;

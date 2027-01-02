@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
-const [home, styles, player, playerCss, playerJs, appJs, credits, liveHtml, liveJs] = await Promise.all([
+const [home, styles, player, playerCss, playerJs, appJs, credits, liveHtml, liveJs, liveCss] = await Promise.all([
   read("frontend/index.html"),
   read("frontend/styles.css"),
   read("frontend/player.html"),
@@ -11,7 +11,8 @@ const [home, styles, player, playerCss, playerJs, appJs, credits, liveHtml, live
   read("frontend/app.js"),
   read("frontend/artwork-credits.html"),
   read("frontend/live.html"),
-  read("frontend/live.js")
+  read("frontend/live.js"),
+  read("frontend/live.css")
 ]);
 const count = (source, pattern) => (source.match(pattern) || []).length;
 const uniqueIds = (html) => {
@@ -97,4 +98,13 @@ assert.ok(home.includes('<meta name="theme-color" content="#ffffff">'), "homepag
 assert.ok(styles.includes("body.sports-home{color-scheme:light;background:#f5f5f7;color:#17171d}"), "homepage must use the light premium palette");
 assert.ok(styles.includes(".fixture-spotlight{min-height:410px") && styles.includes(".fixture-team-crest{background:#fff"), "featured match card must use the clean light match presentation");
 assert.ok(styles.includes(".sports-home .topbar{position:sticky") && styles.includes("background:rgba(255,255,255,.94)"), "homepage header must use premium sticky light navigation");
-console.log("PRYNCE SPORT QA PASS — 67 assertions");
+assert.ok(home.includes('id="match-recaps"') && home.includes('id="recap-grid"') && home.includes("AFTER THE FINAL WHISTLE"), "homepage must include the automatic completed-match recap shelf");
+assert.ok(home.includes("Official clubs, leagues and broadcasters") && home.includes("Check the publisher before watching"), "recap shelf must explain official source discovery and rights limits");
+assert.ok(appJs.includes("function renderMatchRecaps") && appJs.includes("function buildOfficialRecapSearch") && appJs.includes('status === "Finished"'), "completed match cards must automatically populate recap discovery from finished results");
+assert.ok(appJs.includes("youtube.com/results?search_query=") && appJs.includes("official highlights full match replay"), "recap action must search for match-specific official highlights and replay results");
+assert.ok(appJs.includes("now - 30 * 24 * 60 * 60 * 1000") && appJs.includes(".slice(0, 8)"), "match centre must retain a 30-day recap window and show the eight newest completed matches");
+assert.ok(appJs.includes('className = "match-recap-link"') && appJs.includes("Find official highlights"), "full-time match cards must also expose official recap discovery");
+assert.ok(styles.includes(".recap-library{") && styles.includes(".recap-card{") && styles.includes("@media(max-width:560px){.recap-library"), "recap cards must use the premium responsive light design");
+assert.ok(liveHtml.includes("live.css?v=20270102-psl-phase5-hidden-state"), "live page must request the hidden-state fix without stale CSS");
+assert.ok(liveCss.includes("#video-placeholder[hidden]{display:none!important}"), "live player placeholder must respect the native hidden state after video launch");
+console.log("PRYNCE SPORT QA PASS — 75 assertions");

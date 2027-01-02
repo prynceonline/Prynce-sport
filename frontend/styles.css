@@ -436,3 +436,33 @@ body.sports-home{color-scheme:light;background:#f5f5f7;color:#17171d}
 .match-view-switch button{border-color:#e1d9e9;background:#f7f3fa;color:#4f3c62}
 .match-view-switch button[aria-pressed="true"]{background:#7040b5;color:#fff;border-color:#7040b5}
 .broadcast-footnote{border-left-color:#7040b5;background:#f2eef7;color:#666171}
+
+
+/* PSL Phase 5 — automatic completed-match recap shelf. */
+.recap-library{padding:58px clamp(16px,5vw,76px) 64px;background:#f5f5f7;color:#17171d}
+.recap-library-heading{max-width:1220px;margin:0 auto 22px;display:flex;align-items:end;justify-content:space-between;gap:20px}
+.recap-library-heading .eyebrow{color:#7040b5;font-size:.72rem;font-weight:900;letter-spacing:.14em}
+.recap-library-heading h2{margin:0;font-size:clamp(1.8rem,4vw,3.2rem);line-height:1.05;letter-spacing:-.055em}
+.recap-library-heading h2 em{font-style:normal;color:#7040b5}
+.recap-library-heading p:not(.eyebrow){max-width:700px;color:#696775;line-height:1.65}
+.recap-summary{max-width:1220px;margin:0 auto 14px;color:#7040b5;font-size:.78rem;font-weight:850;letter-spacing:.04em}
+.recap-grid{max-width:1220px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.recap-card{min-width:0;display:flex;flex-direction:column;gap:15px;padding:17px;border:1px solid #e6e1eb;border-radius:17px;background:#fff;box-shadow:0 10px 28px #21132f0b}
+.recap-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.recap-competition{min-width:0;color:#7040b5;font-size:.7rem;font-weight:850}
+.recap-status{flex:0 0 auto;padding:5px 8px;border-radius:999px;background:#f2edf8;color:#7040b5;font-size:.6rem;font-weight:900;letter-spacing:.08em}
+.recap-matchup{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;min-height:66px}
+.recap-matchup b{font-size:.9rem;line-height:1.3;overflow-wrap:anywhere}
+.recap-matchup b:last-child{text-align:right}
+.recap-matchup strong{padding:9px 10px;border-radius:10px;background:#f5f2f8;color:#20172b;font-size:1rem;white-space:nowrap}
+.recap-date{color:#77717f;font-size:.76rem}
+.recap-watch{display:flex;align-items:center;justify-content:center;min-height:45px;margin-top:auto;padding:9px 12px;border-radius:11px;background:#7040b5;color:#fff;text-decoration:none;font-size:.76rem;font-weight:900}
+.recap-watch:focus-visible,.match-recap-link:focus-visible{outline:3px solid #b85caa;outline-offset:3px}
+.recap-empty{grid-column:1/-1;display:grid;justify-items:start;gap:9px;padding:25px;border:1px dashed #d6c9e4;border-radius:16px;background:#fff}
+.recap-empty>span{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#f0e8fa;color:#7040b5;font-weight:900}
+.recap-empty p{margin:0;color:#696775}
+.recap-rights-note{max-width:1220px;margin:16px auto 0;color:#77717f;font-size:.75rem;line-height:1.6}
+.match-recap-link{color:#7040b5;font-weight:850;text-decoration:none}
+.match-recap-link:hover{text-decoration:underline}
+@media(max-width:900px){.recap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.recap-library{padding:40px 14px 46px}.recap-library-heading{align-items:start;flex-direction:column;gap:8px}.recap-grid{grid-template-columns:1fr;gap:10px}.recap-card{padding:15px}.recap-matchup{min-height:54px}}
