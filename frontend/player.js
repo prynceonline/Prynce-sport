@@ -15,21 +15,61 @@ fullscreenButton?.addEventListener("click",enterCinemaMode);
 document.addEventListener("fullscreenchange",()=>{if(fullscreenButton)fullscreenButton.textContent=document.fullscreenElement?"⛶ Exit full screen":"⛶ Full screen";});
 function isHttpUrl(value){try{const parsed=new URL(value);return parsed.protocol==="https:"||parsed.protocol==="http:";}catch(_){return false;}}
 async function startPlayer(){if(!window.shaka||!shaka.Player.isBrowserSupported()){setStatus("This browser does not support this player. Try an updated Chrome browser.");return false;}shaka.polyfill.installAll();player=new shaka.Player();await player.attach(video);const ui=new shaka.ui.Overlay(player,container,video);ui.configure({controlPanelElements:["play_pause","time_and_duration","spacer","mute","volume","fullscreen","overflow_menu"],overflowMenuButtons:["quality","captions","playback_rate"],seekBarColors:{base:"rgba(255,255,255,.28)",played:"#a879ff",buffered:"#d9c9f5"}});player.addEventListener("error",(event)=>{const detail=event.detail||{};setStatus("Playback error "+(detail.code||"")+". Check broadcaster URL, browser support, CORS and authorisation.");});return true;}
-async function loadStream(value){const source=value.trim();if(!isHttpUrl(source)){setStatus("Enter a valid HTTP or HTTPS stream URL.");return;}if(!player&&!(await startPlayer()))return;setStatus("Connecting to the authorised broadcaster feed…");placeholder.hidden=true;try{await player.load(source);setStatus("STREAM LOADED · press play if autoplay is blocked. Playback is not marked live until the video actually plays.");const playPromise=video.play();if(playPromise&&typeof playPromise.catch==="function")await playPromise.catch(()=>setStatus("STREAM READY · tap play in the video controls; browser autoplay policy blocked automatic playback."));}catch(error){placeholder.hidden=false;setStatus("Could not play this stream: "+(error.message||"unsupported format or access denied")+". PRYNCE SPORT will not bypass DRM, subscriptions or regional restrictions.");}}
+function stopHls(){if(window.activeHlsPlayer){window.activeHlsPlayer.destroy();window.activeHlsPlayer=null;}}
+function tryAutoplay(){const playPromise=video.play();if(playPromise&&typeof playPromise.catch==="function")playPromise.catch(()=>setStatus("STREAM READY · tap play in the video controls; browser autoplay policy blocked automatic playback."));}
+function loadWithHls(source){
+  if(!window.Hls||!Hls.isSupported())return false;
+  stopHls();
+  const hls=new Hls({enableWorker:true,lowLatencyMode:true,capLevelToPlayerSize:true,startLevel:-1,maxBufferLength:30,backBufferLength:30});
+  window.activeHlsPlayer=hls;
+  hls.attachMedia(video);
+  hls.on(Hls.Events.MEDIA_ATTACHED,()=>hls.loadSource(source));
+  hls.on(Hls.Events.MANIFEST_PARSED,()=>{setStatus("HLS MATCH READY · adaptive quality enabled; starting playback.");tryAutoplay();});
+  hls.on(Hls.Events.ERROR,(_event,data)=>{if(data.fatal){setStatus("HLS PLAYBACK ERROR · "+data.type+" · "+data.details+". Check stream availability, CORS and broadcaster permission.");stopHls();placeholder.hidden=false;}});
+  return true;
+}
+async function loadStream(value){
+  const source=value.trim();
+  if(!isHttpUrl(source)){setStatus("Enter a valid HTTP or HTTPS stream URL.");return;}
+  if(officialFrame)officialFrame.hidden=true;
+  if(video)video.hidden=false;
+  if(placeholder)placeholder.hidden=false;
+  stopHls();
+  if(player){await player.unload().catch(()=>{});}
+  setStatus("Connecting to the authorised broadcaster feed…");
+  const isHls=/\.m3u8(?:$|[?#])/i.test(source);
+  if(isHls&&loadWithHls(source)){return;}
+  if(isHls&&video.canPlayType("application/vnd.apple.mpegurl")){
+    video.src=source;video.load();
+    video.addEventListener("canplay",()=>{placeholder.hidden=true;setStatus("NATIVE HLS READY · starting playback.");tryAutoplay();},{once:true});
+    video.addEventListener("error",()=>setStatus("NATIVE HLS ERROR · check broadcaster availability and permissions."),{once:true});
+    return;
+  }
+  if(!player&&!(await startPlayer())){setStatus("No compatible playback engine is available for this stream on this browser.");return;}
+  try{
+    await player.load(source);
+    placeholder.hidden=true;
+    setStatus("STREAM LOADED · starting playback. Live status is confirmed only after video begins.");
+    tryAutoplay();
+  }catch(error){
+    placeholder.hidden=false;
+    setStatus("Could not play this stream: "+(error.message||"unsupported format or access denied")+". PRYNCE SPORT will not bypass DRM, subscriptions or regional restrictions.");
+  }
+}
 form?.addEventListener("submit",(event)=>{event.preventDefault();loadStream(urlInput.value);});
-stopButton?.addEventListener("click",async()=>{if(player)await player.unload();placeholder.hidden=false;setStatus("PLAYBACK STOPPED · choose another authorised match feed.");});
+stopButton?.addEventListener("click",async()=>{stopHls();if(player)await player.unload();if(video){video.pause();video.removeAttribute("src");video.load();}placeholder.hidden=false;setStatus("PLAYBACK STOPPED · choose another authorised match feed.");});
 video?.addEventListener("playing",()=>setStatus("PLAYING · video playback confirmed."));
 video?.addEventListener("waiting",()=>setStatus("BUFFERING · waiting for broadcaster video data."));
 video?.addEventListener("pause",()=>{if(!video.ended&&video.currentTime>0)setStatus("PAUSED · press play to continue.");});
 video?.addEventListener("ended",()=>setStatus("PLAYBACK ENDED · return to the match guide for another fixture."));
-window.addEventListener("beforeunload",()=>{if(player)player.destroy();});
+window.addEventListener("beforeunload",()=>{stopHls();if(player)player.destroy();});
 
 const officialFrame=document.getElementById("official-live-frame");
 const channelSubtitle=document.getElementById("channel-subtitle");
 const SPORTY_CHANNEL_ID="UCwu87p766uwEyzG1p8dEMlg";
 const SPORTY_LIVE_EMBED="https://www.youtube-nocookie.com/embed/live_stream?channel="+SPORTY_CHANNEL_ID+"&autoplay=1&mute=1&playsinline=1&rel=0";
 function showOfficialSportyTV(){
-  if(player){player.unload().catch(()=>{});}
+  stopHls();if(player){player.unload().catch(()=>{});}
   if(video)video.hidden=true;
   if(officialFrame){
     officialFrame.hidden=false;
