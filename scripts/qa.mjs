@@ -130,5 +130,9 @@ assert.ok(/<iframe id="home-sportytv-frame"[^>]*src="https:\/\/www\.youtube-noco
 assert.ok(home.includes("SPORTYTV LIVE · AUTO-PLAY REQUESTED"), "homepage must clearly identify the automatic official live-feed request");
 assert.ok(home.includes("loadButton?.addEventListener") && home.includes("frame.hidden=false") && home.includes("poster.hidden=true"), "official preview must load only after an explicit fan action");
 assert.ok(home.includes("video playback is not confirmed") && home.includes("PREVIEW UNAVAILABLE"), "homepage must not confuse an iframe page load with confirmed video playback");
+assert.ok(home.includes('id="home-premium-title"') && home.includes("DStv &amp; SuperSport"), "homepage must expose DStv and SuperSport subscriber sports without navigating to an internal page");
+assert.ok(home.includes('href="https://www.dstv.com/en-gh/watch/stream-with-dstv/"') && home.includes('href="https://play.google.com/store/apps/details?id=com.supersport.android.phone"'), "homepage must link to the official DStv Stream and SuperSport app");
+assert.ok(home.includes("SUPERSPORT KICKOFF · CH 227") && home.includes("SUPERSPORT AFRICA · CH 228"), "homepage must identify Ghana's current official SuperSport Kickoff and Africa channel destinations");
+assert.ok(home.includes("require the relevant active subscription") && home.includes("do not unlock paid channels"), "premium channel access must disclose account and rights restrictions");
 assert.ok(styles.includes(".home-watch-poster") && styles.includes(".home-watch-poster-copy>button:focus-visible") && styles.includes("@media(max-width:640px){.home-watch-poster-copy"), "live preview poster must be responsive and keyboard accessible");
-console.log("PRYNCE SPORT QA PASS — 95 assertions");
+console.log("PRYNCE SPORT QA PASS — 99 assertions");
