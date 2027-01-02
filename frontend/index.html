@@ -7,21 +7,20 @@
   <meta name="description" content="PRYNCE SPORT — Ghana-first live sports TV, match centre and official broadcaster directory.">
   <title>PRYNCE SPORT — The Matchday Destination</title>
   <link rel="preconnect" href="https://static.wixstatic.com">
-  <link rel="stylesheet" href="./styles.css?v=20270102-pss-home-live-match-cards-8">
+  <link rel="stylesheet" href="./styles.css?v=20270102-pss-home-live-match-cards-9">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 </head>
 <body class="sports-home">
   <header class="topbar">
     <a class="brand" href="./" aria-label="PRYNCE SPORT home"><span class="brand-mark">P</span><span>PRYNCE <b>SPORT</b></span></a>
-    <nav aria-label="Main navigation"><a href="./live.html">LIVE TV</a><a href="#watch">Watch</a><a href="#matches">Scores & fixtures</a><a href="./player.html">Player</a><a href="#competitions">Competitions</a></nav>
     <button class="install-app" id="install-app" type="button" hidden>Install app</button>
-    <a class="header-watch-link" href="./player.html">WATCH THE BIG SCREEN ↗</a><span class="region">GHANA · GLOBAL</span>
+    <span class="region">LIVE SPORTS · GHANA</span>
   </header>
 
   <main>
     <section class="home-watch-now" id="home-watch-now" aria-labelledby="home-watch-title">
-      <div class="home-watch-head"><div><p class="eyebrow"><span class="live-pulse"></span> YOUR FRONT-ROW SCREEN · SPORTYTV + SUPERSPORT + MAX TV</p><h1 id="home-watch-title">OPEN. <em>PRESS PLAY.</em> WATCH.</h1><p>SportyTV’s official live channel loads here automatically. Switch to match highlights, then open DStv Stream or SuperSport from this same homepage.</p></div><span class="home-watch-state" id="home-watch-state">SPORTYTV LIVE · AUTO-PLAY REQUESTED</span></div>
+      <div class="home-watch-head"><div><p class="eyebrow"><span class="live-pulse"></span> YOUR FRONT-ROW SCREEN · SPORTYTV + MAX TV + TV3</p><h1 id="home-watch-title">OPEN. <em>PRESS PLAY.</em> WATCH.</h1><p>Open PRYNCE SPORT and watch immediately. Switch between SportyTV, MAX TV and TV3, with live match scores and official highlights directly below the player.</p></div><span class="home-watch-state" id="home-watch-state">SPORTYTV LIVE · AUTO-PLAY REQUESTED</span></div>
       <div class="home-watch-frame home-tv-stage">
         <div class="home-watch-poster" id="home-watch-poster" hidden>
           <img src="https://static.wixstatic.com/media/b4e436_873372c8d28a415b9b7e297f9a5f4864~mv2.jpg" alt="Football supporters watching a live match" loading="lazy" decoding="async">
@@ -34,7 +33,13 @@
         </div>
         <iframe id="home-sportytv-frame" title="SportyTV official live channel" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCwu87p766uwEyzG1p8dEMlg&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
-      <div class="home-tv-switch" role="group" aria-label="Choose a live sports channel">
+ 
+      <section class="home-live-matches" aria-labelledby="home-live-matches-title">
+        <div class="home-live-matches-heading"><div><p class="eyebrow">LIVE GAMES · SCORES · FIXTURES</p><h2 id="home-live-matches-title">The game is on.</h2><p>Match cards update from the connected football data feed. LIVE appears only when the provider confirms a match is running.</p></div><span id="home-match-status" class="home-match-status">MATCH FEED CONNECTING</span></div>
+        <div id="home-match-cards" class="home-match-cards" aria-live="polite"><p class="home-match-empty">Loading verified fixtures and scores…</p></div>
+        <a class="home-match-more" href="#matches">VIEW ALL SCORES &amp; FIXTURES ↓</a>
+      </section>
+     <div class="home-tv-switch" role="group" aria-label="Choose a live sports channel">
         <button type="button" class="home-tv-tab is-active" data-home-mode="live" aria-pressed="true"><b>▶ SPORTYTV LIVE</b><small>Play the official live feed here</small></button>
         <button type="button" class="home-tv-tab" data-home-mode="highlights" aria-pressed="false"><b>↺ LATEST VIDEOS &amp; HIGHLIGHTS</b><small>Play the official SportyTV uploads playlist here</small></button>
         <button type="button" class="home-tv-tab" data-home-mode="maxtv" aria-pressed="false"><b>● MAX TV GHANA LIVE</b><small>Official live channel · same player</small></button>
@@ -44,17 +49,13 @@
       </div>
       <div class="home-watch-actions">
         <a class="home-watch-action home-watch-action-live" href="https://play.google.com/store/apps/details?id=com.sporty.android" target="_blank" rel="noopener noreferrer"><b>▶ INSTALL SPORTYTV APP</b><small>Official SportyTV Android app · free sports streams &amp; highlights</small></a>
+<a class="home-watch-action" href="https://gpl.com.gh/watch" target="_blank" rel="noopener noreferrer"><b>▶ GHANA PREMIER LEAGUE LIVE ↗</b><small>Official match passes and authorised live coverage via GPL partners</small></a>
         <a class="home-watch-action" href="https://sporty.com/football/matches/live" target="_blank" rel="noopener noreferrer"><b>● LIVE GAMES NOW</b><small>Official live match centre · scores</small></a>
         <a class="home-watch-action" href="https://www.youtube.com/@sportytvafrica/videos" target="_blank" rel="noopener noreferrer"><b>↺ MATCH HIGHLIGHTS</b><small>Official SportyTV video library</small></a>
         <a class="home-watch-action" href="https://3news.com/live/tv3" target="_blank" rel="noopener noreferrer"><b>▶ WATCH TV3 GHANA LIVE ↗</b><small>Official Media General TV3 live broadcast</small></a>
         <a class="home-watch-action" href="https://max.com.gh/tv/" target="_blank" rel="noopener noreferrer"><b>▶ WATCH MAX TV LIVE ↗</b><small>Official Max TV Ghana live broadcast</small></a>
         <a class="home-watch-action" href="https://www.youtube.com/playlist?list=PLyLZF1xlLyAGrWYMAJbDjUnGO26TGDOjN" target="_blank" rel="noopener noreferrer"><b>▶ MAX SPORTS HIGHLIGHTS ↗</b><small>Official Max TV sports playlist · 2,300+ videos</small></a>
       </div>
-      <section class="home-live-matches" aria-labelledby="home-live-matches-title">
-        <div class="home-live-matches-heading"><div><p class="eyebrow">LIVE GAMES · SCORES · FIXTURES</p><h2 id="home-live-matches-title">The game is on.</h2><p>Match cards update from the connected football data feed. LIVE appears only when the provider confirms a match is running.</p></div><span id="home-match-status" class="home-match-status">MATCH FEED CONNECTING</span></div>
-        <div id="home-match-cards" class="home-match-cards" aria-live="polite"><p class="home-match-empty">Loading verified fixtures and scores…</p></div>
-        <a class="home-match-more" href="#matches">VIEW ALL SCORES &amp; FIXTURES ↓</a>
-      </section>
       <section class="home-premium-sports" aria-labelledby="home-premium-title">
         <div class="home-premium-heading"><div><p class="eyebrow">OFFICIAL SUBSCRIBER SPORTS · GHANA</p><h2 id="home-premium-title">DStv &amp; SuperSport</h2><p>Open your authorised live sports service from this same home screen.</p></div><span class="home-premium-status">SUBSCRIBER ACCESS</span></div>
         <div class="home-premium-grid">
@@ -313,7 +314,7 @@
 
   <footer class="sports-footer"><a class="brand" href="./"><span class="brand-mark">P</span><span>PRYNCE <b>SPORT</b></span></a><span>Ghana first · Global sports · Built for fans</span><span>© <span id="year"></span> PRYNCE SPORT</span><span id="install-status">Connected to the world.</span></footer>
   <script src="./config.js"></script>
-  <script src="./app.js?v=20270102-pss-home-live-match-cards-3"></script>
+  <script src="./app.js?v=20270102-pss-home-live-match-cards-4"></script>
   <script src="./pwa.js"></script>
 <script>
 (() => {
