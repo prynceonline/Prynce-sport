@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: prynce-sport-qa-\${{ github.ref }}
+  group: prynce-sport-qa-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
