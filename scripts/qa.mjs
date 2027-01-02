@@ -90,4 +90,6 @@ assert.equal(count(liveHtml, /class="fan-access-dock"/g), 1, "live channel page 
 assert.ok(liveHtml.includes('href="./live.html" aria-current="page"') && liveHtml.includes(">Watch</b>"), "live page dock must identify Watch as the current destination");
 assert.ok(liveHtml.includes("styles.css?v=20270102-psl-phase3-one-tap"), "live page must request the current quick-access stylesheet");
 assert.ok(liveHtml.includes('id="watch-title"') && liveHtml.includes('id="sportytv-frame"'), "one-tap route must target the real live player and official iframe");
-console.log("PRYNCE SPORT QA PASS — 60 assertions");
+assert.ok(player.includes('aria-label="PLAY SPORTYTV LIVE · OFFICIAL CHANNEL"') && player.includes("<small>Free · selected live events · tap to play</small>") && player.includes(">PLAY ▶</span>"), "big-screen SportyTV card must show an unmistakable PLAY action");
+assert.ok(playerCss.includes('.channel-choice[data-channel="sportytv"] .channel-card-arrow') && playerCss.includes("background:#fff;color:#241333"), "SportyTV PLAY action must remain visually distinct on the big-screen card");
+console.log("PRYNCE SPORT QA PASS — 62 assertions");
