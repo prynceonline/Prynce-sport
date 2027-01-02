@@ -90,6 +90,18 @@ test.describe("PRYNCE SPORT homepage", () => {
     await expect(page.locator(".match-card")).toHaveCount(2);
   });
 
+
+  test("shows three simple, large routes to watch, find fixtures and open the big screen", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
+    await page.goto("/");
+    const quick = page.locator("#quick-start");
+    await expect(quick.getByRole("heading", { name: "What do you want to watch?" })).toBeVisible();
+    await expect(quick.getByRole("link", { name: /Watch sports/ })).toHaveAttribute("href", "./live.html");
+    await expect(quick.getByRole("link", { name: /Find a match/ })).toHaveAttribute("href", "#matches");
+    await expect(quick.getByRole("link", { name: /Big screen/ })).toHaveAttribute("href", "./player.html");
+    await expect(quick.locator(".fan-quick-card")).toHaveCount(3);
+  });
+
   test("shows a rich fixture spotlight with verified teams, crests, competition and kickoff", async ({ page }) => {
     await page.route("https://api.openligadb.de/**", async route => {
       const url = new URL(route.request().url());
