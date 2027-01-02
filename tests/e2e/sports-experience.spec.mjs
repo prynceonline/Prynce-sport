@@ -174,6 +174,31 @@ test.describe("PRYNCE SPORT homepage", () => {
     await expect(quick.locator(".fan-quick-card")).toHaveCount(4);
   });
 
+  test("homepage automatically loads the official SportyTV live player without navigation", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
+    await page.route("https://www.youtube-nocookie.com/**", route => route.fulfill({
+      status: 200,
+      contentType: "text/html",
+      body: "<!doctype html><title>Official SportyTV preview test</title>"
+    }));
+    const videoRequests = [];
+    page.on("request", request => {
+      if (request.url().includes("youtube-nocookie.com")) videoRequests.push(request.url());
+    });
+    await page.goto("/");
+    const frame = page.locator("#home-sportytv-frame");
+    await expect(frame).toBeVisible();
+    await expect(frame).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/live_stream.*channel=UCwu87p766uwEyzG1p8dEMlg.*autoplay=1.*mute=1/);
+    await expect(page.locator("#home-watch-poster")).toBeHidden();
+    await expect(page.locator("#home-watch-state")).toContainText("AUTO-PLAY REQUESTED");
+    await expect.poll(() => videoRequests.length).toBeGreaterThan(0);
+    await page.getByRole("button", { name: /LATEST VIDEOS & HIGHLIGHTS/ }).click();
+    await expect(frame).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/videoseries\?list=UUwu87p766uwEyzG1p8dEMlg/);
+    await expect(page.locator("#home-watch-now")).toBeVisible();
+    await expect(page).toHaveURL(/\/$/);
+  });
+
+
   test("one homepage PLAY tap loads the official SportyTV channel and keeps Watch navigation visible", async ({ page }) => {
     await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
     await page.route("https://www.youtube.com/**", route => route.fulfill({
@@ -334,6 +359,24 @@ test.describe("PSS homepage artwork and free replay upgrade", () => {
     await expect(page.locator(".sport-launch-card").filter({ hasText: "Boxing" })).toHaveCount(1);
     await expect(page.locator(".fan-quick-recaps")).toHaveAttribute("href", "#match-recaps");
     await expect(page.locator(".fan-quick-screen")).toContainText("Big screen");
+  });
+
+  test("homepage exposes DStv Stream and SuperSport official access without internal navigation", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
+    await page.goto("/");
+    const premium = page.locator(".home-premium-sports");
+    await expect(premium.getByRole("heading", { name: "DStv & SuperSport" })).toBeVisible();
+    await expect(premium.locator('a[href="https://www.dstv.com/en-gh/watch/stream-with-dstv/"]')).toHaveCount(1);
+    await expect(premium.locator('a[href="https://play.google.com/store/apps/details?id=com.supersport.android.phone"]')).toHaveCount(1);
+    await expect(premium).toContainText("SUPERSPORT KICKOFF · CH 227");
+    await expect(premium).toContainText("SUPERSPORT AFRICA · CH 228");
+    await expect(premium).toContainText("SUPERSPORT BLITZ · CH 220");
+    await expect(premium).toContainText("SUPERSPORT LALIGA · CH 224");
+    await expect(premium).toContainText("SPORTYTV AFRICA · CH 237");
+    await expect(premium.locator('a[href="https://www.dstv.com/en-gh/news/151987/new-dstv-packages-ghana-complete-guide/"]')).toHaveCount(1);
+    await expect(premium).toContainText("GHS250/month");
+    await expect(premium).toContainText("every Premier League and Champions League match");
+    await expect(page.locator("#home-sportytv-frame")).toHaveAttribute("loading", "eager");
   });
 
   test("big-screen rail exposes boxing, free replays and working Wikimedia image URLs", async ({ page }) => {

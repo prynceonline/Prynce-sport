@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { Script } from "node:vm";
 
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 const [home, styles, player, playerCss, playerJs, appJs, credits, liveHtml, liveJs, liveCss] = await Promise.all([
@@ -25,14 +26,14 @@ assert.equal(count(home, /class="sport-launch-image"/g), 5, "all sport cards mus
 assert.ok(home.includes("upload.wikimedia.org/") && !home.includes("thumb.wikimedia.org/"), "homepage sport photography must use the working Wikimedia upload host, not the broken thumb host");
 assert.ok(home.includes("All_Blacks_vs_Argentina_-_10_August_2024.jpg"), "more-sports card must use real rugby match photography");
 assert.ok(!home.includes("Special:FilePath"), "homepage must not rely on redirect-style Commons file paths");
-assert.ok(home.includes("app.js?v=20270102-pss-home-replay-1"), "homepage must cache-bust the matchday control room renderer");
+assert.ok(home.includes("app.js?v=20270102-pss-watch-first-1"), "homepage must cache-bust the matchday control room renderer");
 assert.ok(home.includes('id="fixture-spotlight"'), "homepage must include the image-led fixture spotlight card");
 assert.ok(home.includes('id="quick-start"'), "homepage must include the simple fan quick-start section");
 assert.ok(home.includes('href="./live.html"'), "quick-start must link to official sports destinations");
 assert.ok(home.includes('href="./player.html"'), "quick-start must link to the big-screen player");
 assert.ok(appJs.includes("function renderFixtureSpotlight"), "fixture spotlight must render from source-backed match data");
 assert.ok(appJs.includes("Official watch availability varies"), "fixture spotlight must disclose broadcaster availability");
-assert.ok(home.includes("styles.css?v=20270102-pss-home-replay-1"), "homepage must cache-bust the matchday dashboard styling");
+assert.ok(home.includes("styles.css?v=20270102-pss-sportytv-live-home-7"), "homepage must cache-bust the matchday dashboard styling");
 assert.ok(home.includes("MATCHDAY CONTROL ROOM") && home.includes("id=\"match-count\"") && home.includes("data-match-view=\"finished\""), "homepage must include source-backed matchday summary and fixture filters");
 assert.ok(appJs.includes("currentDate.getMonth() < 6") && appJs.includes("sportId") && appJs.includes("isTestEntry"), "competition discovery must resolve the current football season and exclude non-football/test records");
 assert.ok(appJs.includes("updateMatchSummary") && appJs.includes("matchIsFinished") && appJs.includes("refreshButton?.addEventListener") && home.includes("Refresh fixtures"), "matchday dashboard must derive counts from returned match data and expose refresh");
@@ -53,7 +54,7 @@ assert.ok(player.includes("channel-card-art") && player.includes("All_Blacks_vs_
 assert.equal(count(player, /<article class="provider-card(?: provider-featured)?">/g), 9, "cinema must retain nine provider cards");
 assert.ok(player.includes('role="group" aria-label="Official sports broadcaster choices"'), "broadcaster grid must be labelled for assistive technology");
 assert.ok(player.includes('preload="none"'), "video must not preload before user action");
-assert.ok(player.includes("player.js?v=20270102-pss-channel-filters"), "cinema script must cache-bust channel filters");
+assert.ok(player.includes("player.js?v=20270102-pss-mobile-screen-fix-1"), "cinema script must cache-bust channel filters");
 assert.ok(player.includes("styles.css?v=20270102-pss-big-screen-replay") && player.includes("player.css?v=20270102-pss-big-screen-replay"), "big-screen pages must cache-bust the updated global and player stylesheets");
 assert.equal(count(player, /data-category="(?:football|multi)"/g), 10, "all ten official broadcaster cards must have a discovery category");
 assert.ok(player.includes("data-channel-filter=\"football\"") && player.includes("data-channel-filter=\"multi\"") && playerJs.includes("applyChannelFilters"), "big-screen destination filters must combine with local search");
@@ -120,4 +121,19 @@ assert.ok(!player.includes("thumb.wikimedia.org") && player.includes("upload.wik
 assert.equal((player.match(/<a href="https:\/\//g)||[]).length>0,true,"big-screen destination rail must contain real outbound destinations");
 assert.ok(player.includes("eurovisionsport.com/en") && player.includes("1highlight.com") && player.includes("Boxing & combat"),"big-screen rail must include free replay, live sports and boxing destinations");
 assert.ok(player.includes("./index.html#match-recaps") && appJs.includes("1highlight.com") && appJs.includes("Browse free official videos"),"player and automatic recap cards must expose free watch-again destinations");
-console.log("PRYNCE SPORT QA PASS — 88 assertions");
+
+const inlineHomepageScripts = [...home.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+assert.equal(inlineHomepageScripts.length, 1, "homepage must have one controlled inline feed script");
+assert.doesNotThrow(() => new Script(inlineHomepageScripts[0][1]), "homepage feed script must parse as valid JavaScript");
+assert.ok(home.includes('id="home-watch-poster"') && /id="home-watch-poster"[^>]*hidden/.test(home), "homepage must keep its branded poster available as a fallback, not cover the live player");
+assert.ok(/<iframe id="home-sportytv-frame"[^>]*src="https:\/\/www\.youtube-nocookie\.com\/embed\/live_stream\?channel=UCwu87p766uwEyzG1p8dEMlg&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=1&amp;rel=0"[^>]*loading="eager"/.test(home), "homepage must eagerly request the official muted autoplay SportyTV live channel");
+assert.ok(home.includes("SPORTYTV LIVE · AUTO-PLAY REQUESTED"), "homepage must clearly identify the automatic official live-feed request");
+assert.ok(home.includes("loadButton?.addEventListener") && home.includes("frame.hidden=false") && home.includes("poster.hidden=true"), "official preview must load only after an explicit fan action");
+assert.ok(home.includes("video playback is not confirmed") && home.includes("PREVIEW UNAVAILABLE"), "homepage must not confuse an iframe page load with confirmed video playback");
+assert.ok(home.includes('id="home-premium-title"') && home.includes("DStv &amp; SuperSport"), "homepage must expose DStv and SuperSport subscriber sports without navigating to an internal page");
+assert.ok(home.includes('href="https://www.dstv.com/en-gh/watch/stream-with-dstv/"') && home.includes('href="https://play.google.com/store/apps/details?id=com.supersport.android.phone"'), "homepage must link to the official DStv Stream and SuperSport app");
+assert.ok(home.includes("SUPERSPORT KICKOFF · CH 227") && home.includes("SUPERSPORT AFRICA · CH 228") && home.includes("SUPERSPORT BLITZ · CH 220") && home.includes("SUPERSPORT LALIGA · CH 224") && home.includes("SPORTYTV AFRICA · CH 237"), "homepage must identify the current official Ghana SuperSport and SportyTV DStv channel destinations");
+assert.ok(home.includes('href="https://www.dstv.com/en-gh/news/151987/new-dstv-packages-ghana-complete-guide/"') && home.includes("from GHS250/month") && home.includes("every Premier League and Champions League match"), "homepage must link to the current official Ghana DStv Sports package guide and accurately describe its coverage");
+assert.ok(home.includes("require the relevant active subscription") && home.includes("do not unlock paid channels"), "premium channel access must disclose account and rights restrictions");
+assert.ok(styles.includes(".home-watch-poster") && styles.includes(".home-watch-poster-copy>button:focus-visible") && styles.includes("@media(max-width:640px){.home-watch-poster-copy"), "live preview poster must be responsive and keyboard accessible");
+console.log("PRYNCE SPORT QA PASS — 101 assertions");

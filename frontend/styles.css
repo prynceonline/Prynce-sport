@@ -590,3 +590,36 @@ body.sports-home{color-scheme:light;background:#f5f5f7;color:#17171d}
 @media(max-width:640px){.home-tv-switch{grid-template-columns:1fr 1fr}.home-tv-tab{padding:11px 9px}.home-tv-tab b{font-size:10px}.home-tv-tab small{font-size:9px}.home-tv-open{grid-column:1/-1;min-height:42px}}
 
 .home-tv-tab{min-height:58px}.home-tv-tab:focus-visible,.home-tv-open:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+
+/* PSS reliability: keep the homepage video unloaded until a fan explicitly requests it. */
+.home-watch-frame iframe[hidden],.home-watch-poster[hidden]{display:none!important}
+.home-watch-poster{position:absolute;inset:0;display:grid;align-items:end;overflow:hidden;background:#090610}
+.home-watch-poster>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.home-watch-poster:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090610eF 0%,#0906109c 58%,#09061022 100%),linear-gradient(0deg,#090610a8,transparent 55%)}
+.home-watch-poster-copy{position:relative;z-index:1;display:grid;gap:10px;max-width:620px;padding:clamp(18px,4vw,42px);color:#fff}
+.home-watch-poster-copy>span{font-size:10px;font-weight:900;letter-spacing:.16em;color:#d4b6ff}
+.home-watch-poster-copy>b{font-size:clamp(22px,3.6vw,38px);line-height:1.05;letter-spacing:-.04em}
+.home-watch-poster-copy>p{max-width:520px;margin:0;color:#e0d8e9;font-size:12px;line-height:1.6}
+.home-watch-poster-copy>button{justify-self:start;margin-top:4px;padding:12px 16px;border:1px solid #d2b3ff;border-radius:9px;background:#8750d4;color:#fff;font:inherit;font-size:11px;font-weight:900;letter-spacing:.04em;cursor:pointer}
+.home-watch-poster-copy>button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:640px){.home-watch-poster-copy{gap:7px;padding:15px}.home-watch-poster-copy>b{font-size:clamp(18px,5.4vw,26px)}.home-watch-poster-copy>p{font-size:10px;line-height:1.4}.home-watch-poster-copy>button{padding:10px 12px;font-size:10px}}
+
+
+/* PSS DStv + SuperSport official subscriber access, kept on the homepage. */
+.home-premium-sports{max-width:1320px;margin:18px auto 0;padding:16px;border:1px solid #60417a;border-radius:14px;background:linear-gradient(115deg,#211331,#110b19);color:#fff}
+.home-premium-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:12px}
+.home-premium-heading h2{margin:4px 0;font-size:clamp(20px,3vw,29px);letter-spacing:-.04em}
+.home-premium-heading p:not(.eyebrow){margin:0;color:#c2b5d0;font-size:11px}
+.home-premium-status{flex:none;padding:7px 10px;border:1px solid #72558c;border-radius:99px;color:#ddc5ff;font-size:9px;font-weight:900;letter-spacing:.1em}
+.home-premium-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.home-premium-card{display:flex;align-items:center;gap:12px;min-width:0;padding:13px;border:1px solid #4b365f;border-radius:10px;background:#1a1125;color:#fff;text-decoration:none}
+.home-premium-card-featured{border-color:#a77be0;background:linear-gradient(110deg,#56308a,#29183c)}
+.home-premium-card:hover{border-color:#c7a5f4}
+.home-premium-mark{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:9px;background:#eee5fa;color:#341653;font-size:13px;font-weight:1000}
+.home-premium-copy{display:grid;gap:4px;min-width:0}
+.home-premium-copy b{font-size:11px;letter-spacing:.035em}
+.home-premium-copy small{color:#c5b8d2;font-size:10px;line-height:1.45}
+.home-premium-note{margin:11px 0 0;color:#a99ab8;font-size:9px;line-height:1.5}
+.home-premium-card:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:640px){.home-premium-sports{padding:12px}.home-premium-heading{align-items:flex-start;flex-direction:column;gap:8px}.home-premium-grid{grid-template-columns:1fr}.home-premium-card{padding:11px}.home-premium-copy b{font-size:10px}}
