@@ -32,7 +32,60 @@ function updateMatchSummary(matches) {
   if (finishedCountNode) finishedCountNode.textContent = String(finished);
 }
 
+function renderHomeMatchPreview(matches) {
+  const root = document.getElementById("home-match-cards");
+  const state = document.getElementById("home-match-status");
+  if (!root) return;
+  root.replaceChildren();
+  const usable = (Array.isArray(matches) ? matches : [])
+    .filter((match) => match.home && match.away)
+    .sort((a, b) => {
+      if (a.status === "Live" && b.status !== "Live") return -1;
+      if (b.status === "Live" && a.status !== "Live") return 1;
+      return new Date(a.kickoff_at || 0) - new Date(b.kickoff_at || 0);
+    }).slice(0, 3);
+  if (!usable.length) {
+    if (state) state.textContent = "FIXTURES CONNECTING";
+    const empty = document.createElement("p");
+    empty.className = "home-match-empty";
+    empty.textContent = "No verified fixtures are available in the selected competition window yet. Try refreshing the match centre.";
+    root.append(empty);
+    return;
+  }
+  if (state) state.textContent = usable.some((match) => match.status === "Live") ? "LIVE GAMES VERIFIED" : "VERIFIED MATCH DATA";
+  usable.forEach((match) => {
+    const card = document.createElement("article");
+    card.className = "home-match-card";
+    const competition = document.createElement("p");
+    competition.className = "home-match-competition";
+    competition.textContent = match.competition || "Football";
+    const status = document.createElement("span");
+    status.className = "home-match-state" + (match.status === "Live" ? " is-live" : "");
+    status.textContent = match.status === "Live" ? "● LIVE NOW" : match.status === "Finished" ? "FULL TIME" : "UPCOMING";
+    const matchup = document.createElement("div");
+    matchup.className = "home-match-matchup";
+    const home = document.createElement("b");
+    home.textContent = match.home;
+    const score = document.createElement("strong");
+    score.textContent = match.home_score != null && match.away_score != null
+      ? match.home_score + " – " + match.away_score : "VS";
+    const away = document.createElement("b");
+    away.textContent = match.away;
+    matchup.append(home, score, away);
+    const time = document.createElement("small");
+    time.className = "home-match-time";
+    if (match.status === "Finished") time.textContent = "Verified full-time result";
+    else if (match.status === "Live") time.textContent = "Live status supplied by match data provider";
+    else if (match.kickoff_at && !Number.isNaN(new Date(match.kickoff_at).getTime())) {
+      time.textContent = new Date(match.kickoff_at).toLocaleString(undefined, { weekday:"short", day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" });
+    } else time.textContent = "Kick-off time not supplied";
+    card.append(competition, status, matchup, time);
+    root.append(card);
+  });
+}
+
 function showMessage(title, message, statusText) {
+  renderHomeMatchPreview([]);
   matchArea.replaceChildren();
   const heading = document.createElement("h3");
   heading.textContent = title;
@@ -63,7 +116,7 @@ function normaliseMatch(match, league) {
     country: "",
     leagueShortcut: match.leagueShortcut || league?.leagueShortcut || "",
     kickoff_at: match.matchDateTimeUTC || match.matchDateTime || null,
-    status: match.matchIsFinished ? "Finished" : "Scheduled / result pending",
+    status: match.matchIsFinished ? "Finished" : match.matchIsRunning ? "Live" : "Scheduled / result pending",
     home_score: score?.home ?? null,
     away_score: score?.away ?? null
   };
@@ -120,6 +173,7 @@ function renderFixtureSpotlight(matches) {
 
 function renderMatches(matches, providerName) {
   matchArea.replaceChildren();
+  renderHomeMatchPreview(matches);
   updateMatchSummary(matches);
   renderFixtureSpotlight(matches);
   renderMatchRecaps(loadedMatches);
@@ -145,7 +199,7 @@ function renderMatches(matches, providerName) {
     competition.textContent = match.competition;
     const state = document.createElement("span");
     state.className = "match-state";
-    state.textContent = match.status === "Finished" ? "FULL TIME" : "SCHEDULED";
+    state.textContent = match.status === "Live" ? "LIVE NOW" : match.status === "Finished" ? "FULL TIME" : "SCHEDULED";
     header.append(competition, state);
 
     const matchup = document.createElement("div");
@@ -347,6 +401,8 @@ function populateCompetitionFilter(leagues) {
     competitionFilter.append(option);
   });
   const preferred = leagues.find((league) => league.leagueShortcut === previous) ||
+    leagues.find((league) => league.leagueShortcut === "pl") ||
+    leagues.find((league) => league.leagueShortcut === "ucl") ||
     leagues.find((league) => league.leagueShortcut === "bl1") || leagues[0];
   if (preferred) competitionFilter.value = preferred.leagueShortcut;
 }
