@@ -361,6 +361,18 @@ test.describe("PSS homepage artwork and free replay upgrade", () => {
     await expect(page.locator(".fan-quick-screen")).toContainText("Big screen");
   });
 
+  test("homepage exposes DStv Stream and SuperSport official access without internal navigation", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
+    await page.goto("/");
+    const premium = page.locator(".home-premium-sports");
+    await expect(premium.getByRole("heading", { name: "DStv & SuperSport" })).toBeVisible();
+    await expect(premium.locator('a[href="https://www.dstv.com/en-gh/watch/stream-with-dstv/"]')).toHaveCount(1);
+    await expect(premium.locator('a[href="https://play.google.com/store/apps/details?id=com.supersport.android.phone"]')).toHaveCount(1);
+    await expect(premium).toContainText("SUPERSPORT KICKOFF · CH 227");
+    await expect(premium).toContainText("SUPERSPORT AFRICA · CH 228");
+    await expect(page.locator("#home-sportytv-frame")).toHaveAttribute("loading", "eager");
+  });
+
   test("big-screen rail exposes boxing, free replays and working Wikimedia image URLs", async ({ page }) => {
     await page.goto("/player.html");
     await expect(page.locator(".arena-shortcuts-grid > a")).toHaveCount(6);
