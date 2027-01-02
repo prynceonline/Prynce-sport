@@ -84,6 +84,22 @@ function showSportyHighlights(){
   setStatus("SPORTYTV OFFICIAL HIGHLIGHTS · playlist requested in the homepage player. Playback depends on YouTube embed and regional availability.");
   document.querySelectorAll(".channel-choice").forEach((node)=>node.classList.toggle("is-active",node.dataset.channel==="sporty-highlights"));
 }
+function showSportyLiveMatch(detail={}){
+  stopHls();
+  if(player){player.unload().catch(()=>{});}
+  if(video){video.pause();video.hidden=true;}
+  if(officialFrame){
+    officialFrame.hidden=false;
+    officialFrame.src=SPORTY_LIVE_EMBED;
+  }
+  if(placeholder)placeholder.hidden=true;
+  if(channelSubtitle)channelSubtitle.textContent="SPORTYTV · OFFICIAL LIVE MATCH CHANNEL";
+  const matchup=[detail.home,detail.away].filter(Boolean).join(" vs ");
+  setStatus((matchup?matchup+" · ":"")+"REQUESTING SPORTYTV'S OFFICIAL LIVE CHANNEL IN THIS PLAYER. Video appears only when SportyTV is broadcasting a public, embeddable event in Ghana; otherwise choose official highlights.");
+  document.querySelectorAll(".channel-choice").forEach((node)=>node.classList.toggle("is-active",node.dataset.channel==="sportytv"));
+  cinemaPlayer?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+window.addEventListener("prynce:play-live-match",(event)=>showSportyLiveMatch(event.detail||{}));
 function showOfficialSportyTV(openOfficial=false){
   stopHls();if(player){player.unload().catch(()=>{});}
   if(video){video.pause();video.hidden=true;}
