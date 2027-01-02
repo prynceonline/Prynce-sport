@@ -109,7 +109,20 @@
         <label>Region<select id="region"><option value="all">All available football regions</option></select></label>
         <label>Competition<select id="competition"><option value="all">Discovering competitions…</option></select></label>
       </div>
-      <p class="match-source-note">Current fixture provider: OpenLigaDB football competitions. Basketball and tennis cards are discovery destinations; their live fixture feeds are not connected yet.</p>
+      <div class="matchday-console" aria-label="Matchday dashboard">
+        <div class="matchday-console-top"><div><p class="eyebrow">MATCHDAY CONTROL ROOM</p><h3>Fixtures, at a glance.</h3></div><button class="match-refresh" id="refresh-matches" type="button"><span aria-hidden="true">↻</span> Refresh fixtures</button></div>
+        <div class="matchday-stats" aria-live="polite">
+          <div class="matchday-stat"><span>IN THIS WINDOW</span><strong id="match-count">—</strong><small>Returned matches</small></div>
+          <div class="matchday-stat"><span>SCHEDULED</span><strong id="scheduled-count">—</strong><small>Upcoming / pending</small></div>
+          <div class="matchday-stat"><span>COMPLETED</span><strong id="finished-count">—</strong><small>Full-time results</small></div>
+        </div>
+        <div class="match-view-switch" role="group" aria-label="Filter match cards">
+          <button type="button" data-match-view="all" aria-pressed="true">All matches</button>
+          <button type="button" data-match-view="scheduled" aria-pressed="false">Scheduled</button>
+          <button type="button" data-match-view="finished" aria-pressed="false">Full time</button>
+        </div>
+      </div>
+      <p class="match-source-note">Source: OpenLigaDB public football competition and match data. The dashboard does not label matches live unless the provider supplies a verified live state. Basketball and tennis fixture feeds are not connected yet.</p>
       <div class="empty-state"><div class="empty-icon">◷</div><h3>Match data is connecting</h3><p>Competition choices are discovered from the OpenLigaDB public directory. Coverage depends on leagues maintained by that community source. No invented matches or scores are displayed.</p></div>
     </section>
 
