@@ -47,14 +47,20 @@ jobs:
           test -s frontend/manifest.json
           test -s frontend/service-worker.js
           grep -q 'manifest.json' frontend/index.html
-          grep -q 'alt="Accra Sports Stadium in Ghana"' frontend/index.html
-          grep -q 'artwork-credits.html' frontend/index.html
-          grep -q 'static.wixstatic.com/media' frontend/index.html
+          grep -q 'home-live-matches' frontend/index.html
+          grep -q 'b4e436_482b57fab66944cfaeefe0b952034fb9~mv2.webp' frontend/index.html
+          grep -q 'https://sporty.com/sporty-tv' frontend/index.html
+          grep -q 'com.sporty.android' frontend/index.html
+          grep -q 'https://max.com.gh/tv/' frontend/index.html
+          grep -q 'https://3news.com/live/tv3' frontend/index.html
+          grep -q 'prynce-white-arena-override' frontend/index.html
+          ! grep -q 'youtube-nocookie.com/embed' frontend/index.html
+          ! grep -q 'home-sportytv-frame' frontend/index.html
           grep -q 'static.wixstatic.com/media' frontend/live.html
           grep -q 'shaka-player@5.4.0/dist/shaka-player.ui.js' frontend/player.html
           ! grep -q './vendor/shaka-player.ui.js' frontend/player.html
           grep -q 'creativecommons.org/licenses/by-sa/4.0' frontend/artwork-credits.html
-          grep -q 'width="960" height="540"' frontend/index.html
+          grep -q 'home-live-matches' frontend/index.html
           grep -q 'shaka-player@5.4.0/dist/shaka-player.ui.js' frontend/player.html
           grep -q 'id="cinema-screen"' frontend/player.html
           grep -q 'id="fullscreen-player"' frontend/player.html

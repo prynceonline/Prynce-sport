@@ -1,405 +1,95 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="PRYNCE SPORT — Ghana-first live sports TV, match centre and official broadcaster directory.">
-  <title>PRYNCE SPORT — The Matchday Destination</title>
-  <link rel="preconnect" href="https://static.wixstatic.com">
-  <link rel="stylesheet" href="./styles.css?v=20270102-pss-sportytv-live-home-7">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="PRYNCE SPORT — live matches, official sports broadcasters and one-tap watch destinations.">
+<title>PRYNCE SPORT — Live Arena</title>
+<link rel="preconnect" href="https://static.wixstatic.com">
+<link rel="preconnect" href="https://sporty.com">
+<link rel="stylesheet" href="./styles.css?v=20270102-white-arena-2">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<style id="prynce-white-arena-override">
+html,body,body.sports-home,body.sports-home main,body.sports-home #home-watch-now,body.sports-home #home-live-matches,body.sports-home .home-channel-section,body.sports-home .home-more-channels{background:#fff!important;background-image:none!important;color:#111827!important}
+body.sports-home{margin:0!important;min-height:100vh!important}
+body.sports-home .topbar{position:sticky!important;top:0!important;z-index:40!important;background:#fff!important;border-bottom:1px solid #e5e7eb!important;box-shadow:0 4px 18px #1018280b!important}
+body.sports-home main{width:100%!important;max-width:1440px!important;margin:0 auto!important;padding:0 clamp(12px,2.5vw,32px) 44px!important}
+body.sports-home #home-watch-now{margin:0!important;padding:18px 0 0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body.sports-home .arena-content #home-watch-title{color:#fff!important}body.sports-home #home-live-matches-title,body.sports-home #home-channel-title,body.sports-home #home-more-title{color:#101828!important}
+body.sports-home .home-title-row h1{color:#101828!important;font-size:clamp(30px,5vw,54px)!important;line-height:1.04!important}
+body.sports-home .home-title-row h1 em{color:#6d28d9!important}
+body.sports-home .home-section-heading h2{color:#101828!important}
+body.sports-home .home-section-heading p:not(.eyebrow){color:#667085!important}
+body.sports-home .home-live-matches,body.sports-home .home-channel-section,body.sports-home .home-more-channels{background:#fff!important;color:#101828!important;border:0!important;box-shadow:none!important}
+body.sports-home .home-match-card{background:#fff!important;color:#101828!important;border:1px solid #e5e7eb!important;box-shadow:0 10px 30px #10182812!important}
+body.sports-home .home-match-empty{background:#f8fafc!important;color:#475467!important;border:1px dashed #cbd5e1!important}
+body.sports-home .home-tv-tab,body.sports-home .home-premium-card{background:#fff!important;color:#101828!important}
+body.sports-home [id*="wix-headless"],body.sports-home [class*="wix-headless"],body.sports-home [data-wix-headless-badge],body.sports-home iframe[title*="Wix"],body.sports-home [aria-label*="Built on Wix"],body.sports-home [title*="Built on Wix"]{display:none!important;visibility:hidden!important}
+</style>
 </head>
 <body class="sports-home">
-  <header class="topbar">
-    <a class="brand" href="./" aria-label="PRYNCE SPORT home"><span class="brand-mark">P</span><span>PRYNCE <b>SPORT</b></span></a>
-    <nav aria-label="Main navigation"><a href="./live.html">LIVE TV</a><a href="#watch">Watch</a><a href="#matches">Scores & fixtures</a><a href="./player.html">Player</a><a href="#competitions">Competitions</a></nav>
-    <button class="install-app" id="install-app" type="button" hidden>Install app</button>
-    <a class="header-watch-link" href="./player.html">WATCH THE BIG SCREEN ↗</a><span class="region">GHANA · GLOBAL</span>
-  </header>
-
-  <main>
-    <section class="home-watch-now" id="home-watch-now" aria-labelledby="home-watch-title">
-      <div class="home-watch-head"><div><p class="eyebrow"><span class="live-pulse"></span> YOUR FRONT-ROW SCREEN · SPORTYTV + SUPERSPORT + MAX TV</p><h1 id="home-watch-title">OPEN. <em>PRESS PLAY.</em> WATCH.</h1><p>SportyTV’s official live channel loads here automatically. Switch to match highlights, then open DStv Stream or SuperSport from this same homepage.</p></div><span class="home-watch-state" id="home-watch-state">SPORTYTV LIVE · AUTO-PLAY REQUESTED</span></div>
-      <div class="home-watch-frame home-tv-stage">
-        <div class="home-watch-poster" id="home-watch-poster" hidden>
-          <img src="https://static.wixstatic.com/media/b4e436_873372c8d28a415b9b7e297f9a5f4864~mv2.jpg" alt="Football supporters watching a live match" loading="lazy" decoding="async">
-          <div class="home-watch-poster-copy">
-            <span>OFFICIAL SPORTYTV CHANNEL</span>
-            <b>Live preview when a broadcast is available.</b>
-            <p>Choose the preview to request the official feed. If no live event is available, use the official channel or app below.</p>
-            <button id="load-home-sportytv" type="button">LOAD SPORTYTV PREVIEW ▶</button>
-          </div>
-        </div>
-        <iframe id="home-sportytv-frame" title="SportyTV official live channel" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCwu87p766uwEyzG1p8dEMlg&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      </div>
-      <div class="home-tv-switch" role="group" aria-label="Choose a live sports channel">
-        <button type="button" class="home-tv-tab is-active" data-home-mode="live" aria-pressed="true"><b>▶ SPORTYTV LIVE</b><small>Play the official live feed here</small></button>
-        <button type="button" class="home-tv-tab" data-home-mode="highlights" aria-pressed="false"><b>↺ LATEST VIDEOS &amp; HIGHLIGHTS</b><small>Play the official SportyTV uploads playlist here</small></button>
-        <button type="button" class="home-tv-tab" data-home-mode="maxtv" aria-pressed="false"><b>● MAX TV GHANA</b><small>Official live television</small></button>
-        <a class="home-tv-open" href="https://www.youtube.com/channel/UCwu87p766uwEyzG1p8dEMlg/live" target="_blank" rel="noopener noreferrer">OPEN SPORTYTV LIVE ↗</a>
-      </div>
-      <div class="home-watch-actions">
-        <a class="home-watch-action home-watch-action-live" href="https://play.google.com/store/apps/details?id=com.sporty.android" target="_blank" rel="noopener noreferrer"><b>▶ WATCH LIVE IN SPORTYTV</b><small>Open / install official Android app</small></a>
-        <a class="home-watch-action" href="https://sporty.com/football/matches/live" target="_blank" rel="noopener noreferrer"><b>● LIVE GAMES NOW</b><small>Official live match centre · scores</small></a>
-        <a class="home-watch-action" href="https://www.youtube.com/@sportytvafrica/videos" target="_blank" rel="noopener noreferrer"><b>↺ MATCH HIGHLIGHTS</b><small>Official SportyTV video library</small></a>
-      </div>
-      <section class="home-premium-sports" aria-labelledby="home-premium-title">
-        <div class="home-premium-heading"><div><p class="eyebrow">OFFICIAL SUBSCRIBER SPORTS · GHANA</p><h2 id="home-premium-title">DStv &amp; SuperSport</h2><p>Open your authorised live sports service from this same home screen.</p></div><span class="home-premium-status">SUBSCRIBER ACCESS</span></div>
-        <div class="home-premium-grid">
-          <a class="home-premium-card home-premium-card-featured" href="https://www.dstv.com/en-gh/watch/stream-with-dstv/" target="_blank" rel="noopener noreferrer"><span class="home-premium-mark">DStv</span><span class="home-premium-copy"><b>WATCH ON DSTV STREAM ↗</b><small>Sign in with your DStv account to stream channels included in your package.</small></span></a>
-          <a class="home-premium-card" href="https://play.google.com/store/apps/details?id=com.supersport.android.phone" target="_blank" rel="noopener noreferrer"><span class="home-premium-mark">SS</span><span class="home-premium-copy"><b>OPEN SUPERSPORT APP ↗</b><small>Live scores, fixtures, highlights and links to subscriber live streaming.</small></span></a>
-          <a class="home-premium-card" href="https://www.dstv.com/en-gh/explore/dstv-channels/" target="_blank" rel="noopener noreferrer"><span class="home-premium-mark">227</span><span class="home-premium-copy"><b>SUPERSPORT KICKOFF · CH 227 ↗</b><small>Football selection and live coverage. Confirm match and package access.</small></span></a>
-          <a class="home-premium-card" href="https://www.dstv.com/en-gh/explore/dstv-channels/" target="_blank" rel="noopener noreferrer"><span class="home-premium-mark">228</span><span class="home-premium-copy"><b>SUPERSPORT AFRICA · CH 228 ↗</b><small>African football, selected UEFA Champions League matches and combat sports.</small></span></a>
-          <a class="home-premium-card" href="https://www.dstv.com/en-gh/explore/dstv-channels/" target="_blank" rel="noopener noreferrer"><span class="home-premium-mark">220</span><span class="home-premium-copy"><b>SUPERSPORT BLITZ · CH 220 ↗</b><small>Sports news, highlights, scores and analysis.</small></span></a>
-          <a class="home-premium-card" href="https://www.dstv.com/en-gh/explore/dstv-channels/" target="_blank" rel="noopener noreferrer"><span class="home-premium-mark">224</span><span class="home-premium-copy"><b>SUPERSPORT LALIGA · CH 224 ↗</b><small>Spanish football coverage, live matches and highlights.</small></span></a>
-          <a class="home-premium-card" href="https://www.dstv.com/en-gh/explore/dstv-channels/" target="_blank" rel="noopener noreferrer"><span class="home-premium-mark">237</span><span class="home-premium-copy"><b>SPORTYTV AFRICA · CH 237 ↗</b><small>Official 24/7 sports channel on DStv Ghana, with live events and highlights.</small></span></a>
-          <a class="home-premium-card" href="https://www.dstv.com/en-gh/news/151987/new-dstv-packages-ghana-complete-guide/" target="_blank" rel="noopener noreferrer"><span class="home-premium-mark">GHS250</span><span class="home-premium-copy"><b>DSTV SPORTS PACKAGE ↗</b><small>Official Ghana guide: from GHS250/month, 14 dedicated sports channels and every Premier League and Champions League match. Confirm current price and eligibility with DStv.</small></span></a>
-        </div>
-        <p class="home-premium-note">DStv Stream and SuperSport live video require the relevant active subscription, account sign-in and regional rights. These official links open the provider; they do not unlock paid channels inside PRYNCE SPORT.</p>
-      </section>
-      <p class="home-watch-note" id="home-tv-note">Requesting SportyTV’s official live channel automatically. Playback depends on an active broadcast, browser autoplay settings and regional availability. If no live event is available, choose MATCH HIGHLIGHTS below.</p>
-      <div class="home-live-match-cta"><div><span class="home-live-dot"></span><div><b>FIND A GAME PLAYING NOW</b><small>Live football scores and current events, refreshed by SportyTV.</small></div></div><a href="https://sporty.com/football/matches/live" target="_blank" rel="noopener noreferrer">OPEN LIVE MATCH CENTRE ↗</a></div>
+<header class="topbar">
+<a class="brand" href="./" aria-label="PRYNCE SPORT home"><span class="brand-mark">P</span><span>PRYNCE <b>SPORT</b></span></a>
+<button class="install-app" id="install-app" type="button" hidden>Install app</button>
+</header>
+<main>
+<section class="home-watch-now" id="home-watch-now" aria-labelledby="home-watch-title">
+<div class="arena-hero" role="img" aria-label="Floodlit football stadium ready for live sports">
+<img class="arena-artwork" src="https://static.wixstatic.com/media/b4e436_482b57fab66944cfaeefe0b952034fb9~mv2.webp" alt="PRYNCE SPORT stadium artwork" fetchpriority="high" decoding="async">
+<div class="arena-shade"></div>
+<div class="arena-content">
+<p class="eyebrow"><span class="live-pulse"></span> PRYNCE SPORT · LIVE ARENA</p>
+<h1 id="home-watch-title">Every match.<br><em>One screen.</em></h1>
+<p class="arena-copy">Live sports, verified scores and official broadcasters — ready in one tap.</p>
+<div class="arena-actions">
+<a class="arena-play" href="https://sporty.com/sporty-tv" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> WATCH SPORTYTV LIVE</a>
+<a class="arena-secondary" href="https://play.google.com/store/apps/details?id=com.sporty.android" target="_blank" rel="noopener noreferrer">OPEN SPORTYTV APP ↗</a>
+<a class="arena-secondary" href="https://play.google.com/store/apps/details?id=com.sporty.android.tv" target="_blank" rel="noopener noreferrer">ANDROID TV APP ↗</a>
+</div>
+<p class="arena-note">SportyTV's official live player does not permit this site's YouTube embed (error 150). These buttons open SportyTV's own authorised player/app instead of showing a broken video.</p>
+</div>
+</div>
+<section class="home-live-matches" id="home-live-matches" aria-labelledby="home-live-matches-title">
+<div class="home-section-heading">
+<div><p class="eyebrow">LIVE NOW · VERIFIED SCORES</p><h2 id="home-live-matches-title">Live matches</h2><p>Live fixtures and real team crests appear here when confirmed by the data provider.</p></div>
+<div class="home-match-tools"><span id="home-match-status" class="home-match-status">CONNECTING</span><button type="button" id="home-refresh-matches">↻ Refresh live scores</button></div>
+</div>
+<div id="home-match-cards" class="home-match-cards" aria-live="polite"><p class="home-match-empty">Loading provider-confirmed live matches…</p></div>
 </section>
-    <section class="editorial-hero">
-      <div class="editorial-copy">
-        <p class="eyebrow"><span class="eyebrow-rule"></span> GHANA FIRST · WORLD SPORT</p>
-        <h1>Every game.<br><em>One easy home.</em></h1>
-        <p class="editorial-intro">Follow live scores, find your next match and open official watch options — all in one simple place.</p>
-        <div class="editorial-actions"><a class="primary" href="./live.html?play=sportytv#watch-title" aria-label="Play SportyTV live">PLAY SPORTYTV LIVE <span aria-hidden="true">▶</span></a><a class="editorial-link" href="./player.html">Open big-screen player <span aria-hidden="true">↗</span></a><a class="editorial-link" href="#fixture-spotlight">Matchday control desk <span aria-hidden="true">↓</span></a><a class="editorial-link" href="#matches">Explore fixtures <span aria-hidden="true">↓</span></a></div>
-        <div class="hero-proof"><span>GHANA FIRST</span><i></i><span>OFFICIAL WATCH LINKS</span><i></i><span>MOBILE READY</span></div>
-      </div>
-      <figure class="editorial-photo">
-        <img src="https://static.wixstatic.com/media/b4e436_102a11bfa536427896adc3f275f23bf4~mv2.jpg" alt="Accra Sports Stadium in Ghana" width="960" height="540" fetchpriority="high">
-        <div class="hero-photo-stack" aria-label="More sports to discover">
-          <a class="hero-mini-card" href="#watch"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Basketball_Game_TD_Garden.jpg/480px-Basketball_Game_TD_Garden.jpg" alt="" loading="lazy" decoding="async"><span><small>COURT SIDE</small><b>Basketball</b></span><i aria-hidden="true">↗</i></a>
-          <a class="hero-mini-card" href="#watch"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/AG_23_Tennis_50.jpg/480px-AG_23_Tennis_50.jpg" alt="" loading="lazy" decoding="async"><span><small>AFRICA GAMES</small><b>Tennis</b></span><i aria-hidden="true">↗</i></a>
-        </div>
-        <figcaption><span>ACCRA · GHANA</span><span>YOUR MATCHDAY STARTS HERE</span></figcaption>
-      </figure>
-      <div class="hero-bottomline"><span>BUILT FOR THE FANS</span><span>01 / 04</span></div>
-    </section>
-
-
-    <section class="fixture-spotlight" id="fixture-spotlight" aria-labelledby="fixture-spotlight-title">
-      <div class="fixture-spotlight-backdrop" aria-hidden="true"></div>
-      <div class="fixture-spotlight-inner">
-        <div class="fixture-spotlight-heading"><p class="eyebrow">THE NEXT BIG GAME</p><span class="fixture-live-state" id="spotlight-state">MATCHDAY SPOTLIGHT</span></div>
-        <div class="fixture-spotlight-copy">
-          <p class="fixture-competition" id="spotlight-competition">Fixtures from the match centre</p>
-          <h2 id="fixture-spotlight-title">Your matchday.<br><em>Your front row seat.</em></h2>
-          <p class="fixture-spotlight-note" id="spotlight-note">Choose a competition to discover its next fixture, team crests and kickoff time.</p>
-        </div>
-        <div class="fixture-matchup" id="spotlight-matchup" aria-live="polite">
-          <div class="fixture-team"><span class="fixture-team-crest">FC</span><b>Home team</b></div>
-          <span class="fixture-versus">VS</span>
-          <div class="fixture-team"><span class="fixture-team-crest">FC</span><b>Away team</b></div>
-        </div>
-        <div class="fixture-spotlight-actions"><a class="fixture-watch-cta" href="./live.html#channels">Find official watch options ↗</a><a class="fixture-more-link" href="#matches">Explore all fixtures ↓</a></div>
-        <p class="fixture-availability" id="spotlight-availability">Broadcast availability depends on the competition, territory and rights-holder.</p>
-      </div>
-    </section>
-
-    <section class="fan-quickstart" id="quick-start" aria-labelledby="quick-start-title">
-      <div class="fan-quickstart-heading"><p class="eyebrow">WELCOME TO PRYNCE SPORT</p><h2 id="quick-start-title">What do you want to watch?</h2><p>Four easy ways to get to the game.</p></div>
-      <div class="fan-quickstart-grid">
-        <a class="fan-quick-card fan-quick-watch" href="./live.html?play=sportytv#watch-title" aria-label="Watch sports: play SportyTV official live channel">
-          <img src="https://static.wixstatic.com/media/b4e436_873372c8d28a415b9b7e297f9a5f4864~mv2.jpg" alt="" loading="lazy" decoding="async">
-          <span class="fan-quick-icon" aria-hidden="true">▶</span><span class="fan-quick-copy"><small>ONE TAP · PLAY</small><b>Play SportyTV</b><em>Open the official live channel</em></span><span class="fan-quick-arrow" aria-hidden="true">▶</span>
-        </a>
-        <a class="fan-quick-card fan-quick-matches" href="#matches" aria-label="Find a match: browse fixtures and scores">
-          <img src="https://static.wixstatic.com/media/b4e436_102a11bfa536427896adc3f275f23bf4~mv2.jpg" alt="" loading="lazy" decoding="async">
-          <span class="fan-quick-icon" aria-hidden="true">⚽</span><span class="fan-quick-copy"><small>STEP 2 · FIND</small><b>Find a match</b><em>See fixtures and scores</em></span><span class="fan-quick-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="fan-quick-card fan-quick-recaps" href="#match-recaps" aria-label="Watch again: open completed match recaps and official replay links">
-          <img src="https://static.wixstatic.com/media/b4e436_102a11bfa536427896adc3f275f23bf4~mv2.jpg" alt="" loading="lazy" decoding="async">
-          <span class="fan-quick-icon" aria-hidden="true">↺</span><span class="fan-quick-copy"><small>STEP 3 · WATCH AGAIN</small><b>Match recaps</b><em>Find highlights and replays</em></span><span class="fan-quick-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="fan-quick-card fan-quick-screen" href="./player.html" aria-label="Big screen: open the large-screen sports player">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Accra_Sports_Stadium%2C_Ghana_1.jpg/960px-Accra_Sports_Stadium%2C_Ghana_1.jpg" alt="" loading="lazy" decoding="async">
-          <span class="fan-quick-icon" aria-hidden="true">▣</span><span class="fan-quick-copy"><small>STEP 4 · BIG SCREEN</small><b>Big screen</b><em>Open the TV-friendly player</em></span><span class="fan-quick-arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <p class="fan-quick-note">A match can be watched when an authorised broadcaster carries it in your location. PRYNCE SPORT helps you find the right destination; it does not unlock paid or restricted streams.</p>
-    </section>
-
-    <section class="creator-live-hub" id="creator-live" aria-labelledby="creator-live-title">
-      <div class="creator-live-heading">
-        <div><p class="eyebrow">CREATOR LIVE · OFFICIAL TIKTOK ACCESS</p><h2 id="creator-live-title">Watch the game <em>with the creators.</em></h2><p>Open a creator's TikTok LIVE, or bring an official TikTok match highlight into PRYNCE SPORT.</p></div>
-        <span class="creator-live-badge"><i></i> CREATOR CHANNELS</span>
-      </div>
-      <div class="creator-live-grid">
-        <article class="creator-live-card creator-live-card-main">
-          <div class="creator-live-art">
-            <img src="https://static.wixstatic.com/media/b4e436_873372c8d28a415b9b7e297f9a5f4864~mv2.jpg" alt="Football fans watching a live match in a stadium" loading="lazy" decoding="async">
-            <span class="creator-live-art-shade"></span><span class="creator-live-art-tag">TIKTOK · LIVE</span>
-          </div>
-          <div class="creator-live-card-copy">
-            <p class="creator-live-label">WATCH ON THE OFFICIAL TIKTOK APP</p>
-            <h3>Find sports creators LIVE</h3>
-            <p>Enter a creator's TikTok username. If that creator is live and the stream is available to your account, open it directly on TikTok.</p>
-            <label class="creator-live-field" for="tiktok-creator-handle">TikTok username</label>
-            <div class="creator-live-input-row"><span aria-hidden="true">@</span><input id="tiktok-creator-handle" type="text" inputmode="text" autocomplete="off" maxlength="24" placeholder="creatorname" aria-describedby="tiktok-live-status"><button id="open-tiktok-creator-live" type="button">Open LIVE ↗</button></div>
-            <p class="creator-live-status" id="tiktok-live-status" aria-live="polite">TikTok LIVE opens on TikTok. A live broadcast is not embedded inside this page.</p>
-            <a class="creator-live-discover" href="https://www.tiktok.com/live" target="_blank" rel="noopener noreferrer">Explore TikTok LIVE ↗</a>
-          </div>
-        </article>
-        <article class="creator-highlight-card">
-          <div class="creator-highlight-top"><span class="creator-live-label">OFFICIAL TIKTOK POST PLAYER</span><span class="creator-highlight-icon" aria-hidden="true">▶</span></div>
-          <h3>Play match highlights here</h3>
-          <p>Paste a public TikTok video post URL from a club, league, broadcaster or creator. PRYNCE SPORT uses TikTok's official embedded player.</p>
-          <label class="creator-live-field" for="tiktok-highlight-url">TikTok highlight URL</label>
-          <input class="creator-highlight-url" id="tiktok-highlight-url" type="url" inputmode="url" autocomplete="url" placeholder="https://www.tiktok.com/@creator/video/..." aria-describedby="tiktok-highlight-status">
-          <label class="creator-autoplay-option"><input id="tiktok-highlight-autoplay" type="checkbox"><span><b>Autoplay my saved highlight muted</b><small>When you reopen PRYNCE SPORT on this device. Uses mobile data.</small></span></label>
-          <button class="creator-highlight-save" id="save-tiktok-highlight" type="button">Save highlight and play ▶</button>
-          <p class="creator-live-status" id="tiktok-highlight-status" aria-live="polite">No highlight connected yet. Add an official TikTok video post to start.</p>
-          <div class="creator-highlight-player" id="tiktok-highlight-player" hidden></div>
-        </article>
-      </div>
-      <p class="creator-live-rights">TikTok's official Embed Player supports public video posts and playlists, not a general third-party TikTok LIVE channel feed. LIVE viewing therefore opens TikTok. Creator eligibility, privacy, regional access and TikTok permissions still apply.</p>
-    </section>
-
-    <section class="sport-launch-rail" aria-label="Choose your sport">
-      <div class="sport-launch-heading"><span class="eyebrow">YOUR SPORTS, ONE HOME</span><span>DISCOVER · FOLLOW · WATCH</span></div>
-      
-      <div class="sport-discovery-search">
-        <label for="sport-discovery-query"><span>FIND YOUR NEXT GAME</span><input id="sport-discovery-query" type="search" placeholder="Search a sport, league or broadcaster…" autocomplete="off"></label>
-        <p id="sport-discovery-status" aria-live="polite">Explore the cards below or search across sports, competitions and watch destinations.</p>
-      </div>
-      <div class="sport-launch-grid">
-        <a class="sport-launch-card" href="#matches"><img class="sport-launch-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Accra_Sports_Stadium%2C_Ghana_1.jpg/960px-Accra_Sports_Stadium%2C_Ghana_1.jpg" alt="Accra Sports Stadium, Ghana" loading="lazy" decoding="async"><span class="sport-launch-overlay"></span><span class="sport-launch-content"><small>01 · GHANA & GLOBAL</small><b>Football</b><em>Leagues · cups · national teams</em></span><span class="sport-launch-arrow">↗</span></a>
-        <a class="sport-launch-card" href="#watch"><img class="sport-launch-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Basketball_Game_TD_Garden.jpg/960px-Basketball_Game_TD_Garden.jpg" alt="Basketball game at TD Garden" loading="lazy" decoding="async"><span class="sport-launch-overlay"></span><span class="sport-launch-content"><small>02 · COURT SIDE</small><b>Basketball</b><em>Competitions · official watch links</em></span><span class="sport-launch-arrow">↗</span></a>
-        <a class="sport-launch-card" href="#watch"><img class="sport-launch-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/AG_23_Tennis_50.jpg/960px-AG_23_Tennis_50.jpg" alt="Tennis competition at the Africa Games in Accra" loading="lazy" decoding="async"><span class="sport-launch-overlay"></span><span class="sport-launch-content"><small>03 · AFRICA GAMES</small><b>Tennis</b><em>Tours · tournaments · watch links</em></span><span class="sport-launch-arrow">↗</span></a>
-        <a class="sport-launch-card" href="#watch"><img class="sport-launch-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Accra_Sports_Stadium%2C_Ghana_2.jpg/960px-Accra_Sports_Stadium%2C_Ghana_2.jpg" alt="All Blacks versus Argentina rugby international" loading="lazy" decoding="async"><span class="sport-launch-overlay"></span><span class="sport-launch-content"><small>04 · MORE SPORTS</small><b>Rugby & more</b><em>Rugby · athletics · combat sports</em></span><span class="sport-launch-arrow">↗</span></a>
-        <a class="sport-launch-card" href="https://www.youtube.com/@sportytvafrica/live" target="_blank" rel="noopener noreferrer" aria-label="Boxing and combat sports: open SportyTV's official live channel">
-          <img class="sport-launch-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/MenFight.jpg/960px-MenFight.jpg" alt="Kickboxing match in a ring" loading="lazy" decoding="async">
-          <span class="sport-launch-overlay"></span><span class="sport-launch-content"><small>05 · BOXING & COMBAT</small><b>Boxing</b><em>Combat sports · selected live events</em></span><span class="sport-launch-arrow">↗</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="matchday-command" aria-label="PRYNCE SPORT matchday quick access">
-      <div class="command-lead"><p class="eyebrow">YOUR MATCHDAY STARTS HERE</p><h2>One tap from<br><em>the action.</em></h2><p>Move from match discovery to the big screen, then choose the official broadcaster carrying your fixture.</p><a class="command-primary" href="./player.html">Enter the big-screen arena <span aria-hidden="true">↗</span></a></div>
-      <div class="command-tiles">
-        <a class="command-tile command-tile-feature" href="./player.html"><img src="https://static.wixstatic.com/media/b4e436_873372c8d28a415b9b7e297f9a5f4864~mv2.jpg" alt="Football supporters watching a match" loading="lazy"><span class="command-tile-shade"></span><span class="command-tile-content"><small>01 · WATCH</small><b>Big-screen player</b><em>Open your matchday screen ↗</em></span></a>
-        <a class="command-tile" href="https://www.fotmob.com/en-GB/tv-guide/gh" target="_blank" rel="noopener noreferrer"><img src="https://static.wixstatic.com/media/b4e436_102a11bfa536427896adc3f275f23bf4~mv2.jpg" alt="Accra Sports Stadium" loading="lazy"><span class="command-tile-shade"></span><span class="command-tile-content"><small>02 · FIND</small><b>Ghana TV guide</b><em>Check match channels ↗</em></span></a>
-        <a class="command-tile" href="https://www.gpl.com.gh/watch" target="_blank" rel="noopener noreferrer"><img src="https://static.wixstatic.com/media/b4e436_dc6a3a1a29524372b47064bcf65c43cc~mv2.jpg" alt="Football stadium in Ghana" loading="lazy"><span class="command-tile-shade"></span><span class="command-tile-content"><small>03 · GHANA</small><b>Local football</b><em>Official GPL watch guide ↗</em></span></a>
-      </div>
-    </section>
-    <section class="matchday-strip" aria-label="Explore PRYNCE SPORT">
-      <a href="./live.html"><span class="strip-number">01</span><span><b>LIVE SPORTS TV</b><small>Official broadcast destinations</small></span><span class="strip-arrow">↗</span></a>
-      <a href="#matches"><span class="strip-number">02</span><span><b>MATCH CENTRE</b><small>Fixtures and verified results</small></span><span class="strip-arrow">↗</span></a>
-      <a href="#competitions"><span class="strip-number">03</span><span><b>COMPETITIONS</b><small>Follow your leagues</small></span><span class="strip-arrow">↗</span></a>
-    </section>
-
-    <section class="editorial-section" id="watch">
-      <div class="editorial-heading"><div><p class="eyebrow">OFFICIAL WATCH DESTINATIONS</p><h2>Where the action lives.</h2><p>Find the match, compare Ghana broadcaster listings, and open the authorised service. Different rights-holders carry different competitions.</p></div><a class="section-link" href="./player.html">Open the match centre ↗</a></div>
-      <div class="broadcast-grid">
-        <article class="broadcast-card broadcast-card-main"><a class="broadcast-image" href="https://www.dstv.com/en-gh/new-dstv-packages/stream/sports/" target="_blank" rel="noopener noreferrer" aria-label="DStv Sports Ghana"><img src="https://static.wixstatic.com/media/b4e436_102a11bfa536427896adc3f275f23bf4~mv2.jpg" alt="Accra Sports Stadium in Ghana" width="960" height="540" loading="lazy"><span class="image-index">01 / PREMIER LEAGUE & UCL</span></a><div class="broadcast-body"><p class="card-overline">BROAD FOOTBALL COVERAGE</p><h3>DStv Sports · SuperSport</h3><p>DStv Ghana advertises every Premier League and Champions League match in its Sports package. Confirm current price and access.</p><a href="https://www.dstv.com/en-gh/new-dstv-packages/stream/sports/" target="_blank" rel="noopener noreferrer">Official Ghana sports package ↗</a></div></article>
-        <article class="broadcast-card"><a class="broadcast-image" href="https://sporty.com/about-us/index.html" target="_blank" rel="noopener noreferrer"><img src="https://static.wixstatic.com/media/b4e436_873372c8d28a415b9b7e297f9a5f4864~mv2.jpg" alt="Football supporters watching a match" width="960" height="480" loading="lazy"><span class="image-index">02 / SELECTED LIVE EVENTS</span></a><div class="broadcast-body"><p class="card-overline">FREE-TO-AIR · GHANA</p><h3>SportyTV</h3><p>Selected live matches and multi-sport events, with free-to-air availability in Ghana.</p><a href="https://www.youtube.com/@sportytvafrica/live" target="_blank" rel="noopener noreferrer">Official live channel ↗</a></div></article>
-        <article class="broadcast-card broadcast-card-max"><a class="broadcast-image" href="https://max.com.gh/tv/" target="_blank" rel="noopener noreferrer" aria-label="Watch official Max TV Ghana live"><img src="https://static.wixstatic.com/media/b4e436_102a11bfa536427896adc3f275f23bf4~mv2.jpg" alt="Ghana football stadium, Max TV sports coverage" width="960" height="540" loading="lazy"><span class="image-index">03 / GHANA · FREE-TO-AIR</span></a><div class="broadcast-body"><p class="card-overline">GHANA · OFFICIAL LIVE TV · LCN 40</p><h3>MAX TV GHANA</h3><p>Football, boxing, sports discussion and live event coverage. Open Max TV’s own live-TV player and check the match schedule.</p><a href="https://max.com.gh/tv/" target="_blank" rel="noopener noreferrer">WATCH MAX TV LIVE ↗</a><a href="https://www.youtube.com/@maxtvghana" target="_blank" rel="noopener noreferrer">Official highlights & videos ↗</a></div></article>
-        <article class="broadcast-card"><a class="broadcast-image" href="https://play.google.com/store/apps/details?id=com.star.mobile.video" target="_blank" rel="noopener noreferrer"><img src="https://static.wixstatic.com/media/b4e436_dc6a3a1a29524372b47064bcf65c43cc~mv2.jpg" alt="Football match in a stadium" width="960" height="540" loading="lazy"><span class="image-index">03 / AFRICAN FOOTBALL</span></a><div class="broadcast-body"><p class="card-overline">LIVE TV · FOOTBALL</p><h3>StarTimes ON</h3><p>Official streaming app with selected football, live channels, scores and replays.</p><a href="https://play.google.com/store/apps/details?id=com.star.mobile.video" target="_blank" rel="noopener noreferrer">Official Android app ↗</a></div></article>
-      </div>
-      <div class="broadcast-footnote">Also in the PRYNCE SPORT Match Centre: CANAL+ Ghana, the official Ghana Premier League watch page / Adesa+, FotMob TV listings and UEFA's broadcaster directory. Availability varies by match and territory. No one service carries every match.</div>
-    </section>
-    <section class="ghana-feature">
-      <div class="ghana-feature-photo"><img src="https://static.wixstatic.com/media/b4e436_102a11bfa536427896adc3f275f23bf4~mv2.jpg" alt="Accra Sports Stadium" width="960" height="540" loading="lazy" decoding="async"></div>
-      <div class="ghana-feature-copy"><p class="eyebrow">OUR HOME GAME</p><h2>Ghana is<br>in the game.</h2><p>Follow the local game with official league and broadcaster destinations. Find the current authorised coverage before matchday.</p><div class="ghana-links"><a href="https://gpl.com.gh/watch" target="_blank" rel="noopener noreferrer"><b>Ghana Premier League</b><span>Official watch guide ↗</span></a><a href="https://ghanafa.org/" target="_blank" rel="noopener noreferrer"><b>Ghana Football Association</b><span>Official football news ↗</span></a><a href="https://max.com.gh/" target="_blank" rel="noopener noreferrer"><b>Max TV Ghana</b><span>Broadcaster schedule ↗</span></a></div></div>
-    </section>
-
-    <section class="editorial-section" id="matchday-spotlight">
-      <div class="editorial-heading">
-        <div><p class="eyebrow">LIVE MATCH SCREEN · AUTO-LOAD</p><h2>One match centre. More ways to watch.</h2><p>Find fixtures and live scores, compare official Ghana broadcaster options, then open the service carrying your match.</p></div>
-        <a class="section-link" href="./player.html">Open match player ↗</a>
-      </div>
-      <div class="broadcast-grid">
-        <article class="broadcast-card broadcast-card-main">
-          <a class="broadcast-image" href="./player.html" aria-label="Open the automatic live sports player">
-            <img src="https://static.wixstatic.com/media/b4e436_dc6a3a1a29524372b47064bcf65c43cc~mv2.jpg" alt="Football match in a stadium" width="960" height="540" loading="lazy" decoding="async">
-            <span class="image-index">01 / OFFICIAL LIVE CHANNEL</span>
-          </a>
-          <div class="broadcast-body"><p class="card-overline">BIG-SCREEN MATCH CENTRE</p><h3>Find it. Watch it.</h3><p>Open the cinema screen, find the fixture, and launch its official broadcaster. No false live streams.</p><a href="./player.html">Open full-screen match centre ↗</a></div>
-        </article>
-        <article class="broadcast-card">
-          <div class="broadcast-body"><p class="card-overline">WATCH DIRECT</p><h3>SportyTV</h3><p>Compare today's match schedule with the official Ghana broadcasters listed for each fixture.</p><a href="https://www.fotmob.com/en-GB/tv-guide/gh/sporty-tv" target="_blank" rel="noopener noreferrer">Open Ghana TV guide ↗</a></div>
-        </article>
-        <article class="broadcast-card">
-          <div class="broadcast-body"><p class="card-overline">BROADCAST STATUS</p><h3>Not falsely marked live</h3><p>The player connects to the broadcaster's published match video. Actual playback depends on its start time, territory and embed permissions.</p><a href="./live.html">Browse official watch options ↗</a></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="editorial-section match-centre" id="matches">
-      <div class="editorial-heading">
-        <div><p class="eyebrow">THE MATCH CENTRE</p><h2>Stay close to the game.</h2><p>Choose a sport, region and competition. Fixtures and scores appear only when returned by the connected data source.</p></div>
-        <span class="status"><i class="ready-dot"></i> Feed connection pending</span>
-      </div>
-      <div class="filters" aria-label="Match filters">
-        <label>Sport<select id="sport"><option value="all">All available football</option><option>Football</option><option disabled>Basketball · data integration pending</option><option disabled>Tennis · data integration pending</option></select></label>
-        <label>Region<select id="region"><option value="all">All available football regions</option></select></label>
-        <label>Competition<select id="competition"><option value="all">Discovering competitions…</option></select></label>
-      </div>
-      <div class="matchday-console" aria-label="Matchday dashboard">
-        <div class="matchday-console-top"><div><p class="eyebrow">MATCHDAY CONTROL ROOM</p><h3>Fixtures, at a glance.</h3></div><button class="match-refresh" id="refresh-matches" type="button"><span aria-hidden="true">↻</span> Refresh fixtures</button></div>
-        <div class="matchday-stats" aria-live="polite">
-          <div class="matchday-stat"><span>IN THIS WINDOW</span><strong id="match-count">—</strong><small>Returned matches</small></div>
-          <div class="matchday-stat"><span>SCHEDULED</span><strong id="scheduled-count">—</strong><small>Upcoming / pending</small></div>
-          <div class="matchday-stat"><span>COMPLETED</span><strong id="finished-count">—</strong><small>Full-time results</small></div>
-        </div>
-        <div class="match-view-switch" role="group" aria-label="Filter match cards">
-          <button type="button" data-match-view="all" aria-pressed="true">All matches</button>
-          <button type="button" data-match-view="scheduled" aria-pressed="false">Scheduled</button>
-          <button type="button" data-match-view="finished" aria-pressed="false">Full time</button>
-        </div>
-      </div>
-      <p class="match-source-note">Source: OpenLigaDB public football competition and match data. The dashboard does not label matches live unless the provider supplies a verified live state. Basketball and tennis fixture feeds are not connected yet.</p>
-      <div class="empty-state"><div class="empty-icon">◷</div><h3>Match data is connecting</h3><p>Competition choices are discovered from the OpenLigaDB public directory. Coverage depends on leagues maintained by that community source. No invented matches or scores are displayed.</p></div>
-    </section>
-
-    <section class="recap-library" id="match-recaps" aria-labelledby="match-recaps-title">
-      <div class="recap-library-heading">
-        <div><p class="eyebrow">AFTER THE FINAL WHISTLE</p><h2 id="match-recaps-title">Missed the match? <em>Catch the moments.</em></h2><p>Completed matches appear here automatically when results arrive. Find published highlights or full-match replays from official clubs, leagues and broadcasters.</p></div>
-        <a class="section-link" href="#matches">Back to fixtures ↑</a>
-      </div>
-      <div class="recap-summary" id="recap-summary" aria-live="polite">Loading completed matches…</div>
-      <div class="recap-grid" id="recap-grid">
-        <div class="recap-empty"><span aria-hidden="true">▶</span><b>Your match recaps will appear here</b><p>Choose a competition above. Completed results are added automatically as the match data updates.</p></div>
-      </div>
-      <p class="recap-rights-note">PRYNCE SPORT discovers recap searches; it does not host or re-upload match footage. Video availability, full-match access and territory restrictions are controlled by the original rights-holder. Check the publisher before watching.</p>
-      <div class="recap-library-actions" aria-label="Free sports video libraries">
-        <a href="https://1highlight.com/" target="_blank" rel="noopener noreferrer">Browse free official match videos ↗</a>
-        <a href="https://eurovisionsport.com/en" target="_blank" rel="noopener noreferrer">Free live events & replays ↗</a>
-      </div>
-    </section>
-
-
-    <section class="global-sport-rail" id="global-sport-rail" aria-labelledby="global-sport-title">
-      <div class="global-sport-heading"><div><p class="eyebrow">THE WORLD OF SPORT · CURATED DESTINATIONS</p><h2 id="global-sport-title">Your next big game<br><em>starts here.</em></h2><p>Explore established competitions and their official homes. Fixture availability and broadcast rights are checked at the destination.</p></div><a class="section-link" href="./live.html">Explore official live TV ↗</a></div>
-      <div class="global-sport-grid">
-        <a class="global-sport-card global-sport-card-feature" href="https://www.gpl.com.gh/" target="_blank" rel="noopener noreferrer"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Accra_Sports_Stadium%2C_Ghana_1.jpg/960px-Accra_Sports_Stadium%2C_Ghana_1.jpg" alt="Accra Sports Stadium in Ghana" loading="lazy" decoding="async"><span class="global-sport-shade"></span><span class="global-sport-copy"><small>GHANA · HOME GAME</small><b>Ghana Premier League</b><em>Local football · official league home</em><strong>Explore Ghana football ↗</strong></span></a>
-        <a class="global-sport-card" href="https://www.uefa.com/uefachampionsleague/" target="_blank" rel="noopener noreferrer"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Accra_Sports_Stadium%2C_Ghana_2.jpg/960px-Accra_Sports_Stadium%2C_Ghana_2.jpg" alt="Football match at Accra Sports Stadium" loading="lazy" decoding="async"><span class="global-sport-shade"></span><span class="global-sport-copy"><small>EUROPE · CLUB FOOTBALL</small><b>UEFA Champions League</b><em>Competition news · fixtures · official watch guide</em><strong>Visit UEFA ↗</strong></span></a>
-        <a class="global-sport-card" href="https://www.nba.com/" target="_blank" rel="noopener noreferrer"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Basketball_Game_TD_Garden.jpg/960px-Basketball_Game_TD_Garden.jpg" alt="Basketball game at TD Garden" loading="lazy" decoding="async"><span class="global-sport-shade"></span><span class="global-sport-copy"><small>GLOBAL · BASKETBALL</small><b>NBA</b><em>League home · schedules · highlights</em><strong>Explore NBA ↗</strong></span></a>
-        <a class="global-sport-card" href="https://www.world.rugby/" target="_blank" rel="noopener noreferrer"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/All_Blacks_vs_Argentina_-_10_August_2024.jpg/960px-All_Blacks_vs_Argentina_-_10_August_2024.jpg" alt="All Blacks versus Argentina rugby international" loading="lazy" decoding="async"><span class="global-sport-shade"></span><span class="global-sport-copy"><small>WORLDWIDE · RUGBY</small><b>World Rugby</b><em>International game · tournaments · news</em><strong>Explore rugby ↗</strong></span></a>
-      </div>
-    </section>
-    <section class="competition-section" id="competitions">
-      <div class="editorial-heading"><div><p class="eyebrow">FOLLOW YOUR PASSION</p><h2>One world. Many games.</h2></div></div>
-      <div class="competition-grid">
-        <a class="competition-tile" href="#matches"><img src="https://static.wixstatic.com/media/b4e436_102a11bfa536427896adc3f275f23bf4~mv2.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><span><small>01 · HOME</small><b>Ghana</b><em>Local leagues and national teams</em></span></a>
-        <a class="competition-tile" href="#matches"><img src="https://static.wixstatic.com/media/b4e436_dc6a3a1a29524372b47064bcf65c43cc~mv2.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><span><small>02 · EUROPE</small><b>Europe</b><em>Domestic leagues and continental football</em></span></a>
-        <a class="competition-tile" href="#matches"><img src="https://static.wixstatic.com/media/b4e436_dc6a3a1a29524372b47064bcf65c43cc~mv2.jpg" alt="" width="1024" height="576" loading="lazy" decoding="async"><span><small>03 · WORLD</small><b>Worldwide</b><em>Discover the global game</em></span></a>
-      </div>
-    </section>
-
-    <section class="editorial-notice"><b>Real sport. Real sources.</b><span>PRYNCE SPORT separates official watch links from live scores and fixture data. No fabricated broadcasts, scores or rights claims.</span><a href="./artwork-credits.html">Photography credits ↗</a></section>
-  </main>
-  <nav class="fan-access-dock" aria-label="PRYNCE SPORT quick access">
-  <a href="./index.html" aria-current="page"><span aria-hidden="true">⌂</span><b>Home</b></a>
-  <a href="./live.html"><span aria-hidden="true">▶</span><b>Watch</b></a>
-  <a href="./index.html#matches"><span aria-hidden="true">⚽</span><b>Matches</b></a>
-  <a href="./player.html" ><span aria-hidden="true">▣</span><b>Big screen</b></a>
-</nav>
-
-  <footer class="sports-footer"><a class="brand" href="./"><span class="brand-mark">P</span><span>PRYNCE <b>SPORT</b></span></a><span>Ghana first · Global sports · Built for fans</span><span>© <span id="year"></span> PRYNCE SPORT</span><span id="install-status">Connected to the world.</span></footer>
-  <script src="./config.js"></script>
-  <script src="./app.js?v=20270102-pss-watch-first-1"></script>
-  <script src="./pwa.js"></script>
+<section class="home-channel-section" aria-labelledby="home-channel-title">
+<div class="home-section-heading"><div><p class="eyebrow">ONE TAP · OFFICIAL BROADCASTERS</p><h2 id="home-channel-title">Play a channel</h2><p>Choose a broadcaster. Official player opens directly — no broken embedded video.</p></div></div>
+<div class="home-tv-switch" role="group" aria-label="Official sports and Ghana TV channels">
+<a class="home-tv-tab sporty-card" href="https://sporty.com/sporty-tv" target="_blank" rel="noopener noreferrer"><span class="channel-mark">S</span><span><b>SportyTV</b><small>Official live sports</small></span><span class="channel-play">▶ PLAY</span></a>
+<a class="home-tv-tab max-card" href="https://max.com.gh/tv/" target="_blank" rel="noopener noreferrer"><span class="channel-mark">MAX</span><span><b>MAX TV</b><small>Ghana live TV</small></span><span class="channel-play">▶ PLAY</span></a>
+<a class="home-tv-tab tv3-card" href="https://3news.com/live/tv3" target="_blank" rel="noopener noreferrer"><span class="channel-mark">3</span><span><b>TV3 Ghana</b><small>Official live TV</small></span><span class="channel-play">▶ PLAY</span></a>
+<a class="home-tv-tab onua-card" href="https://www.youtube.com/@onuatv" target="_blank" rel="noopener noreferrer"><span class="channel-mark">O</span><span><b>Onua TV</b><small>Official channel</small></span><span class="channel-play">▶ PLAY</span></a>
+<a class="home-tv-tab joy-card" href="https://www.youtube.com/@JoyPrimeTV" target="_blank" rel="noopener noreferrer"><span class="channel-mark">J</span><span><b>Joy Prime</b><small>Official channel</small></span><span class="channel-play">▶ PLAY</span></a>
+<a class="home-tv-tab ghone-card" href="https://www.youtube.com/@GHOneTV" target="_blank" rel="noopener noreferrer"><span class="channel-mark">G</span><span><b>GHOne TV</b><small>Official channel</small></span><span class="channel-play">▶ PLAY</span></a>
+<a class="home-tv-tab highlight-card" href="https://www.youtube.com/@sportytvafrica/streams" target="_blank" rel="noopener noreferrer"><span class="channel-mark">H</span><span><b>SportyTV streams</b><small>Official YouTube streams</small></span><span class="channel-play">▶ OPEN</span></a>
+<a class="home-tv-tab gpl-card" href="https://www.gpl.com.gh/watch" target="_blank" rel="noopener noreferrer"><span class="channel-mark">GPL</span><span><b>Ghana Premier League</b><small>TV3 · Onua · Adesa+</small></span><span class="channel-play">▶ WATCH</span></a>
+</div>
+</section>
+<section class="home-more-channels" aria-labelledby="home-more-title">
+<div class="home-section-heading"><div><p class="eyebrow">OFFICIAL SPORTS NETWORKS</p><h2 id="home-more-title">More live sports</h2></div></div>
+<div class="home-premium-grid">
+<a class="home-premium-card" href="https://now.dstv.com/livetv/play/48c468a0-76b3-486a-858c-1a5012609d54" target="_blank" rel="noopener noreferrer"><b>SuperSport Blitz</b><small>DStv Stream · subscriber access</small><strong>WATCH ↗</strong></a>
+<a class="home-premium-card" href="https://now.dstv.com/livetv/play/e6058f06-43f1-4ba2-beb5-caab09b63ef6" target="_blank" rel="noopener noreferrer"><b>SuperSport LaLiga</b><small>DStv Stream · subscriber access</small><strong>WATCH ↗</strong></a>
+<a class="home-premium-card" href="https://now.dstv.com/livetv/play/6c2aede7-c1f6-463c-b1fa-b5444818aa7d" target="_blank" rel="noopener noreferrer"><b>SuperSport Kickoff</b><small>DStv Stream · subscriber access</small><strong>WATCH ↗</strong></a>
+<a class="home-premium-card" href="https://now.dstv.com/livetv/play/cf9ae0a9-c81d-4e73-a10b-97a84ed8abee" target="_blank" rel="noopener noreferrer"><b>SuperSport Africa</b><small>DStv Stream · subscriber access</small><strong>WATCH ↗</strong></a>
+</div>
+</section>
+<p class="home-watch-note">Live video depends on the broadcaster's schedule, Ghana rights and account access. PRYNCE SPORT never labels a fixture live or playable unless the source confirms it.</p>
+</section>
+</main>
+<script src="./config.js"></script>
+<script src="./app.js?v=20270102-white-arena-2"></script>
+<script src="./pwa.js"></script>
 <script>
 (() => {
- const frame=document.getElementById("home-sportytv-frame");
- const poster=document.getElementById("home-watch-poster");
- const loadButton=document.getElementById("load-home-sportytv");
- const note=document.getElementById("home-tv-note");
- const state=document.getElementById("home-watch-state");
- const tabs=document.querySelectorAll("[data-home-mode]");
- if(!frame||!poster||!tabs.length)return;
- const channel="UCwu87p766uwEyzG1p8dEMlg";
- const uploads="UUwu87p766uwEyzG1p8dEMlg";
- const params="autoplay=1&mute=1&playsinline=1&controls=1&rel=0&enablejsapi=1";
- const youtube=(path)=>"https://www.youtube-nocookie.com/embed/"+path+(path.includes("?")?"&":"?")+params+"&origin="+encodeURIComponent(location.origin);
- const feeds={
-  live:{src:youtube("live_stream?channel="+channel),title:"SportyTV official live channel",state:"SPORTYTV LIVE · CHECKING BROADCAST",note:"Trying SportyTV’s official live channel. If no live broadcast is available or YouTube rejects the embed, PRYNCE SPORT will switch to the official highlights playlist in this same player."},
-  highlights:{src:youtube("videoseries?list="+uploads),title:"SportyTV latest official videos and match highlights",state:"SPORTYTV HIGHLIGHTS · LOADING",note:"Loading SportyTV’s official uploads playlist in the homepage player. Playback still depends on video availability, region and browser autoplay permissions."},
-  maxtv:{src:"https://max.com.gh/tv/",title:"Max TV Ghana official live television",state:"MAX TV GHANA · OFFICIAL PLAYER",note:"Loading Max TV’s official live-TV page in this homepage player. If Max TV prevents embedding, use the official Max TV watch link below."}
- };
- let currentMode="live",player=null,apiRequested=false,fallbackUsed=false;
- function setStatus(label,message){
-  if(state)state.textContent=label;
-  if(note)note.textContent=message;
- }
- function selectTab(mode){
-  tabs.forEach(item=>{const active=item.dataset.homeMode===mode;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
- }
- function showPoster(message){
-  frame.hidden=true;poster.hidden=false;
-  setStatus("PREVIEW UNAVAILABLE · OFFICIAL LINKS BELOW",message+" video playback is not confirmed until the player reports that it is playing.");
- }
- function loadFeed(mode){
-  const feed=feeds[mode];if(!feed)return;
-  currentMode=mode;player=null;
-  frame.title=feed.title;frame.hidden=false;poster.hidden=true;
-  frame.src=feed.src;
-  setStatus(feed.state,feed.note);selectTab(mode);
-  if(mode==="live")startYoutubeApi();
-  else if(mode==="highlights")startYoutubeApi();
- }
- function fallbackToHighlights(reason){
-  if(currentMode!=="live"||fallbackUsed)return;
-  fallbackUsed=true;
-  setStatus("LIVE FEED UNAVAILABLE · SWITCHING TO HIGHLIGHTS",reason+" Switching automatically to SportyTV’s official highlights playlist in this same player.");
-  loadFeed("highlights");
- }
- function startYoutubeApi(){
-  if(apiRequested||currentMode==="maxtv")return;
-  apiRequested=true;
-  if(window.YT&&window.YT.Player){attachYoutubePlayer();return;}
-  const existing=document.querySelector('script[data-prynce-youtube-api]');
-  if(existing)return;
-  const script=document.createElement("script");
-  script.src="https://www.youtube.com/iframe_api";
-  script.dataset.prynceYoutubeApi="true";
-  script.onerror=()=>fallbackToHighlights("YouTube’s player controls could not load.");
-  document.head.appendChild(script);
- }
- function attachYoutubePlayer(){
-  if(!window.YT||!window.YT.Player||currentMode==="maxtv")return;
-  try{
-   player=new window.YT.Player(frame,{
-    events:{
-     onReady:event=>{event.target.mute();event.target.playVideo();},
-     onStateChange:event=>{
-      if(currentMode==="live"&&event.data===window.YT.PlayerState.PLAYING)
-       setStatus("SPORTYTV LIVE · PLAYING", "SportyTV’s official live player reports that playback has started.");
-      else if(currentMode==="highlights"&&event.data===window.YT.PlayerState.PLAYING)
-       setStatus("SPORTYTV HIGHLIGHTS · PLAYING", "SportyTV’s official video player reports that a highlight is playing.");
-     },
-     onError:event=>{
-      const message="YouTube could not play this official feed (error "+event.data+").";
-      if(currentMode==="live")fallbackToHighlights(message);
-      else if(currentMode==="highlights")showPoster(message+" Open the official SportyTV video library below.");
-     },
-     onAutoplayBlocked:()=>setStatus(currentMode==="live"?"SPORTYTV LIVE · TAP PLAY":"SPORTYTV HIGHLIGHTS · TAP PLAY","Your browser blocked automatic playback. Tap Play in the video controls; the video remains in this homepage player.")
-    }
-   });
-  }catch(error){
-   if(currentMode==="live")fallbackToHighlights("The embedded player could not initialise.");
-   else if(currentMode==="highlights")showPoster("The embedded player could not initialise. Open the official SportyTV video library below.");
-  }
- }
- window.onYouTubeIframeAPIReady=attachYoutubePlayer;
- loadButton?.addEventListener("click",()=>loadFeed("live"));
- tabs.forEach(tab=>tab.addEventListener("click",()=>loadFeed(tab.dataset.homeMode)));
- frame.addEventListener("load",()=>{
-  if(currentMode==="maxtv")setStatus("MAX TV · PAGE LOADED","Max TV’s official page loaded in the homepage frame. The broadcaster controls the stream; page load alone does not confirm video playback.");
-  else if(window.YT&&window.YT.Player)attachYoutubePlayer();
- });
- frame.addEventListener("error",()=>{
-  if(currentMode==="live")fallbackToHighlights("The official SportyTV live page could not load.");
-  else if(currentMode==="highlights")showPoster("The official highlights player could not load. Open SportyTV’s official video library below.");
-  else setStatus("MAX TV · EMBED UNAVAILABLE","Max TV blocked the embedded page. Open the official Max TV live page below.");
- });
- if(frame.src.includes("youtube-nocookie.com"))startYoutubeApi();
+ const refresh=document.getElementById("home-refresh-matches");
+ refresh?.addEventListener("click",()=>window.dispatchEvent(new Event("prynce:refresh-matches")));
 })();
 </script>
 </body>
