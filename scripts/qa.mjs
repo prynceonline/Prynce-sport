@@ -115,7 +115,7 @@ assert.ok(appJs.includes("https://www.tiktok.com/@") && appJs.includes("/live"),
 assert.ok(styles.includes(".creator-live-hub{") && styles.includes(".creator-live-card,.creator-highlight-card{") && styles.includes(".creator-highlight-card{") && styles.includes("@media(max-width:560px){.creator-live-hub"), "creator LIVE and highlight cards must use premium responsive real markup");
 assert.equal((home.match(/class="sport-launch-card"/g)||[]).length,5,"homepage must show five real-photo sport cards including boxing");
 assert.equal((home.match(/class="fan-quick-card /g)||[]).length,4,"homepage must show four one-tap fan actions including Watch Again");
-assert.ok(home.includes("MenFight.jpg") && home.includes("Boxing & combat"),"boxing discovery card must use the credited real boxing photograph");
+assert.ok(home.includes("MenFight.jpg") && home.includes("BOXING & COMBAT"),"boxing discovery card must use the credited real boxing photograph");
 assert.ok(!player.includes("thumb.wikimedia.org") && player.includes("upload.wikimedia.org"),"big-screen artwork must use the working Wikimedia upload host");
 assert.equal((player.match(/<a href="https:\/\//g)||[]).length>0,true,"big-screen destination rail must contain real outbound destinations");
 assert.ok(player.includes("eurovisionsport.com/en") && player.includes("1highlight.com") && player.includes("Boxing & combat"),"big-screen rail must include free replay, live sports and boxing destinations");
