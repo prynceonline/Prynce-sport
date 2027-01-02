@@ -25,7 +25,7 @@ assert.ok(app.includes("home-team-art"),"team artwork from the match provider mu
 assert.ok(player.includes('class="channel-choice')&&playerJs.includes("Android TV / keyboard remote navigation")&&playerCss.includes(".channel-card-art"),"preserve Android TV player, channel artwork and remote controls");
 assert.ok(credits.includes("CC BY-SA 4.0"),"preserve artwork credits");
 assert.ok(sw.includes("prynce-sport-shell-v11"),"service worker must invalidate old cached shell");
-assert.equal(manifest.start_url,"./index.html","installed app must open directly on homepage");
+assert.equal(JSON.parse(manifest).start_url,"./index.html","installed app must open directly on homepage");
 const scripts=[...home.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 assert.equal(scripts.length,1,"homepage must have one small inline controller");
 assert.doesNotThrow(()=>new Script(scripts[0][1]),"homepage controller must parse");
