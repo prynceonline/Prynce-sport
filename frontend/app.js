@@ -14,7 +14,8 @@ const finishedCountNode = document.getElementById("finished-count");
 const refreshButton = document.getElementById("refresh-matches");
 let activeMatchView = "all";
 const endpoint = window.PRYNCE_CONFIG?.matchesEndpoint?.trim();
-const season = new Date().getFullYear();
+const currentDate = new Date();
+const season = currentDate.getMonth() < 6 ? currentDate.getFullYear() - 1 : currentDate.getFullYear();
 const LEAGUES_URL = `https://api.openligadb.de/getavailableleagues/${season}`;
 const CACHE_TTL_MS = 5 * 60 * 1000;
 let availableLeagues = [];
@@ -204,9 +205,12 @@ async function discoverLeagues() {
   payload.forEach((league) => {
     const shortcut = league.leagueShortcut || league.LeagueShortcut;
     const name = league.leagueName || league.LeagueName;
-    if (shortcut && name) unique.set(shortcut, {
+    const sportId = Number(league.sport?.sportId || league.Sport?.SportId || 0);
+    const seasonName = String(name || "").trim();
+    const isTestEntry = /test|selbsteinschaetzung|inputtest/i.test(seasonName + " " + shortcut);
+    if (shortcut && seasonName.length >= 4 && [1, 79].includes(sportId) && !isTestEntry) unique.set(shortcut, {
       leagueShortcut: shortcut,
-      leagueName: name,
+      leagueName: seasonName,
       leagueSeason: Number(league.leagueSeason || league.LeagueSeason || season)
     });
   });
