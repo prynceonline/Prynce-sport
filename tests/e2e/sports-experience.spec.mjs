@@ -174,6 +174,30 @@ test.describe("PRYNCE SPORT homepage", () => {
     await expect(quick.locator(".fan-quick-card")).toHaveCount(4);
   });
 
+  test("homepage live preview stays unloaded until the fan explicitly requests it", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
+    await page.route("https://www.youtube-nocookie.com/**", route => route.fulfill({
+      status: 200,
+      contentType: "text/html",
+      body: "<!doctype html><title>Official SportyTV preview test</title>"
+    }));
+    const videoRequests = [];
+    page.on("request", request => {
+      if (request.url().includes("youtube-nocookie.com")) videoRequests.push(request.url());
+    });
+    await page.goto("/");
+    const frame = page.locator("#home-sportytv-frame");
+    await expect(page.locator("#home-watch-poster")).toBeVisible();
+    await expect(frame).toBeHidden();
+    expect(await frame.getAttribute("src")).toBeNull();
+    expect(videoRequests).toHaveLength(0);
+    await page.getByRole("button", { name: /LOAD SPORTYTV PREVIEW/ }).click();
+    await expect(frame).toBeVisible();
+    await expect(frame).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/live_stream.*channel=UCwu87p766uwEyzG1p8dEMlg/);
+    await expect(page.locator("#home-watch-poster")).toBeHidden();
+    await expect(page.locator("#home-tv-note")).toContainText("video playback is not confirmed");
+  });
+
   test("one homepage PLAY tap loads the official SportyTV channel and keeps Watch navigation visible", async ({ page }) => {
     await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
     await page.route("https://www.youtube.com/**", route => route.fulfill({
