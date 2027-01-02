@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
-const [home, styles, player, playerCss, playerJs, appJs, credits, liveHtml, liveJs] = await Promise.all([
+const [home, styles, player, playerCss, playerJs, appJs, credits, liveHtml, liveJs, liveCss] = await Promise.all([
   read("frontend/index.html"),
   read("frontend/styles.css"),
   read("frontend/player.html"),
@@ -11,7 +11,8 @@ const [home, styles, player, playerCss, playerJs, appJs, credits, liveHtml, live
   read("frontend/app.js"),
   read("frontend/artwork-credits.html"),
   read("frontend/live.html"),
-  read("frontend/live.js")
+  read("frontend/live.js"),
+  read("frontend/live.css")
 ]);
 const count = (source, pattern) => (source.match(pattern) || []).length;
 const uniqueIds = (html) => {
@@ -104,4 +105,5 @@ assert.ok(appJs.includes("youtube.com/results?search_query=") && appJs.includes(
 assert.ok(appJs.includes("now - 30 * 24 * 60 * 60 * 1000") && appJs.includes(".slice(0, 8)"), "match centre must retain a 30-day recap window and show the eight newest completed matches");
 assert.ok(appJs.includes('className = "match-recap-link"') && appJs.includes("Find official highlights"), "full-time match cards must also expose official recap discovery");
 assert.ok(styles.includes(".recap-library{") && styles.includes(".recap-card{") && styles.includes("@media(max-width:560px){.recap-library"), "recap cards must use the premium responsive light design");
-console.log("PRYNCE SPORT QA PASS — 74 assertions");
+assert.ok(liveCss.includes("#video-placeholder[hidden]{display:none!important}"), "live player placeholder must respect the native hidden state after video launch");
+console.log("PRYNCE SPORT QA PASS — 75 assertions");
