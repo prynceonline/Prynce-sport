@@ -94,7 +94,7 @@ assert.ok(player.includes('aria-label="PLAY SPORTYTV LIVE · OFFICIAL CHANNEL"')
 assert.ok(playerCss.includes('.channel-choice[data-channel="sportytv"] .channel-card-arrow') && playerCss.includes("background:#fff;color:#241333"), "SportyTV PLAY action must remain visually distinct on the big-screen card");
 assert.ok(home.indexOf('<section class="fixture-spotlight"') < home.indexOf('<section class="fan-quickstart"'), "featured match card must appear immediately after the hero, above quick-start cards");
 assert.ok(home.includes('<meta name="theme-color" content="#ffffff">'), "homepage browser chrome must use the premium light theme");
-assert.ok(styles.includes("color-scheme:light") && styles.includes("body.sports-home{background:#f5f5f7;color:#17171d}"), "homepage must use the light premium palette");
+assert.ok(styles.includes("body.sports-home{color-scheme:light;background:#f5f5f7;color:#17171d}"), "homepage must use the light premium palette");
 assert.ok(styles.includes(".fixture-spotlight{min-height:410px") && styles.includes(".fixture-team-crest{background:#fff"), "featured match card must use the clean light match presentation");
 assert.ok(styles.includes(".sports-home .topbar{position:sticky") && styles.includes("background:rgba(255,255,255,.94)"), "homepage header must use premium sticky light navigation");
 console.log("PRYNCE SPORT QA PASS — 67 assertions");
