@@ -370,6 +370,9 @@ test.describe("PSS homepage artwork and free replay upgrade", () => {
     await expect(premium.locator('a[href="https://play.google.com/store/apps/details?id=com.supersport.android.phone"]')).toHaveCount(1);
     await expect(premium).toContainText("SUPERSPORT KICKOFF · CH 227");
     await expect(premium).toContainText("SUPERSPORT AFRICA · CH 228");
+    await expect(premium).toContainText("SUPERSPORT BLITZ · CH 220");
+    await expect(premium).toContainText("SUPERSPORT LALIGA · CH 224");
+    await expect(premium.locator('a[href="https://www.dstv.com/en-gh/new-dstv-packages/stream/sports/"]')).toHaveCount(1);
     await expect(page.locator("#home-sportytv-frame")).toHaveAttribute("loading", "eager");
   });
 
