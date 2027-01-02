@@ -125,8 +125,9 @@ assert.ok(player.includes("./index.html#match-recaps") && appJs.includes("1highl
 const inlineHomepageScripts = [...home.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 assert.equal(inlineHomepageScripts.length, 1, "homepage must have one controlled inline feed script");
 assert.doesNotThrow(() => new Script(inlineHomepageScripts[0][1]), "homepage feed script must parse as valid JavaScript");
-assert.ok(home.includes('id="home-watch-poster"') && home.includes('id="load-home-sportytv"'), "homepage must show a clear, real-photo poster before loading a live preview");
-assert.ok(/<iframe id="home-sportytv-frame"[^>]*\shidden(?:\s|>)/.test(home) && !/<iframe id="home-sportytv-frame"[^>]*\ssrc=/.test(home), "homepage must not request a broadcaster video or consume data before fan action");
+assert.ok(home.includes('id="home-watch-poster"') && /id="home-watch-poster"[^>]*hidden/.test(home), "homepage must keep its branded poster available as a fallback, not cover the live player");
+assert.ok(/<iframe id="home-sportytv-frame"[^>]*src="https:\/\/www\.youtube-nocookie\.com\/embed\/live_stream\?channel=UCwu87p766uwEyzG1p8dEMlg&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=1&amp;rel=0"[^>]*loading="eager"/.test(home), "homepage must eagerly request the official muted autoplay SportyTV live channel");
+assert.ok(home.includes("SPORTYTV LIVE · AUTO-PLAY REQUESTED"), "homepage must clearly identify the automatic official live-feed request");
 assert.ok(home.includes("loadButton?.addEventListener") && home.includes("frame.hidden=false") && home.includes("poster.hidden=true"), "official preview must load only after an explicit fan action");
 assert.ok(home.includes("video playback is not confirmed") && home.includes("PREVIEW UNAVAILABLE"), "homepage must not confuse an iframe page load with confirmed video playback");
 assert.ok(styles.includes(".home-watch-poster") && styles.includes(".home-watch-poster-copy>button:focus-visible") && styles.includes("@media(max-width:640px){.home-watch-poster-copy"), "live preview poster must be responsive and keyboard accessible");
