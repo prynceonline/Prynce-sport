@@ -54,7 +54,7 @@ assert.ok(player.includes("channel-card-art") && player.includes("All_Blacks_vs_
 assert.equal(count(player, /<article class="provider-card(?: provider-featured)?">/g), 9, "cinema must retain nine provider cards");
 assert.ok(player.includes('role="group" aria-label="Official sports broadcaster choices"'), "broadcaster grid must be labelled for assistive technology");
 assert.ok(player.includes('preload="none"'), "video must not preload before user action");
-assert.ok(player.includes("player.js?v=20270102-pss-channel-filters"), "cinema script must cache-bust channel filters");
+assert.ok(player.includes("player.js?v=20270102-pss-mobile-screen-fix-1"), "cinema script must cache-bust channel filters");
 assert.ok(player.includes("styles.css?v=20270102-pss-big-screen-replay") && player.includes("player.css?v=20270102-pss-big-screen-replay"), "big-screen pages must cache-bust the updated global and player stylesheets");
 assert.equal(count(player, /data-category="(?:football|multi)"/g), 10, "all ten official broadcaster cards must have a discovery category");
 assert.ok(player.includes("data-channel-filter=\"football\"") && player.includes("data-channel-filter=\"multi\"") && playerJs.includes("applyChannelFilters"), "big-screen destination filters must combine with local search");
