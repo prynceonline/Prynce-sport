@@ -53,3 +53,8 @@ assert.ok(styles.includes(".sports-home .home-match-matchup b{color:#f2eaff") &&
 const serviceWorker = await read("frontend/service-worker.js");
 assert.ok(serviceWorker.includes("prynce-sport-shell-v8"), "service worker must refresh the cached homepage after the MAX TV repair");
 assert.ok(home.includes("psl-max-tv-repair-13"), "homepage must bust the stale mobile stylesheet cache");
+
+assert.ok(home.includes('maxsports:{src:youtube(maxSportsVideo)') && home.includes('maxSportsVideo="tAVzcXVQ-tA"'), "MAX Sports fallback must play the exact verified football highlight, not an unrestricted mixed-content playlist");
+assert.ok(home.includes("This is a recorded highlight, not a live match."), "MAX Sports fallback must clearly distinguish highlights from live broadcasts");
+assert.ok(home.includes("psl-max-tv-repair-14"), "homepage must refresh the exact-match highlight player assets");
+assert.ok(serviceWorker.includes("prynce-sport-shell-v9"), "service worker must refresh cached app files after the MAX Sports content correction");
