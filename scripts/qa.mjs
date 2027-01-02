@@ -22,17 +22,23 @@ assert.equal(count(home, /class="sport-launch-image"/g), 4, "all sport cards mus
 assert.ok(home.includes("thumb.wikimedia.org/"), "homepage artwork must use direct optimised Wikimedia thumbnails");
 assert.ok(home.includes("All_Blacks_vs_Argentina_-_10_August_2024.jpg"), "more-sports card must use real rugby match photography");
 assert.ok(!home.includes("Special:FilePath"), "homepage must not rely on redirect-style Commons file paths");
-assert.ok(home.includes("app.js?v=20270102-pss-matchcards"), "homepage must cache-bust the match card renderer");
+assert.ok(home.includes("app.js?v=20270102-pss-flagship-cards"), "homepage must cache-bust the flagship card renderer");
+assert.equal(count(home, /class="hero-mini-card"/g), 2, "homepage hero must show two additional real-photo sport cards");
+assert.ok(home.includes("hero-photo-stack") && home.includes("Basketball_Game_TD_Garden.jpg") && home.includes("AG_23_Tennis_50.jpg"), "homepage hero stack must use real basketball and tennis photography");
+assert.ok(!home.includes('alt="El Wak Stadium during a Ghana Premier League match"'), "rugby artwork must have accurate alternative text");
 assert.ok(home.includes("Basketball · data integration pending") && home.includes("Tennis · data integration pending"), "unsupported fixture feeds must not be presented as working filters");
 assert.ok(home.includes("Current fixture provider: OpenLigaDB football competitions"), "match data scope must be disclosed");
 assert.ok(uniqueIds(home), "homepage IDs must be unique");
 
 assert.equal(count(player, /class="channel-choice/g), 10, "cinema must show ten broadcaster destinations");
 assert.equal(count(player, /class="channel-brand-mark"/g), 10, "every broadcaster destination must have an identity mark");
+assert.equal(count(player, /class="channel-card-art"/g), 10, "all broadcaster choices must use real photographic card artwork");
+assert.ok(player.includes("channel-card-art") && player.includes("All_Blacks_vs_Argentina") && player.includes("Basketball_Game_TD_Garden"), "big-screen broadcaster cards must use the licensed sports photo library");
 assert.equal(count(player, /<article class="provider-card(?: provider-featured)?">/g), 9, "cinema must retain nine provider cards");
 assert.ok(player.includes('role="group" aria-label="Official sports broadcaster choices"'), "broadcaster grid must be labelled for assistive technology");
 assert.ok(player.includes('preload="none"'), "video must not preload before user action");
-assert.ok(player.includes("player.js?v=20270102-pss-tv-remote"), "cinema script must be cache-busted");
+assert.ok(player.includes("player.js?v=20270102-pss-artwork-rail"), "cinema script must be cache-busted");
+assert.ok(playerCss.includes(".channel-card-art") && playerCss.includes("@media(max-width:620px)"), "image-led broadcaster cards must be responsive");
 assert.ok(uniqueIds(player), "cinema IDs must be unique");
 
 assert.ok(appJs.includes("teamIconUrl"), "match cards must consume source-provided club crests");
@@ -49,4 +55,4 @@ assert.ok(styles.includes("@media(max-width:760px){.match-list"), "match cards m
 
 assert.ok(credits.includes("CC BY-SA 4.0"), "photography licence credits must remain visible");
 assert.ok(credits.includes("JaumeBG") && credits.includes("All Blacks vs Argentina"), "rugby photograph author and source must be credited");
-console.log("PRYNCE SPORT QA PASS — 27 assertions");
+console.log("PRYNCE SPORT QA PASS — 33 assertions");
