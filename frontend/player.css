@@ -203,3 +203,8 @@
 
 /* Remote-friendly destination category controls. */
 .channel-filter-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 15px}.channel-filter-toolbar button{min-height:38px;padding:0 14px;border:1px solid #624b78;border-radius:999px;background:#21152f;color:#e8ddf2;font:inherit;font-size:11px;font-weight:850;cursor:pointer}.channel-filter-toolbar button[aria-pressed=true]{background:#8b55ed;border-color:#c49bff;color:#fff}.channel-filter-toolbar button:focus-visible{outline:3px solid #f0dcff;outline-offset:3px}.channel-filter-empty{display:none;margin:10px 0;padding:18px;border:1px dashed #7e6197;border-radius:12px;color:#e0d6e9}.channel-filter-empty.is-visible{display:block}
+
+
+/* PSS one-touch screen control: make the official SportyTV PLAY action unmistakable. */
+.channel-choice[data-channel="sportytv"] .channel-card-arrow{padding:8px 11px;border:1px solid #ffffffb8;border-radius:999px;background:#fff;color:#241333;font-size:.62rem;font-weight:950;letter-spacing:.06em;box-shadow:0 4px 14px #0006}
+.channel-choice[data-channel="sportytv"]:focus-visible .channel-card-arrow{background:#eadcff;color:#241333}
