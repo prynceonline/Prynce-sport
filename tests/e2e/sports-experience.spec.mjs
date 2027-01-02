@@ -143,7 +143,6 @@ test.describe("PRYNCE SPORT homepage", () => {
   });
 
   test("one homepage PLAY tap loads the official SportyTV channel and keeps Watch navigation visible", async ({ page }) => {
-    await page.addStyleTag({ content: "#video-placeholder[hidden]{display:none!important}" });
     await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
     await page.route("https://www.youtube.com/**", route => route.fulfill({
       status: 200,
