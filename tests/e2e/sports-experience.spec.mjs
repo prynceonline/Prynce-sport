@@ -384,7 +384,7 @@ test.describe("PSS homepage artwork and free replay upgrade", () => {
     await page.route("https://api.openligadb.de/**", route => {
       const url = route.request().url();
       if (url.includes("/getavailableleagues/")) {
-        return route.fulfill({ json: [{ leagueName: "Premier League", leagueShortcut: "pl", leagueSeason: 2026 }] });
+        return route.fulfill({ json: [{ leagueName: "Premier League", leagueShortcut: "pl", leagueSeason: 2026, sport: { sportId: 1 } }] });
       }
       if (url.includes("/getmatchdata/pl/2026")) {
         return route.fulfill({ json: [{
@@ -396,8 +396,8 @@ test.describe("PSS homepage artwork and free replay upgrade", () => {
           matchIsFinished: false,
           matchIsRunning: true,
           matchResults: [{ resultOrderID: 1, pointsTeam1: 1, pointsTeam2: 0 }],
-          team1: { teamName: "Home City FC" },
-          team2: { teamName: "Away United" }
+          team1: { teamName: "Home City FC", teamIconUrl: "https://assets.example.test/home-city-crest.png" },
+          team2: { teamName: "Away United", teamIconUrl: "https://assets.example.test/away-united-crest.png" }
         }] });
       }
       return route.fulfill({ json: [] });
@@ -408,18 +408,19 @@ test.describe("PSS homepage artwork and free replay upgrade", () => {
     await expect(card).toContainText("LIVE NOW");
     await expect(card).toContainText("Home City FC");
     await expect(card).toContainText("Away United");
+    await expect(card.locator("img.home-team-art")).toHaveCount(2);
     await expect(page.locator("#home-watch-now")).toBeVisible();
   });
 
-  test("Max TV tab loads the verified official live channel inside the homepage player", async ({ page }) => {
+  test("Max TV tab loads the official live page inside the homepage player", async ({ page }) => {
     await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
-    await page.route("https://www.youtube-nocookie.com/**", route => route.fulfill({
-      status: 200, contentType: "text/html", body: "<!doctype html><title>Max TV official embed test</title>"
+    await page.route("https://max.com.gh/**", route => route.fulfill({
+      status: 200, contentType: "text/html", body: "<!doctype html><title>Max TV official live page test</title>"
     }));
     await page.goto("/");
     const frame = page.locator("#home-sportytv-frame");
     await page.getByRole("button", { name: /MAX TV GHANA/ }).click();
-    await expect(frame).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/live_stream.*channel=UCj46FV4TFrJncXCshjBbg3w/);
+    await expect(frame).toHaveAttribute("src", "https://max.com.gh/tv/");
     await expect(page.locator("#home-watch-now")).toBeVisible();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.locator('a[href="https://max.com.gh/tv/"]').first()).toBeVisible();
