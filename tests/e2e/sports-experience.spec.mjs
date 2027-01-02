@@ -96,10 +96,27 @@ test.describe("PRYNCE SPORT homepage", () => {
     await page.goto("/");
     const quick = page.locator("#quick-start");
     await expect(quick.getByRole("heading", { name: "What do you want to watch?" })).toBeVisible();
-    await expect(quick.getByRole("link", { name: /Watch sports/ })).toHaveAttribute("href", "./live.html");
+    await expect(quick.getByRole("link", { name: /Watch sports/ })).toHaveAttribute("href", "./live.html?play=sportytv#watch-title");
     await expect(quick.getByRole("link", { name: /Find a match/ })).toHaveAttribute("href", "#matches");
     await expect(quick.getByRole("link", { name: /Big screen/ })).toHaveAttribute("href", "./player.html");
     await expect(quick.locator(".fan-quick-card")).toHaveCount(3);
+  });
+
+  test("one homepage PLAY tap loads the official SportyTV channel and keeps Watch navigation visible", async ({ page }) => {
+    await page.route("https://www.youtube.com/**", route => route.fulfill({
+      status: 200,
+      contentType: "text/html",
+      body: "<!doctype html><title>Official SportyTV preview test</title>"
+    }));
+    await page.goto("/");
+    const playCard = page.locator("#quick-start").getByRole("link", { name: /Watch sports/ });
+    await playCard.click();
+    await expect(page).toHaveURL(/live\.html\?play=sportytv#watch-title$/);
+    const frame = page.locator("#sportytv-frame");
+    await expect(frame).toBeVisible();
+    await expect(frame).toHaveAttribute("src", /youtube\.com\/embed\/live_stream.*channel=UCwu87p766uwEyzG1p8dEMlg/);
+    await expect(page.locator("#video-placeholder")).toBeHidden();
+    await expect(page.locator(".fan-access-dock a[aria-current='page']")).toContainText("Watch");
   });
 
   test("shows a rich fixture spotlight with verified teams, crests, competition and kickoff", async ({ page }) => {
