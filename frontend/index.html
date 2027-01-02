@@ -21,9 +21,18 @@
 
   <main>
     <section class="home-watch-now" id="home-watch-now" aria-labelledby="home-watch-title">
-      <div class="home-watch-head"><div><p class="eyebrow"><span class="live-pulse"></span> YOUR FRONT-ROW SCREEN · SPORTYTV + MAX TV</p><h1 id="home-watch-title">OPEN. <em>PRESS PLAY.</em> WATCH.</h1><p>Live SportyTV and match highlights play in this screen. Choose a feed below. Max TV is one tap away too.</p></div><span class="home-watch-state" id="home-watch-state">SPORTYTV LIVE · OFFICIAL CHANNEL</span></div>
+      <div class="home-watch-head"><div><p class="eyebrow"><span class="live-pulse"></span> YOUR FRONT-ROW SCREEN · SPORTYTV + MAX TV</p><h1 id="home-watch-title">OPEN. <em>PRESS PLAY.</em> WATCH.</h1><p>Live SportyTV and match highlights play in this screen. Choose a feed below. Max TV is one tap away too.</p></div><span class="home-watch-state" id="home-watch-state">READY · TAP TO LOAD OFFICIAL PREVIEW</span></div>
       <div class="home-watch-frame home-tv-stage">
-        <iframe id="home-sportytv-frame" title="SportyTV official live channel" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCwu87p766uwEyzG1p8dEMlg&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div class="home-watch-poster" id="home-watch-poster">
+          <img src="https://static.wixstatic.com/media/b4e436_873372c8d28a415b9b7e297f9a5f4864~mv2.jpg" alt="Football supporters watching a live match" loading="lazy" decoding="async">
+          <div class="home-watch-poster-copy">
+            <span>OFFICIAL SPORTYTV CHANNEL</span>
+            <b>Live preview when a broadcast is available.</b>
+            <p>Choose the preview to request the official feed. If no live event is available, use the official channel or app below.</p>
+            <button id="load-home-sportytv" type="button">LOAD SPORTYTV PREVIEW ▶</button>
+          </div>
+        </div>
+        <iframe id="home-sportytv-frame" title="SportyTV official live channel preview" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
       </div>
       <div class="home-tv-switch" role="group" aria-label="Choose a live sports channel">
         <button type="button" class="home-tv-tab is-active" data-home-mode="live" aria-pressed="true"><b>▶ SPORTYTV LIVE</b><small>Play the official live feed here</small></button>
@@ -35,7 +44,7 @@
         <a class="home-watch-action home-watch-action-live" href="https://play.google.com/store/apps/details?id=com.sporty.android" target="_blank" rel="noopener noreferrer"><b>▶ WATCH LIVE IN SPORTYTV</b><small>Open / install official Android app</small></a>
         <a class="home-watch-action" href="https://sporty.com/football/matches/live" target="_blank" rel="noopener noreferrer"><b>● LIVE GAMES NOW</b><small>Official live match centre · scores</small></a>
         <a class="home-watch-action" href="https://www.youtube.com/@sportytvafrica/videos" target="_blank" rel="noopener noreferrer"><b>↺ MATCH HIGHLIGHTS</b><small>Official SportyTV video library</small></a>
-      </div>     <p class="home-watch-note" id="home-tv-note">Loading SportyTV’s official live channel. If no live event is scheduled, choose MATCH HIGHLIGHTS or open the live channel. Playback depends on current broadcast availability and regional rights.</p>
+      </div>     <p class="home-watch-note" id="home-tv-note">No video is loaded yet. Choose a channel to request its official preview. A loaded player page does not confirm that a live video is playing; availability depends on the broadcaster and your region.</p>
       <div class="home-live-match-cta"><div><span class="home-live-dot"></span><div><b>FIND A GAME PLAYING NOW</b><small>Live football scores and current events, refreshed by SportyTV.</small></div></div><a href="https://sporty.com/football/matches/live" target="_blank" rel="noopener noreferrer">OPEN LIVE MATCH CENTRE ↗</a></div>
 </section>
     <section class="editorial-hero">
@@ -284,21 +293,33 @@
 <script>
 (() => {
  const frame=document.getElementById("home-sportytv-frame");
+ const poster=document.getElementById("home-watch-poster");
+ const loadButton=document.getElementById("load-home-sportytv");
  const note=document.getElementById("home-tv-note");
  const state=document.getElementById("home-watch-state");
  const tabs=document.querySelectorAll("[data-home-mode]");
- if(!frame||!tabs.length)return;
+ if(!frame||!poster||!tabs.length)return;
  const feeds={
-  live:{src:"https://www.youtube-nocookie.com/embed/live_stream?channel=UCwu87p766uwEyzG1p8dEMlg&autoplay=1&mute=1&playsinline=1&controls=1&rel=0",title:"SportyTV official live channel",state:"SPORTYTV LIVE · OFFICIAL CHANNEL",note:"SportyTV official live feed. It plays here when the channel is broadcasting and the stream is available in Ghana. Autoplay is muted where the browser permits; tap play or unmute."},
-  highlights:{src:"https://www.youtube-nocookie.com/embed/tDSPqqH0t04?autoplay=1&mute=1&playsinline=1&controls=1&rel=0",title:"SportyTV official match highlights",state:"SPORTYTV HIGHLIGHTS · MATCH VIDEO",note:"SportyTV matchday video. If this individual video is unavailable in your country, open the official highlights library below."},
-  maxtv:{src:"https://max.com.gh/tv/",title:"Max TV Ghana official live television",state:"MAX TV GHANA · LIVE TV",note:"Loading Max TV’s official live-TV page. If its player blocks embedding, use the OPEN MAX TV link to watch directly on its website."}
+  live:{src:"https://www.youtube-nocookie.com/embed/live_stream?channel=UCwu87p766uwEyzG1p8dEMlg&autoplay=1&mute=1&playsinline=1&controls=1&rel=0",title:"SportyTV official live channel preview",state:"SPORTYTV PREVIEW REQUESTED",note:"Requesting SportyTV’s official live preview. The video is not confirmed until playback begins. If the preview is unavailable, use the official live channel or SportyTV app below."},
+  highlights:{src:"https://www.youtube-nocookie.com/embed/tDSPqqH0t04?autoplay=1&mute=1&playsinline=1&controls=1&rel=0",title:"SportyTV official match highlights",state:"SPORTYTV HIGHLIGHTS · PREVIEW REQUESTED",note:"Requesting an official SportyTV highlight. If this video is unavailable in your country, open the official highlights library below."},
+  maxtv:{src:"https://max.com.gh/tv/",title:"Max TV Ghana official live television",state:"MAX TV GHANA · PAGE REQUESTED",note:"Requesting Max TV’s official live-TV page. If its player blocks embedding, use the official Max TV destination."}
  };
- tabs.forEach(tab=>tab.addEventListener("click",()=>{
-  const mode=tab.dataset.homeMode,feed=feeds[mode];if(!feed)return;
+ function loadFeed(mode){
+  const feed=feeds[mode];if(!feed)return;
+  frame.title=feed.title;frame.hidden=false;poster.hidden=true;
   if(frame.src!==feed.src)frame.src=feed.src;
-  frame.title=feed.title;if(note)note.textContent=feed.note;if(state)state.textContent=feed.state;
-  tabs.forEach(item=>{const active=item===tab;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
- }));
+  if(note)note.textContent=feed.note;if(state)state.textContent=feed.state;
+  tabs.forEach(item=>{const active=item.dataset.homeMode===mode;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
+ }
+ loadButton?.addEventListener("click",()=>loadFeed("live"));
+ tabs.forEach(tab=>tab.addEventListener("click",()=>loadFeed(tab.dataset.homeMode)));
+ frame.addEventListener("load",()=>{
+  if(!frame.hidden&&note)note.textContent="The official preview page loaded; video playback is not confirmed. If the player says unavailable, use the official live channel or SportyTV app below.";
+ });
+ frame.addEventListener("error",()=>{
+  if(note)note.textContent="The official preview could not load. Open SportyTV’s live channel or app using the links below.";
+  if(state)state.textContent="PREVIEW UNAVAILABLE · OFFICIAL LINKS BELOW";
+ });
 })();
 </script>
 </body>
