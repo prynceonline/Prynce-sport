@@ -49,6 +49,8 @@
       </div>
       <div class="home-watch-actions">
         <a class="home-watch-action home-watch-action-live" href="https://play.google.com/store/apps/details?id=com.sporty.android" target="_blank" rel="noopener noreferrer"><b>▶ INSTALL SPORTYTV APP</b><small>Official SportyTV Android app · free sports streams &amp; highlights</small></a>
+<a class="home-watch-action" href="https://max.com.gh/tv/" target="_blank" rel="noopener noreferrer"><b>▶ MAX TV GHANA · OFFICIAL WATCH LIVE ↗</b><small>Open MAX TV’s official live broadcast if embedding is restricted</small></a>
+<a class="home-watch-action" href="https://3news.com/live/tv3" target="_blank" rel="noopener noreferrer"><b>▶ TV3 GHANA · OFFICIAL WATCH LIVE ↗</b><small>Open Media General’s official TV3 live broadcast if embedding is restricted</small></a>
 <a class="home-watch-action" href="https://gpl.com.gh/watch" target="_blank" rel="noopener noreferrer"><b>▶ GHANA PREMIER LEAGUE LIVE ↗</b><small>Official match passes and authorised live coverage via GPL partners</small></a>
         <a class="home-watch-action" href="https://sporty.com/football/matches/live" target="_blank" rel="noopener noreferrer"><b>● LIVE GAMES NOW</b><small>Official live match centre · scores</small></a>
         <a class="home-watch-action" href="https://www.youtube.com/@sportytvafrica/videos" target="_blank" rel="noopener noreferrer"><b>↺ MATCH HIGHLIGHTS</b><small>Official SportyTV video library</small></a>
@@ -336,8 +338,8 @@
  const feeds={
   live:{src:youtube("live_stream?channel="+channel),title:"SportyTV official live channel",state:"SPORTYTV LIVE · CHECKING BROADCAST",note:"Trying SportyTV’s official live channel. If no live broadcast is available or YouTube rejects the embed, PRYNCE SPORT will switch to the official highlights playlist in this same player."},
   highlights:{src:youtube("videoseries?list="+uploads),title:"SportyTV latest official videos and match highlights",state:"SPORTYTV HIGHLIGHTS · LOADING",note:"Loading SportyTV’s official uploads playlist in the homepage player. Playback still depends on video availability, region and browser autoplay permissions."},
-  tv3:{src:youtube("live_stream?channel="+tv3Channel),title:"TV3 Ghana official live channel",state:"TV3 GHANA LIVE · CHECKING BROADCAST",note:"Trying the official TV3 Ghana live channel from Media General in this same homepage player. If no public YouTube live broadcast starts, use the official TV3 live page below."},
-  maxtv:{src:youtube("live_stream?channel="+maxChannel),title:"MAX TV GHANA official live channel",state:"MAX TV GHANA · CHECKING LIVE BROADCAST",note:"Trying the verified MAX TV GHANA live channel inside this same player. If no live YouTube broadcast starts, PRYNCE SPORT automatically switches to Max Sports highlights here."},
+  tv3:{src:"https://3news.com/live/tv3",officialPage:true,title:"TV3 Ghana official live television",state:"TV3 GHANA · OFFICIAL LIVE PLAYER",note:"Loading TV3’s official Media General live-TV page inside the PRYNCE SPORT player. If the broadcaster blocks embedding, use the official TV3 Watch Live link below."},
+  maxtv:{src:"https://max.com.gh/tv/",officialPage:true,title:"MAX TV Ghana official live television",state:"MAX TV GHANA · OFFICIAL LIVE PLAYER",note:"Loading MAX TV’s official live broadcast page inside the PRYNCE SPORT player. If the broadcaster blocks embedding, use the official MAX TV Watch Live link below."},
   maxsports:{src:youtube(maxSportsVideo),title:"MAX TV GHANA · Match Highlights | Malawi vs Ghana",state:"MAX SPORTS MATCH HIGHLIGHTS · LOADING",note:"Playing a verified football match highlight published by the official MAX TV GHANA channel. The full Max Sports playlist remains available below; this player starts with sports content rather than a general interview."}
  };
  let currentMode="live",player=null,apiRequested=false,fallbackUsed=false,maxFallbackUsed=false,playbackTimer=null;
@@ -379,10 +381,12 @@
   frame.title=feed.title;frame.hidden=false;poster.hidden=true;
   frame.src=feed.src;
   setStatus(feed.state,feed.note);selectTab(mode);
-  if(mode==="live"||mode==="highlights"||mode==="maxtv"||mode==="maxsports"||mode==="tv3")startYoutubeApi();
+  if(feed.officialPage){
+   setStatus(feed.state,"The official broadcaster page is loaded inside this player. Tap its play control if playback does not start automatically. Some broadcasters restrict third-party embedding; use the official Watch Live link below if the frame is blocked.");
+   return;
+  }
+  if(mode==="live"||mode==="highlights"||mode==="maxsports")startYoutubeApi();
   if(mode==="live")playbackTimer=setTimeout(()=>{if(currentMode==="live")fallbackToHighlights("No active SportyTV YouTube live broadcast started in the homepage player.");},10000);
-  if(mode==="maxtv")playbackTimer=setTimeout(()=>{if(currentMode==="maxtv")fallbackToMaxSports("No active Max TV live broadcast started in the player.");},12000);
-  if(mode==="tv3")playbackTimer=setTimeout(()=>{if(currentMode==="tv3")showPoster("No active public TV3 YouTube live broadcast started. Open the official TV3 Ghana live page below.");},12000);
  }
  function fallbackToHighlights(reason){
   if(currentMode!=="live"||fallbackUsed)return;
