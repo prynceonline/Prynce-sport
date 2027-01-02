@@ -1,0 +1,32 @@
+name: PRYNCE SPORT open-source QA
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prynce-sport-qa-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-and-runtime-syntax:
+    name: Static markup and JavaScript checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check frontend/app.js
+          node --check frontend/player.js
+      - name: Validate homepage, cinema and match cards
+        run: node scripts/qa.mjs
