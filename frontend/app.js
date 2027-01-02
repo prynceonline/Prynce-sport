@@ -68,9 +68,59 @@ function normaliseMatch(match, league) {
   };
 }
 
+
+function renderFixtureSpotlight(matches) {
+  const root = document.getElementById("fixture-spotlight");
+  if (!root) return;
+  const state = document.getElementById("spotlight-state");
+  const competition = document.getElementById("spotlight-competition");
+  const title = document.getElementById("fixture-spotlight-title");
+  const note = document.getElementById("spotlight-note");
+  const matchup = document.getElementById("spotlight-matchup");
+  const availability = document.getElementById("spotlight-availability");
+  const usable = matches.filter((match) => match.home && match.away && match.kickoff_at && !Number.isNaN(new Date(match.kickoff_at).getTime()));
+  const next = usable.find((match) => match.status !== "Finished") || usable[0];
+  if (!next) {
+    state.textContent = "MATCHDAY SPOTLIGHT";
+    competition.textContent = "Your selected competition";
+    title.innerHTML = "Your matchday.<br><em>Your front row seat.</em>";
+    note.textContent = "No fixture with complete team and kickoff details is available in the current date window.";
+    matchup.replaceChildren();
+    availability.textContent = "Fixture and broadcast details appear only when verified data is returned.";
+    return;
+  }
+  const kickoff = new Date(next.kickoff_at);
+  const isFinished = next.status === "Finished";
+  state.textContent = isFinished ? "FULL TIME · VERIFIED RESULT" : "UPCOMING FIXTURE";
+  competition.textContent = next.competition || "Football";
+  title.textContent = next.home + " vs " + next.away;
+  note.textContent = (isFinished ? "Completed fixture · " : "Kick-off · ") + kickoff.toLocaleString(undefined, { weekday:"short", day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" });
+  matchup.replaceChildren();
+  function teamNode(name, logoUrl) {
+    const team = document.createElement("div");
+    team.className = "fixture-team";
+    const crest = document.createElement("span");
+    crest.className = "fixture-team-crest";
+    const initials = String(name).trim().split(/\s+/).slice(0,2).map((part)=>part[0]).join("").toUpperCase();
+    crest.textContent = initials || "FC";
+    if (typeof logoUrl === "string" && /^https?:\/\//i.test(logoUrl)) {
+      const image = document.createElement("img");
+      image.src = logoUrl; image.alt = ""; image.width = 80; image.height = 80; image.loading = "lazy"; image.decoding = "async"; image.referrerPolicy = "no-referrer";
+      image.addEventListener("error", () => image.remove(), { once:true });
+      crest.replaceChildren(image);
+    }
+    const label = document.createElement("b"); label.textContent = name;
+    team.append(crest,label); return team;
+  }
+  const versus = document.createElement("span"); versus.className = "fixture-versus"; versus.textContent = isFinished && next.home_score != null && next.away_score != null ? next.home_score + " – " + next.away_score : "VS";
+  matchup.append(teamNode(next.home,next.homeLogo),versus,teamNode(next.away,next.awayLogo));
+  availability.textContent = "Official watch availability varies by match, country and rights-holder. Check authorised destinations before kickoff.";
+}
+
 function renderMatches(matches, providerName) {
   matchArea.replaceChildren();
   updateMatchSummary(matches);
+  renderFixtureSpotlight(matches);
   if (!matches.length) {
     showMessage("No fixtures in this date window", "The selected competition has no returned fixtures in the next or previous seven days. Choose another competition or date window.", providerName);
     return;
