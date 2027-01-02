@@ -7,7 +7,7 @@
   <meta name="description" content="PRYNCE SPORT — Ghana-first live sports TV, match centre and official broadcaster directory.">
   <title>PRYNCE SPORT — The Matchday Destination</title>
   <link rel="preconnect" href="https://static.wixstatic.com">
-  <link rel="stylesheet" href="./styles.css?v=20270102-psl-phase5-match-recaps">
+  <link rel="stylesheet" href="./styles.css?v=20270102-psl-phase6-creator-live">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 </head>
@@ -76,6 +76,42 @@
         </a>
       </div>
       <p class="fan-quick-note">A match can be watched when an authorised broadcaster carries it in your location. PRYNCE SPORT helps you find the right destination; it does not unlock paid or restricted streams.</p>
+    </section>
+
+    <section class="creator-live-hub" id="creator-live" aria-labelledby="creator-live-title">
+      <div class="creator-live-heading">
+        <div><p class="eyebrow">CREATOR LIVE · OFFICIAL TIKTOK ACCESS</p><h2 id="creator-live-title">Watch the game <em>with the creators.</em></h2><p>Open a creator's TikTok LIVE, or bring an official TikTok match highlight into PRYNCE SPORT.</p></div>
+        <span class="creator-live-badge"><i></i> CREATOR CHANNELS</span>
+      </div>
+      <div class="creator-live-grid">
+        <article class="creator-live-card creator-live-card-main">
+          <div class="creator-live-art">
+            <img src="https://static.wixstatic.com/media/b4e436_873372c8d28a415b9b7e297f9a5f4864~mv2.jpg" alt="Football fans watching a live match in a stadium" loading="lazy" decoding="async">
+            <span class="creator-live-art-shade"></span><span class="creator-live-art-tag">TIKTOK · LIVE</span>
+          </div>
+          <div class="creator-live-card-copy">
+            <p class="creator-live-label">WATCH ON THE OFFICIAL TIKTOK APP</p>
+            <h3>Find sports creators LIVE</h3>
+            <p>Enter a creator's TikTok username. If that creator is live and the stream is available to your account, open it directly on TikTok.</p>
+            <label class="creator-live-field" for="tiktok-creator-handle">TikTok username</label>
+            <div class="creator-live-input-row"><span aria-hidden="true">@</span><input id="tiktok-creator-handle" type="text" inputmode="text" autocomplete="off" maxlength="24" placeholder="creatorname" aria-describedby="tiktok-live-status"><button id="open-tiktok-creator-live" type="button">Open LIVE ↗</button></div>
+            <p class="creator-live-status" id="tiktok-live-status" aria-live="polite">TikTok LIVE opens on TikTok. A live broadcast is not embedded inside this page.</p>
+            <a class="creator-live-discover" href="https://www.tiktok.com/live" target="_blank" rel="noopener noreferrer">Explore TikTok LIVE ↗</a>
+          </div>
+        </article>
+        <article class="creator-highlight-card">
+          <div class="creator-highlight-top"><span class="creator-live-label">OFFICIAL TIKTOK POST PLAYER</span><span class="creator-highlight-icon" aria-hidden="true">▶</span></div>
+          <h3>Play match highlights here</h3>
+          <p>Paste a public TikTok video post URL from a club, league, broadcaster or creator. PRYNCE SPORT uses TikTok's official embedded player.</p>
+          <label class="creator-live-field" for="tiktok-highlight-url">TikTok highlight URL</label>
+          <input class="creator-highlight-url" id="tiktok-highlight-url" type="url" inputmode="url" autocomplete="url" placeholder="https://www.tiktok.com/@creator/video/..." aria-describedby="tiktok-highlight-status">
+          <label class="creator-autoplay-option"><input id="tiktok-highlight-autoplay" type="checkbox"><span><b>Autoplay my saved highlight muted</b><small>When you reopen PRYNCE SPORT on this device. Uses mobile data.</small></span></label>
+          <button class="creator-highlight-save" id="save-tiktok-highlight" type="button">Save highlight and play ▶</button>
+          <p class="creator-live-status" id="tiktok-highlight-status" aria-live="polite">No highlight connected yet. Add an official TikTok video post to start.</p>
+          <div class="creator-highlight-player" id="tiktok-highlight-player" hidden></div>
+        </article>
+      </div>
+      <p class="creator-live-rights">TikTok's official Embed Player supports public video posts and playlists, not a general third-party TikTok LIVE channel feed. LIVE viewing therefore opens TikTok. Creator eligibility, privacy, regional access and TikTok permissions still apply.</p>
     </section>
 
     <section class="sport-launch-rail" aria-label="Choose your sport">
@@ -212,7 +248,7 @@
 
   <footer class="sports-footer"><a class="brand" href="./"><span class="brand-mark">P</span><span>PRYNCE <b>SPORT</b></span></a><span>Ghana first · Global sports · Built for fans</span><span>© <span id="year"></span> PRYNCE SPORT</span><span id="install-status">Connected to the world.</span></footer>
   <script src="./config.js"></script>
-  <script src="./app.js?v=20270102-psl-phase5-match-recaps"></script>
+  <script src="./app.js?v=20270102-psl-phase6-creator-live"></script>
   <script src="./pwa.js"></script>
 </body>
 </html>

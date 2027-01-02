@@ -432,3 +432,87 @@ function filterDiscoveryCards() {
     : "Explore the cards below or search across sports, competitions and watch destinations.";
 }
 discoveryInput?.addEventListener("input", filterDiscoveryCards);
+
+
+/* TikTok creator LIVE hand-off and official post embeds.
+   TikTok LIVE itself is not exposed as a general embeddable stream by the public Embed Player. */
+(() => {
+  const handleInput = document.getElementById("tiktok-creator-handle");
+  const openLiveButton = document.getElementById("open-tiktok-creator-live");
+  const liveStatus = document.getElementById("tiktok-live-status");
+  const postInput = document.getElementById("tiktok-highlight-url");
+  const autoplayInput = document.getElementById("tiktok-highlight-autoplay");
+  const savePostButton = document.getElementById("save-tiktok-highlight");
+  const postStatus = document.getElementById("tiktok-highlight-status");
+  const player = document.getElementById("tiktok-highlight-player");
+  if (!handleInput || !openLiveButton || !postInput || !savePostButton || !player) return;
+
+  const storage = {
+    get(key) { try { return localStorage.getItem(key); } catch (_) { return null; } },
+    set(key, value) { try { localStorage.setItem(key, value); return true; } catch (_) { return false; } }
+  };
+  const cleanHandle = (value) => value.trim().replace(/^@/, "");
+  const validHandle = (value) => /^[A-Za-z0-9._]{2,24}$/.test(value);
+  const videoIdFromUrl = (value) => {
+    try {
+      const url = new URL(value.trim());
+      if (url.protocol !== "https:" || !/(^|\.)tiktok\.com$/i.test(url.hostname)) return null;
+      const match = url.pathname.match(/^\/@[A-Za-z0-9._]+\/video\/(\d+)\/?$/);
+      return match ? match[1] : null;
+    } catch (_) { return null; }
+  };
+  const mountOfficialPost = (videoId, autoplay) => {
+    player.replaceChildren();
+    const frame = document.createElement("iframe");
+    frame.title = "Official TikTok match highlight";
+    frame.src = "https://www.tiktok.com/player/v1/" + encodeURIComponent(videoId) +
+      "?controls=1&description=1&autoplay=" + (autoplay ? "1" : "0") + "&muted=" + (autoplay ? "1" : "0");
+    frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    frame.allowFullscreen = true;
+    frame.loading = "eager";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    player.append(frame);
+    player.hidden = false;
+  };
+
+  openLiveButton.addEventListener("click", () => {
+    const handle = cleanHandle(handleInput.value);
+    if (!validHandle(handle)) {
+      liveStatus.textContent = "Enter a TikTok username using letters, numbers, dots or underscores.";
+      handleInput.focus();
+      return;
+    }
+    const destination = "https://www.tiktok.com/@" + encodeURIComponent(handle) + "/live";
+    liveStatus.textContent = "Opening @" + handle + " on TikTok. The creator must be live for a broadcast to appear.";
+    window.open(destination, "_blank", "noopener,noreferrer");
+  });
+
+  savePostButton.addEventListener("click", () => {
+    const videoId = videoIdFromUrl(postInput.value);
+    if (!videoId) {
+      postStatus.textContent = "That link is not a supported public TikTok video post. Use a URL like tiktok.com/@creator/video/123456789.";
+      postInput.focus();
+      return;
+    }
+    const autoplay = Boolean(autoplayInput?.checked);
+    const saved = storage.set("prynce-sport-tiktok-highlight", videoId) &&
+      storage.set("prynce-sport-tiktok-highlight-autoplay", autoplay ? "1" : "0");
+    mountOfficialPost(videoId, autoplay);
+    postStatus.textContent = saved
+      ? "Official TikTok highlight connected on this device." + (autoplay ? " Muted autoplay is enabled for future visits." : " Autoplay is off.")
+      : "Highlight is playing for this visit, but this browser could not save your preference.";
+  });
+
+  const savedId = storage.get("prynce-sport-tiktok-highlight");
+  const savedAutoplay = storage.get("prynce-sport-tiktok-highlight-autoplay") === "1";
+  if (savedId && /^\d{8,25}$/.test(savedId)) {
+    postInput.value = "https://www.tiktok.com/player/v1/" + savedId;
+    if (autoplayInput) autoplayInput.checked = savedAutoplay;
+    if (savedAutoplay) {
+      mountOfficialPost(savedId, true);
+      postStatus.textContent = "Your saved official highlight is loading muted.";
+    } else {
+      postStatus.textContent = "Your saved highlight is ready. Press Save highlight and play to watch.";
+    }
+  }
+})();

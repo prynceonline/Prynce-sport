@@ -25,14 +25,14 @@ assert.equal(count(home, /class="sport-launch-image"/g), 4, "all sport cards mus
 assert.ok(home.includes("upload.wikimedia.org/") && !home.includes("thumb.wikimedia.org/"), "homepage sport photography must use the working Wikimedia upload host, not the broken thumb host");
 assert.ok(home.includes("All_Blacks_vs_Argentina_-_10_August_2024.jpg"), "more-sports card must use real rugby match photography");
 assert.ok(!home.includes("Special:FilePath"), "homepage must not rely on redirect-style Commons file paths");
-assert.ok(home.includes("app.js?v=20270102-pss-easy-access"), "homepage must cache-bust the matchday control room renderer");
+assert.ok(home.includes("app.js?v=20270102-psl-phase6-creator-live"), "homepage must cache-bust the matchday control room renderer");
 assert.ok(home.includes('id="fixture-spotlight"'), "homepage must include the image-led fixture spotlight card");
 assert.ok(home.includes('id="quick-start"'), "homepage must include the simple fan quick-start section");
 assert.ok(home.includes('href="./live.html"'), "quick-start must link to official sports destinations");
 assert.ok(home.includes('href="./player.html"'), "quick-start must link to the big-screen player");
 assert.ok(appJs.includes("function renderFixtureSpotlight"), "fixture spotlight must render from source-backed match data");
 assert.ok(appJs.includes("Official watch availability varies"), "fixture spotlight must disclose broadcaster availability");
-assert.ok(home.includes("styles.css?v=20270102-psl-phase4-premium-light"), "homepage must cache-bust the matchday dashboard styling");
+assert.ok(home.includes("styles.css?v=20270102-psl-phase6-creator-live"), "homepage must cache-bust the matchday dashboard styling");
 assert.ok(home.includes("MATCHDAY CONTROL ROOM") && home.includes("id=\"match-count\"") && home.includes("data-match-view=\"finished\""), "homepage must include source-backed matchday summary and fixture filters");
 assert.ok(appJs.includes("currentDate.getMonth() < 6") && appJs.includes("sportId") && appJs.includes("isTestEntry"), "competition discovery must resolve the current football season and exclude non-football/test records");
 assert.ok(appJs.includes("updateMatchSummary") && appJs.includes("matchIsFinished") && appJs.includes("refreshButton?.addEventListener") && home.includes("Refresh fixtures"), "matchday dashboard must derive counts from returned match data and expose refresh");
@@ -99,7 +99,7 @@ assert.ok(styles.includes("body.sports-home{color-scheme:light;background:#f5f5f
 assert.ok(styles.includes(".fixture-spotlight{min-height:410px") && styles.includes(".fixture-team-crest{background:#fff"), "featured match card must use the clean light match presentation");
 assert.ok(styles.includes(".sports-home .topbar{position:sticky") && styles.includes("background:rgba(255,255,255,.94)"), "homepage header must use premium sticky light navigation");
 assert.ok(home.includes('id="match-recaps"') && home.includes('id="recap-grid"') && home.includes("AFTER THE FINAL WHISTLE"), "homepage must include the automatic completed-match recap shelf");
-assert.ok(home.includes("Official clubs, leagues and broadcasters") && home.includes("Check the publisher before watching"), "recap shelf must explain official source discovery and rights limits");
+assert.ok(home.includes("from official clubs, leagues and broadcasters") && home.includes("Check the publisher before watching"), "recap shelf must explain official source discovery and rights limits");
 assert.ok(appJs.includes("function renderMatchRecaps") && appJs.includes("function buildOfficialRecapSearch") && appJs.includes('status === "Finished"'), "completed match cards must automatically populate recap discovery from finished results");
 assert.ok(appJs.includes("youtube.com/results?search_query=") && appJs.includes("official highlights full match replay"), "recap action must search for match-specific official highlights and replay results");
 assert.ok(appJs.includes("now - 30 * 24 * 60 * 60 * 1000") && appJs.includes(".slice(0, 8)"), "match centre must retain a 30-day recap window and show the eight newest completed matches");
@@ -107,4 +107,10 @@ assert.ok(appJs.includes('className = "match-recap-link"') && appJs.includes("Fi
 assert.ok(styles.includes(".recap-library{") && styles.includes(".recap-card{") && styles.includes("@media(max-width:560px){.recap-library"), "recap cards must use the premium responsive light design");
 assert.ok(liveHtml.includes("live.css?v=20270102-psl-phase5-hidden-state"), "live page must request the hidden-state fix without stale CSS");
 assert.ok(liveCss.includes("#video-placeholder[hidden]{display:none!important}"), "live player placeholder must respect the native hidden state after video launch");
-console.log("PRYNCE SPORT QA PASS — 75 assertions");
+assert.ok(home.includes('id="creator-live"') && home.includes('id="tiktok-creator-handle"') && home.includes('id="open-tiktok-creator-live"'), "homepage must provide a clear TikTok creator LIVE hand-off");
+assert.ok(home.includes('id="tiktok-highlight-url"') && home.includes('id="tiktok-highlight-autoplay"') && home.includes('id="tiktok-highlight-player"'), "homepage must include an official TikTok post player and optional muted autoplay controls");
+assert.ok(home.includes("TikTok's official Embed Player supports public video posts and playlists") && home.includes("LIVE viewing therefore opens TikTok"), "homepage must distinguish embeddable posts from non-embedded TikTok LIVE streams");
+assert.ok(appJs.includes("const videoIdFromUrl") && appJs.includes("https://www.tiktok.com/player/v1/") && appJs.includes("prynce-sport-tiktok-highlight-autoplay"), "TikTok highlight player must validate official post URLs and save optional autoplay preference");
+assert.ok(appJs.includes("https://www.tiktok.com/@") && appJs.includes("/live"), "creator LIVE action must open the selected creator's official TikTok LIVE destination");
+assert.ok(styles.includes(".creator-live-hub{") && styles.includes(".creator-live-card,.creator-highlight-card{") && styles.includes(".creator-highlight-card{") && styles.includes("@media(max-width:560px){.creator-live-hub"), "creator LIVE and highlight cards must use premium responsive real markup");
+console.log("PRYNCE SPORT QA PASS — 81 assertions");
