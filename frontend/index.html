@@ -44,6 +44,8 @@
         <a class="home-watch-action home-watch-action-live" href="https://play.google.com/store/apps/details?id=com.sporty.android" target="_blank" rel="noopener noreferrer"><b>▶ WATCH LIVE IN SPORTYTV</b><small>Open / install official Android app</small></a>
         <a class="home-watch-action" href="https://sporty.com/football/matches/live" target="_blank" rel="noopener noreferrer"><b>● LIVE GAMES NOW</b><small>Official live match centre · scores</small></a>
         <a class="home-watch-action" href="https://www.youtube.com/@sportytvafrica/videos" target="_blank" rel="noopener noreferrer"><b>↺ MATCH HIGHLIGHTS</b><small>Official SportyTV video library</small></a>
+        <a class="home-watch-action" href="https://max.com.gh/tv/" target="_blank" rel="noopener noreferrer"><b>▶ WATCH MAX TV LIVE ↗</b><small>Official Max TV Ghana live broadcast</small></a>
+        <a class="home-watch-action" href="https://www.youtube.com/@maxtvghana/videos" target="_blank" rel="noopener noreferrer"><b>▶ MAX TV SPORTS &amp; HIGHLIGHTS ↗</b><small>Verified MAX TV GHANA video library</small></a>
       </div>
       <section class="home-premium-sports" aria-labelledby="home-premium-title">
         <div class="home-premium-heading"><div><p class="eyebrow">OFFICIAL SUBSCRIBER SPORTS · GHANA</p><h2 id="home-premium-title">DStv &amp; SuperSport</h2><p>Open your authorised live sports service from this same home screen.</p></div><span class="home-premium-status">SUBSCRIBER ACCESS</span></div>
@@ -316,12 +318,13 @@
  if(!frame||!poster||!tabs.length)return;
  const channel="UCwu87p766uwEyzG1p8dEMlg";
  const uploads="UUwu87p766uwEyzG1p8dEMlg";
+ const maxChannel="UCj46FV4TFrJncXCshjBbg3w";
  const params="autoplay=1&mute=1&playsinline=1&controls=1&rel=0&enablejsapi=1";
  const youtube=(path)=>"https://www.youtube-nocookie.com/embed/"+path+(path.includes("?")?"&":"?")+params+"&origin="+encodeURIComponent(location.origin);
  const feeds={
   live:{src:youtube("live_stream?channel="+channel),title:"SportyTV official live channel",state:"SPORTYTV LIVE · CHECKING BROADCAST",note:"Trying SportyTV’s official live channel. If no live broadcast is available or YouTube rejects the embed, PRYNCE SPORT will switch to the official highlights playlist in this same player."},
   highlights:{src:youtube("videoseries?list="+uploads),title:"SportyTV latest official videos and match highlights",state:"SPORTYTV HIGHLIGHTS · LOADING",note:"Loading SportyTV’s official uploads playlist in the homepage player. Playback still depends on video availability, region and browser autoplay permissions."},
-  maxtv:{src:"https://max.com.gh/tv/",title:"Max TV Ghana official live television",state:"MAX TV GHANA · OFFICIAL PLAYER",note:"Loading Max TV’s official live-TV page in this homepage player. If Max TV prevents embedding, use the official Max TV watch link below."}
+  maxtv:{src:youtube("live_stream?channel="+maxChannel),title:"MAX TV GHANA official live channel",state:"MAX TV GHANA · CHECKING LIVE BROADCAST",note:"Trying the verified MAX TV GHANA live channel inside this same player. If no live YouTube broadcast is active or embedding is unavailable, use WATCH MAX TV LIVE below for the official website stream."}
  };
  let currentMode="live",player=null,apiRequested=false,fallbackUsed=false;
  function setStatus(label,message){
@@ -333,7 +336,19 @@
  }
  function showPoster(message){
   frame.hidden=true;poster.hidden=false;
-  setStatus("PREVIEW UNAVAILABLE · OFFICIAL LINKS BELOW",message+" video playback is not confirmed until the player reports that it is playing.");
+  const label=poster.querySelector(".home-watch-poster-copy>span");
+  const heading=poster.querySelector(".home-watch-poster-copy>b");
+  const button=poster.querySelector("#load-home-sportytv");
+  if(currentMode==="maxtv"){
+   if(label)label.textContent="VERIFIED MAX TV GHANA CHANNEL";
+   if(heading)heading.textContent="MAX TV live broadcast when available.";
+   if(button){button.textContent="RETRY MAX TV LIVE ▶";button.onclick=()=>loadFeed("maxtv");}
+  }else{
+   if(label)label.textContent="OFFICIAL SPORTYTV CHANNEL";
+   if(heading)heading.textContent="Live preview when a broadcast is available.";
+   if(button){button.textContent="LOAD SPORTYTV PREVIEW ▶";button.onclick=()=>loadFeed("live");}
+  }
+  setStatus("PREVIEW UNAVAILABLE · OFFICIAL LINKS BELOW",message+" Video playback is not confirmed until the player reports that it is playing.");
  }
  function loadFeed(mode){
   const feed=feeds[mode];if(!feed)return;
@@ -341,8 +356,7 @@
   frame.title=feed.title;frame.hidden=false;poster.hidden=true;
   frame.src=feed.src;
   setStatus(feed.state,feed.note);selectTab(mode);
-  if(mode==="live")startYoutubeApi();
-  else if(mode==="highlights")startYoutubeApi();
+  if(mode==="live"||mode==="highlights"||mode==="maxtv")startYoutubeApi();
  }
  function fallbackToHighlights(reason){
   if(currentMode!=="live"||fallbackUsed)return;
@@ -351,7 +365,7 @@
   loadFeed("highlights");
  }
  function startYoutubeApi(){
-  if(apiRequested||currentMode==="maxtv")return;
+  if(apiRequested)return;
   apiRequested=true;
   if(window.YT&&window.YT.Player){attachYoutubePlayer();return;}
   const existing=document.querySelector('script[data-prynce-youtube-api]');
@@ -363,7 +377,7 @@
   document.head.appendChild(script);
  }
  function attachYoutubePlayer(){
-  if(!window.YT||!window.YT.Player||currentMode==="maxtv")return;
+  if(!window.YT||!window.YT.Player)return;
   try{
    player=new window.YT.Player(frame,{
     events:{
@@ -373,11 +387,14 @@
        setStatus("SPORTYTV LIVE · PLAYING", "SportyTV’s official live player reports that playback has started.");
       else if(currentMode==="highlights"&&event.data===window.YT.PlayerState.PLAYING)
        setStatus("SPORTYTV HIGHLIGHTS · PLAYING", "SportyTV’s official video player reports that a highlight is playing.");
+      else if(currentMode==="maxtv"&&event.data===window.YT.PlayerState.PLAYING)
+       setStatus("MAX TV GHANA · PLAYING", "The verified MAX TV GHANA YouTube player reports that its live broadcast has started.");
      },
      onError:event=>{
       const message="YouTube could not play this official feed (error "+event.data+").";
       if(currentMode==="live")fallbackToHighlights(message);
       else if(currentMode==="highlights")showPoster(message+" Open the official SportyTV video library below.");
+      else if(currentMode==="maxtv")showPoster(message+" Open the official Max TV live website below.");
      },
      onAutoplayBlocked:()=>setStatus(currentMode==="live"?"SPORTYTV LIVE · TAP PLAY":"SPORTYTV HIGHLIGHTS · TAP PLAY","Your browser blocked automatic playback. Tap Play in the video controls; the video remains in this homepage player.")
     }
@@ -385,14 +402,14 @@
   }catch(error){
    if(currentMode==="live")fallbackToHighlights("The embedded player could not initialise.");
    else if(currentMode==="highlights")showPoster("The embedded player could not initialise. Open the official SportyTV video library below.");
+   else if(currentMode==="maxtv")showPoster("The embedded Max TV player could not initialise. Open the official Max TV live website below.");
   }
  }
  window.onYouTubeIframeAPIReady=attachYoutubePlayer;
  loadButton?.addEventListener("click",()=>loadFeed("live"));
  tabs.forEach(tab=>tab.addEventListener("click",()=>loadFeed(tab.dataset.homeMode)));
  frame.addEventListener("load",()=>{
-  if(currentMode==="maxtv")setStatus("MAX TV · PAGE LOADED","Max TV’s official page loaded in the homepage frame. The broadcaster controls the stream; page load alone does not confirm video playback.");
-  else if(window.YT&&window.YT.Player)attachYoutubePlayer();
+  if(window.YT&&window.YT.Player)attachYoutubePlayer();
  });
  frame.addEventListener("error",()=>{
   if(currentMode==="live")fallbackToHighlights("The official SportyTV live page could not load.");
