@@ -136,4 +136,9 @@ assert.ok(home.includes("SUPERSPORT KICKOFF · CH 227") && home.includes("SUPERS
 assert.ok(home.includes('href="https://www.dstv.com/en-gh/news/151987/new-dstv-packages-ghana-complete-guide/"') && home.includes("from GHS250/month") && home.includes("every Premier League and Champions League match"), "homepage must link to the current official Ghana DStv Sports package guide and accurately describe its coverage");
 assert.ok(home.includes("require the relevant active subscription") && home.includes("do not unlock paid channels"), "premium channel access must disclose account and rights restrictions");
 assert.ok(styles.includes(".home-watch-poster") && styles.includes(".home-watch-poster-copy>button:focus-visible") && styles.includes("@media(max-width:640px){.home-watch-poster-copy"), "live preview poster must be responsive and keyboard accessible");
-console.log("PRYNCE SPORT QA PASS — 101 assertions");
+assert.ok(home.includes('const maxChannel="UCj46FV4TFrJncXCshjBbg3w"'), "homepage must use the verified MAX TV GHANA YouTube channel ID");
+assert.ok(home.includes('maxtv:{src:youtube("live_stream?channel="+maxChannel)'), "Max TV tab must load the official channel live endpoint inside the homepage player, not iframe the blocked website page");
+assert.ok(home.includes('href="https://max.com.gh/tv/"') && home.includes('href="https://www.youtube.com/@maxtvghana/videos"'), "Max TV official live website and verified video library must remain available as fallback links");
+assert.ok(home.includes('MAX TV GHANA · PLAYING') && home.includes('MAX TV live broadcast when available'), "Max TV playback status must depend on the official player state and use an honest fallback poster");
+assert.ok(home.includes('currentMode==="maxtv"?"MAX TV GHANA · TAP PLAY"'), "Max TV autoplay-blocked state must instruct viewers to tap play in the same player");
+console.log("PRYNCE SPORT QA PASS — 106 assertions");
