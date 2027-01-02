@@ -9,7 +9,7 @@ const [home, styles, app, player, playerCss, playerJs, credits] = await Promise.
   read("frontend/artwork-credits.html")
 ]);
 const count = (source, pattern) => (source.match(pattern) || []).length;
-const ids = [...home.matchAll(/\\bid="([^"]+)"/g)].map((m) => m[1]);
+const ids = [...home.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
 assert.equal(ids.length, new Set(ids).size, "homepage IDs must be unique");
 assert.ok(home.includes('id="home-sportytv-frame"'), "homepage must open on the live TV player");
 assert.ok(home.includes('id="home-match-cards"'), "live match shelf must sit on the homepage");
@@ -19,17 +19,17 @@ assert.ok(home.includes('id="home-refresh-matches"') && app.includes("prynce:ref
 assert.ok(home.includes("home-live-matches") && home.indexOf("home-live-matches") < home.indexOf("home-tv-switch"), "live games must appear before channel controls");
 assert.ok(!home.includes("fan-access-dock") && !home.includes("sports-footer"), "homepage must not show navigation dock or decorative footer");
 assert.ok(!home.includes("home-premium-sports") && !home.includes("home-watch-actions"), "homepage must not show promotional directories");
-assert.equal(count(home, /<section\\b/g), 2, "homepage must contain only the player and live-games sections");
+assert.equal(count(home, /<section\b/g), 2, "homepage must contain only the player and live-games sections");
 assert.ok(app.includes('match.status === "Live"'), "homepage must only show provider-confirmed live games");
 assert.ok(app.includes("teamIconUrl") && app.includes("home-team-art"), "live match cards must use provider-supplied team crests");
 assert.ok(app.includes("liveLeagueSet = availableLeagues.slice(0, 24)"), "homepage must query multiple football competitions");
 assert.ok(app.includes("Promise.allSettled"), "failed competition feeds must not prevent other live feeds loading");
-assert.ok(app.includes("document.visibilityState === \"visible\""), "live scores must refresh only while the app is visible");
+assert.ok(app.includes('document.visibilityState === "visible"'), "live scores must refresh only while the app is visible");
 assert.ok(styles.includes(".home-tv-stage:fullscreen") && styles.includes(".home-match-tools"), "compact theatre and match controls must be styled");
-assert.ok(player.includes("class=\\"channel-choice") && playerJs.includes("Android TV / keyboard remote navigation"), "existing big-screen player and remote support must remain");
+assert.ok(player.includes('class="channel-choice') && playerJs.includes("Android TV / keyboard remote navigation"), "existing big-screen player and remote support must remain");
 assert.ok(playerCss.includes(".channel-card-art"), "existing broadcaster artwork must remain");
 assert.ok(credits.includes("CC BY-SA 4.0"), "photography credits must remain");
-const scripts = [...home.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
+const scripts = [...home.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 assert.equal(scripts.length, 1, "homepage must have one controlled inline player script");
 assert.doesNotThrow(() => new Script(scripts[0][1]), "homepage inline player script must parse");
 console.log("PRYNCE SPORT focused live-screen QA passed.");
