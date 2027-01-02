@@ -144,7 +144,7 @@
    return;
   }
   if(["live","highlights","maxsports","onua","joyprime","ghone"].includes(mode))startYoutubeApi();
-  if(mode==="live")playbackTimer=setTimeout(()=>{if(currentMode==="live")fallbackToHighlights("No active SportyTV YouTube live broadcast started in the homepage player.");},10000);
+  if(mode==="live")playbackTimer=setTimeout(()=>{if(currentMode==="live")fallbackToHighlights("No active SportyTV YouTube live broadcast started in the homepage player after 25 seconds.");},25000);
  }
  function fallbackToHighlights(reason){
   if(currentMode!=="live"||fallbackUsed)return;
