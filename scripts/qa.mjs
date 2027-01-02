@@ -26,7 +26,7 @@ assert.equal(count(home, /class="sport-launch-image"/g), 5, "all sport cards mus
 assert.ok(home.includes("upload.wikimedia.org/") && !home.includes("thumb.wikimedia.org/"), "homepage sport photography must use the working Wikimedia upload host, not the broken thumb host");
 assert.ok(home.includes("All_Blacks_vs_Argentina_-_10_August_2024.jpg"), "more-sports card must use real rugby match photography");
 assert.ok(!home.includes("Special:FilePath"), "homepage must not rely on redirect-style Commons file paths");
-assert.ok(home.includes("app.js?v=20270102-pss-home-live-match-cards-2"), "homepage must cache-bust the matchday control room renderer");
+assert.ok(home.includes("app.js?v=20270102-pss-home-live-match-cards-3"), "homepage must cache-bust the matchday control room renderer");
 assert.ok(home.includes('id="fixture-spotlight"'), "homepage must include the image-led fixture spotlight card");
 assert.ok(home.includes('id="home-match-cards"') && home.includes('id="home-match-status"'), "homepage must display match cards and data status directly below the player");
 assert.ok(appJs.includes("function renderHomeMatchPreview") && appJs.includes('match.matchIsRunning ? "Live"'), "homepage match cards must use provider-supplied live status and verified match data");
