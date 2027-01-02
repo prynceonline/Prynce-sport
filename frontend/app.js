@@ -271,7 +271,14 @@ function renderMatchRecaps(matches) {
     const kickoff = new Date(match.kickoff_at); date.dateTime = kickoff.toISOString(); date.textContent = kickoff.toLocaleDateString(undefined, { day:"numeric", month:"short", year:"numeric" });
     const action = document.createElement("a"); action.className = "recap-watch"; action.href = buildOfficialRecapSearch(match); action.target = "_blank"; action.rel = "noopener noreferrer"; action.textContent = "Find official recap ▶";
     action.setAttribute("aria-label", "Find official highlights or replay for " + match.home + " versus " + match.away);
-    card.append(top, matchup, date, action); grid.append(card);
+    const directoryAction = document.createElement("a");
+    directoryAction.className = "recap-watch recap-directory";
+    directoryAction.href = "https://1highlight.com/";
+    directoryAction.target = "_blank";
+    directoryAction.rel = "noopener noreferrer";
+    directoryAction.textContent = "Browse free official videos ↗";
+    directoryAction.setAttribute("aria-label", "Browse free official football and basketball videos");
+    card.append(top, matchup, date, action, directoryAction); grid.append(card);
   });
 }
 

@@ -42,7 +42,7 @@ test.describe("PRYNCE SPORT homepage", () => {
     await search.fill("SportyTV");
     await expect(page.locator(".broadcast-card:visible")).toHaveCount(2);
     await search.fill("");
-    await expect(page.locator(".sport-launch-card:visible")).toHaveCount(4);
+    await expect(page.locator(".sport-launch-card:visible")).toHaveCount(5);
     await expect(page.locator(".global-sport-card:visible")).toHaveCount(4);
   });
 
@@ -163,7 +163,7 @@ test.describe("PRYNCE SPORT homepage", () => {
   });
 
 
-  test("shows three simple, large routes to watch, find fixtures and open the big screen", async ({ page }) => {
+  test("shows four simple, large routes to play, find fixtures, watch again and open the big screen", async ({ page }) => {
     await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
     await page.goto("/");
     const quick = page.locator("#quick-start");
@@ -171,7 +171,7 @@ test.describe("PRYNCE SPORT homepage", () => {
     await expect(quick.getByRole("link", { name: /Watch sports/ })).toHaveAttribute("href", "./live.html?play=sportytv#watch-title");
     await expect(quick.getByRole("link", { name: /Find a match/ })).toHaveAttribute("href", "#matches");
     await expect(quick.getByRole("link", { name: /Big screen/ })).toHaveAttribute("href", "./player.html");
-    await expect(quick.locator(".fan-quick-card")).toHaveCount(3);
+    await expect(quick.locator(".fan-quick-card")).toHaveCount(4);
   });
 
   test("one homepage PLAY tap loads the official SportyTV channel and keeps Watch navigation visible", async ({ page }) => {
@@ -305,5 +305,44 @@ test.describe("Published Wix experience", () => {
     await expect(page.locator(".channel-choice:visible")).toHaveCount(8);
     await page.getByRole("button", { name: "Multi-sport", exact: true }).click();
     await expect(page.locator(".channel-choice:visible")).toHaveCount(2);
+  });
+
+  test("published Wix homepage serves the five sports cards and four simple quick actions", async ({ page }) => {
+    await page.goto(liveHome, { waitUntil: "domcontentloaded" });
+    await expect(page.locator(".sport-launch-card")).toHaveCount(5);
+    await expect(page.locator(".fan-quick-card")).toHaveCount(4);
+    await expect(page.locator(".recap-library-actions a")).toHaveCount(2);
+    await expect(page.locator(".fan-quick-recaps")).toHaveAttribute("href", "#match-recaps");
+  });
+
+  test("published Wix big-screen page serves all six free sports and replay destinations", async ({ page }) => {
+    await page.goto(liveHome + "player.html", { waitUntil: "domcontentloaded" });
+    await expect(page.locator(".arena-shortcuts-grid > a")).toHaveCount(6);
+    await expect(page.locator(".arena-shortcuts-grid a[href='https://1highlight.com/']")).toHaveCount(1);
+    await expect(page.locator(".arena-shortcuts-grid a[href='https://eurovisionsport.com/en']")).toHaveCount(1);
+    await expect(page.locator('img[src*="thumb.wikimedia.org"]')).toHaveCount(0);
+  });
+});
+
+
+test.describe("PSS homepage artwork and free replay upgrade", () => {
+  test("homepage shows five real-photo sports and four simple one-tap actions", async ({ page }) => {
+    await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
+    await page.goto("/");
+    await expect(page.locator(".sport-launch-card")).toHaveCount(5);
+    await expect(page.locator(".fan-quick-card")).toHaveCount(4);
+    await expect(page.locator(".sport-launch-card").filter({ hasText: "Boxing" })).toHaveCount(1);
+    await expect(page.locator(".fan-quick-recaps")).toHaveAttribute("href", "#match-recaps");
+    await expect(page.locator(".fan-quick-screen")).toContainText("Big screen");
+  });
+
+  test("big-screen rail exposes boxing, free replays and working Wikimedia image URLs", async ({ page }) => {
+    await page.goto("/player.html");
+    await expect(page.locator(".arena-shortcuts-grid > a")).toHaveCount(6);
+    await expect(page.locator(".arena-shortcuts-grid")).toContainText("Boxing & combat");
+    await expect(page.locator(".arena-shortcuts-grid")).toContainText("Free live sports & replays");
+    await expect(page.locator(".arena-shortcuts-grid")).toContainText("Match highlights & replays");
+    await expect(page.locator('img[src*="thumb.wikimedia.org"]')).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Watch again ↗" })).toHaveAttribute("href", "./index.html#match-recaps");
   });
 });

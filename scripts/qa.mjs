@@ -20,19 +20,19 @@ const uniqueIds = (html) => {
   return ids.length === new Set(ids).size;
 };
 
-assert.equal(count(home, /class="sport-launch-card"/g), 4, "homepage must have four photographic sport cards");
-assert.equal(count(home, /class="sport-launch-image"/g), 4, "all sport cards must contain real image markup");
+assert.equal(count(home, /class="sport-launch-card"/g), 5, "homepage must have five photographic sport cards");
+assert.equal(count(home, /class="sport-launch-image"/g), 5, "all sport cards must contain real image markup");
 assert.ok(home.includes("upload.wikimedia.org/") && !home.includes("thumb.wikimedia.org/"), "homepage sport photography must use the working Wikimedia upload host, not the broken thumb host");
 assert.ok(home.includes("All_Blacks_vs_Argentina_-_10_August_2024.jpg"), "more-sports card must use real rugby match photography");
 assert.ok(!home.includes("Special:FilePath"), "homepage must not rely on redirect-style Commons file paths");
-assert.ok(home.includes("app.js?v=20270102-psl-phase6-creator-live"), "homepage must cache-bust the matchday control room renderer");
+assert.ok(home.includes("app.js?v=20270102-pss-home-replay-1"), "homepage must cache-bust the matchday control room renderer");
 assert.ok(home.includes('id="fixture-spotlight"'), "homepage must include the image-led fixture spotlight card");
 assert.ok(home.includes('id="quick-start"'), "homepage must include the simple fan quick-start section");
 assert.ok(home.includes('href="./live.html"'), "quick-start must link to official sports destinations");
 assert.ok(home.includes('href="./player.html"'), "quick-start must link to the big-screen player");
 assert.ok(appJs.includes("function renderFixtureSpotlight"), "fixture spotlight must render from source-backed match data");
 assert.ok(appJs.includes("Official watch availability varies"), "fixture spotlight must disclose broadcaster availability");
-assert.ok(home.includes("styles.css?v=20270102-psl-phase6-creator-live"), "homepage must cache-bust the matchday dashboard styling");
+assert.ok(home.includes("styles.css?v=20270102-pss-home-replay-1"), "homepage must cache-bust the matchday dashboard styling");
 assert.ok(home.includes("MATCHDAY CONTROL ROOM") && home.includes("id=\"match-count\"") && home.includes("data-match-view=\"finished\""), "homepage must include source-backed matchday summary and fixture filters");
 assert.ok(appJs.includes("currentDate.getMonth() < 6") && appJs.includes("sportId") && appJs.includes("isTestEntry"), "competition discovery must resolve the current football season and exclude non-football/test records");
 assert.ok(appJs.includes("updateMatchSummary") && appJs.includes("matchIsFinished") && appJs.includes("refreshButton?.addEventListener") && home.includes("Refresh fixtures"), "matchday dashboard must derive counts from returned match data and expose refresh");
@@ -45,7 +45,7 @@ assert.ok(home.includes("Basketball · data integration pending") && home.includ
 assert.ok(home.includes("Source: OpenLigaDB public football competition and match data"), "match data scope must be disclosed");
 assert.ok(uniqueIds(home), "homepage IDs must be unique");
 
-assert.ok(player.includes('class="arena-shortcuts"') && player.includes("REMOTE READY · 4 DESTINATIONS"), "big-screen player must include a dedicated destination control desk");
+assert.ok(player.includes('class="arena-shortcuts"') && player.includes("REMOTE READY · 6 DESTINATIONS"), "big-screen player must include a dedicated destination control desk");
 assert.equal(count(player, /class="channel-choice/g), 10, "cinema must show ten broadcaster destinations");
 assert.equal(count(player, /class="channel-brand-mark"/g), 10, "every broadcaster destination must have an identity mark");
 assert.equal(count(player, /class="channel-card-art"/g), 10, "all broadcaster choices must use real photographic card artwork");
@@ -54,7 +54,7 @@ assert.equal(count(player, /<article class="provider-card(?: provider-featured)?
 assert.ok(player.includes('role="group" aria-label="Official sports broadcaster choices"'), "broadcaster grid must be labelled for assistive technology");
 assert.ok(player.includes('preload="none"'), "video must not preload before user action");
 assert.ok(player.includes("player.js?v=20270102-pss-channel-filters"), "cinema script must cache-bust channel filters");
-assert.ok(player.includes("styles.css?v=20270102-psl-fan-dock-1") && player.includes("player.css?v=20270102-psl-play-card-1"), "big-screen pages must cache-bust the updated global and player stylesheets");
+assert.ok(player.includes("styles.css?v=20270102-pss-big-screen-replay") && player.includes("player.css?v=20270102-pss-big-screen-replay"), "big-screen pages must cache-bust the updated global and player stylesheets");
 assert.equal(count(player, /data-category="(?:football|multi)"/g), 10, "all ten official broadcaster cards must have a discovery category");
 assert.ok(player.includes("data-channel-filter=\"football\"") && player.includes("data-channel-filter=\"multi\"") && playerJs.includes("applyChannelFilters"), "big-screen destination filters must combine with local search");
 assert.ok(playerCss.includes(".arena-shortcuts-grid>a:focus-visible") && playerCss.includes("@media(max-width:560px)"), "big-screen destination cards must support TV focus and mobile layouts");
@@ -113,4 +113,11 @@ assert.ok(home.includes("TikTok's official Embed Player supports public video po
 assert.ok(appJs.includes("const videoIdFromUrl") && appJs.includes("https://www.tiktok.com/player/v1/") && appJs.includes("prynce-sport-tiktok-highlight-autoplay"), "TikTok highlight player must validate official post URLs and save optional autoplay preference");
 assert.ok(appJs.includes("https://www.tiktok.com/@") && appJs.includes("/live"), "creator LIVE action must open the selected creator's official TikTok LIVE destination");
 assert.ok(styles.includes(".creator-live-hub{") && styles.includes(".creator-live-card,.creator-highlight-card{") && styles.includes(".creator-highlight-card{") && styles.includes("@media(max-width:560px){.creator-live-hub"), "creator LIVE and highlight cards must use premium responsive real markup");
-console.log("PRYNCE SPORT QA PASS — 81 assertions");
+assert.equal((home.match(/class="sport-launch-card"/g)||[]).length,5,"homepage must show five real-photo sport cards including boxing");
+assert.equal((home.match(/class="fan-quick-card /g)||[]).length,4,"homepage must show four one-tap fan actions including Watch Again");
+assert.ok(home.includes("MenFight.jpg") && home.includes("BOXING & COMBAT"),"boxing discovery card must use the credited real boxing photograph");
+assert.ok(!player.includes("thumb.wikimedia.org") && player.includes("upload.wikimedia.org"),"big-screen artwork must use the working Wikimedia upload host");
+assert.equal((player.match(/<a href="https:\/\//g)||[]).length>0,true,"big-screen destination rail must contain real outbound destinations");
+assert.ok(player.includes("eurovisionsport.com/en") && player.includes("1highlight.com") && player.includes("Boxing & combat"),"big-screen rail must include free replay, live sports and boxing destinations");
+assert.ok(player.includes("./index.html#match-recaps") && appJs.includes("1highlight.com") && appJs.includes("Browse free official videos"),"player and automatic recap cards must expose free watch-again destinations");
+console.log("PRYNCE SPORT QA PASS — 88 assertions");
