@@ -379,6 +379,33 @@ test.describe("PSS homepage artwork and free replay upgrade", () => {
     await expect(page.locator("#home-sportytv-frame")).toHaveAttribute("loading", "eager");
   });
 
+  test("verified live fixture cards appear directly below the homepage player", async ({ page }) => {
+    const kickoff = new Date().toISOString();
+    await page.route("https://api.openligadb.de/getavailableleagues/**", route => route.fulfill({
+      json: [{ leagueName: "Premier League", leagueShortcut: "pl", leagueSeason: 2026 }]
+    }));
+    await page.route("https://api.openligadb.de/getmatchdata/pl/2026", route => route.fulfill({
+      json: [{
+        matchID: 70001,
+        leagueName: "Premier League",
+        leagueShortcut: "pl",
+        matchDateTimeUTC: kickoff,
+        matchIsFinished: false,
+        matchIsRunning: true,
+        matchResults: [{ resultOrderID: 1, pointsTeam1: 1, pointsTeam2: 0 }],
+        team1: { teamName: "Home City FC" },
+        team2: { teamName: "Away United" }
+      }]
+    }));
+    await page.goto("/");
+    const card = page.locator("#home-match-cards .home-match-card");
+    await expect(card).toHaveCount(1);
+    await expect(card).toContainText("LIVE NOW");
+    await expect(card).toContainText("Home City FC");
+    await expect(card).toContainText("Away United");
+    await expect(page.locator("#home-watch-now")).toBeVisible();
+  });
+
   test("Max TV tab loads the verified official live channel inside the homepage player", async ({ page }) => {
     await page.route("https://api.openligadb.de/**", route => route.fulfill({ json: [] }));
     await page.route("https://www.youtube-nocookie.com/**", route => route.fulfill({
