@@ -345,7 +345,11 @@
   if(currentMode==="maxtv"){
    if(label)label.textContent="VERIFIED MAX TV GHANA CHANNEL";
    if(heading)heading.textContent="MAX TV live broadcast when available.";
-   if(button){button.textContent="PLAY MAX SPORTS HIGHLIGHTS ▶";button.onclick=()=>loadFeed("maxsports");}
+   if(button){button.textContent="RETRY MAX TV LIVE ▶";button.onclick=()=>loadFeed("maxtv");}
+  }else if(currentMode==="maxsports"){
+   if(label)label.textContent="MAX TV GHANA · MAX SPORTS";
+   if(heading)heading.textContent="Official Max Sports highlights are temporarily unavailable.";
+   if(button){button.textContent="RETRY MAX SPORTS ▶";button.onclick=()=>loadFeed("maxsports");}
   }else{
    if(label)label.textContent="OFFICIAL SPORTYTV CHANNEL";
    if(heading)heading.textContent="Live preview when a broadcast is available.";
@@ -356,7 +360,7 @@
  function loadFeed(mode){
   const feed=feeds[mode];if(!feed)return;
   if(playbackTimer)clearTimeout(playbackTimer);
-  currentMode=mode;player=null;
+  currentMode=mode;player=null;if(mode==="maxtv")maxFallbackUsed=false;
   frame.title=feed.title;frame.hidden=false;poster.hidden=true;
   frame.src=feed.src;
   setStatus(feed.state,feed.note);selectTab(mode);
@@ -385,7 +389,7 @@
   const script=document.createElement("script");
   script.src="https://www.youtube.com/iframe_api";
   script.dataset.prynceYoutubeApi="true";
-  script.onerror=()=>{const reason="YouTube’s player controls could not load. ";if(currentMode==="live")fallbackToHighlights(reason);else showPoster(reason+"Open the official "+(currentMode==="maxtv"?"Max TV":"SportyTV")+" page below.");};
+  script.onerror=()=>{const reason="YouTube’s player controls could not load. ";if(currentMode==="live")fallbackToHighlights(reason);else if(currentMode==="maxtv")fallbackToMaxSports(reason);else showPoster(reason+"Open the official "+(currentMode==="maxsports"?"Max TV":"SportyTV")+" page below.");};
   document.head.appendChild(script);
  }
  function attachYoutubePlayer(){
