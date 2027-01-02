@@ -751,3 +751,19 @@ body.sports-home .home-match-tools button:focus-visible { outline:3px solid #d8b
  body.sports-home .home-match-tools button { flex:1 1 auto; }
  body.sports-home .home-player-tools button { min-height:34px; }
 }
+
+/* PSL mobile readability and embedded-video recovery affordances. */
+.sports-home .home-live-matches h2{color:#fff!important}
+.sports-home .home-match-matchup b{color:#f2eaff!important}
+.sports-home .home-match-matchup strong{color:#fff!important}
+.sports-home .home-match-time{color:#d0c1df!important}
+.sports-home .home-match-card{overflow:hidden}
+.sports-home .home-premium-heading h2{color:#fff}
+.sports-home .home-premium-heading p:not(.eyebrow){color:#d5c9e0}
+.sports-home .home-premium-copy small{color:#e0d6e9}
+.sports-home .home-watch-head h1{color:#fff}
+.sports-home .home-watch-head p:not(.eyebrow){color:#e0d6e9}
+.sports-home .home-watch-state{line-height:1.5}
+.sports-home .home-tv-switch{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sports-home .home-tv-open{min-height:44px;text-align:center}
+@media(max-width:420px){.sports-home .home-premium-grid{grid-template-columns:1fr}.sports-home .home-tv-switch{grid-template-columns:1fr 1fr}.sports-home .home-watch-head{display:block}.sports-home .home-watch-state{display:block;margin-top:10px}.sports-home .home-live-matches-heading h2{font-size:22px}}
