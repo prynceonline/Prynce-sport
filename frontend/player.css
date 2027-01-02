@@ -178,3 +178,22 @@
 .channel-choice:focus-visible,.tv-button:focus-visible,.channel-search:focus-visible{outline:3px solid #e1c4ff;outline-offset:3px;box-shadow:0 0 0 5px #8c58ca55}
 .channel-choice{scroll-margin:12px}
 @media(prefers-reduced-motion:reduce){.channel-choice{transform:none!important}}
+
+
+/* PSL + PSS · image-led broadcaster card rail for the big screen */
+.channel-switcher-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.channel-choice{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-width:0;min-height:158px;padding:13px;overflow:hidden;border:1px solid #49365f;border-radius:5px;background:#17111f;color:#fff;text-align:left;text-decoration:none;isolation:isolate;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.channel-card-art{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.88) contrast(1.08);transition:transform .35s ease}
+.channel-card-shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#08050a25 0%,#08050a52 34%,#08050af2 100%)}
+.channel-brand-mark{position:absolute;top:10px;left:10px;display:grid;place-items:center;min-width:34px;height:29px;padding:0 7px;border:1px solid #ffffff80;background:#100b17d9;color:#fff;font-size:9px;font-weight:950;letter-spacing:-.03em}
+.channel-card-copy{display:grid;gap:5px;width:100%;min-width:0}
+.channel-card-copy b{font-size:clamp(.72rem,1vw,.9rem);font-weight:950;letter-spacing:.035em;line-height:1.2}
+.channel-card-copy small{color:#e0d6e9;font-size:.64rem;line-height:1.35}
+.channel-card-arrow{position:absolute;right:10px;top:10px;color:#fff;font-size:.85rem}
+.channel-choice:hover,.channel-choice.is-active{transform:translateY(-3px);border-color:#d0a6ff;box-shadow:0 12px 28px #0008,0 0 0 1px #d0a6ff55}
+.channel-choice:hover .channel-card-art,.channel-choice.is-active .channel-card-art{transform:scale(1.055)}
+.channel-choice:focus-visible{outline:3px solid #f0dcff;outline-offset:3px;box-shadow:0 0 0 5px #8c58ca55}
+.channel-choice[hidden]{display:none}
+@media(max-width:1050px){.channel-switcher-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.channel-switcher-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.channel-choice{min-height:128px;padding:10px}.channel-brand-mark{top:8px;left:8px;min-width:30px;height:25px;font-size:8px}.channel-card-copy b{font-size:.7rem}.channel-card-copy small{font-size:.59rem}}
+@media(prefers-reduced-motion:reduce){.channel-choice,.channel-card-art{transition:none}.channel-choice:hover,.channel-choice.is-active{transform:none}}
