@@ -26,9 +26,12 @@ assert.equal(count(home, /class="sport-launch-image"/g), 5, "all sport cards mus
 assert.ok(home.includes("upload.wikimedia.org/") && !home.includes("thumb.wikimedia.org/"), "homepage sport photography must use the working Wikimedia upload host, not the broken thumb host");
 assert.ok(home.includes("All_Blacks_vs_Argentina_-_10_August_2024.jpg"), "more-sports card must use real rugby match photography");
 assert.ok(!home.includes("Special:FilePath"), "homepage must not rely on redirect-style Commons file paths");
-assert.ok(home.includes("app.js?v=20270102-pss-home-live-match-cards-3"), "homepage must cache-bust the matchday control room renderer");
+assert.ok(home.includes("app.js?v=20270102-pss-home-live-match-cards-4"), "homepage must cache-bust the matchday control room renderer");
 assert.ok(home.includes('id="fixture-spotlight"'), "homepage must include the image-led fixture spotlight card");
 assert.ok(home.includes('id="home-match-cards"') && home.includes('id="home-match-status"'), "homepage must display match cards and data status directly below the player");
+assert.ok(home.indexOf('<section class="home-live-matches"') > home.indexOf('id="home-sportytv-frame"') && home.indexOf('<section class="home-live-matches"') < home.indexOf('<div class="home-tv-switch"'), "live scores must appear immediately under the homepage video before channel controls");
+assert.ok(!home.includes('<nav aria-label="Main navigation"'), "homepage viewing must not require internal navigation");
+assert.ok(home.includes('href="https://gpl.com.gh/watch"') && home.includes("GHANA PREMIER LEAGUE LIVE"), "homepage must provide the official Ghana Premier League live match pass destination");
 assert.ok(appJs.includes("function renderHomeMatchPreview") && appJs.includes('match.matchIsRunning ? "Live"'), "homepage match cards must use provider-supplied live status and verified match data");
 assert.ok(styles.includes(".home-live-matches") && styles.includes(".home-match-card"), "homepage live match cards must have responsive styling");
 assert.ok(home.includes('id="quick-start"'), "homepage must include the simple fan quick-start section");
@@ -36,7 +39,7 @@ assert.ok(home.includes('href="./live.html"'), "quick-start must link to officia
 assert.ok(home.includes('href="./player.html"'), "quick-start must link to the big-screen player");
 assert.ok(appJs.includes("function renderFixtureSpotlight"), "fixture spotlight must render from source-backed match data");
 assert.ok(appJs.includes("Official watch availability varies"), "fixture spotlight must disclose broadcaster availability");
-assert.ok(home.includes("styles.css?v=20270102-pss-home-live-match-cards-8"), "homepage must cache-bust the matchday dashboard styling");
+assert.ok(home.includes("styles.css?v=20270102-pss-home-live-match-cards-9"), "homepage must cache-bust the matchday dashboard styling");
 assert.ok(home.includes("MATCHDAY CONTROL ROOM") && home.includes("id=\"match-count\"") && home.includes("data-match-view=\"finished\""), "homepage must include source-backed matchday summary and fixture filters");
 assert.ok(appJs.includes("currentDate.getMonth() < 6") && appJs.includes("sportId") && appJs.includes("isTestEntry"), "competition discovery must resolve the current football season and exclude non-football/test records");
 assert.ok(appJs.includes("updateMatchSummary") && appJs.includes("matchIsFinished") && appJs.includes("refreshButton?.addEventListener") && home.includes("Refresh fixtures"), "matchday dashboard must derive counts from returned match data and expose refresh");
@@ -155,4 +158,4 @@ assert.ok(home.includes('MAX TV GHANA · PLAYING') && home.includes('MAX TV live
 assert.ok(home.includes('currentMode==="maxtv"?"MAX TV GHANA · TAP PLAY"'), "Max TV autoplay-blocked state must instruct viewers to tap play in the same player");
 assert.ok(appJs.includes("const MATCH_CACHE_TTL_MS = 45 * 1000") && appJs.includes("window.setInterval(() =>") && appJs.includes("document.visibilityState === \"visible\""), "live match scores must refresh automatically every minute only while the page is visible");
 assert.ok(appJs.includes("const recentFinished = valid.filter") && appJs.includes("kickoff(match) <= now + 7 * 24 * 60 * 60 * 1000"), "homepage match cards must prioritise live matches, upcoming seven-day fixtures and recent results over stale season history");
-console.log("PRYNCE SPORT QA PASS — 116 assertions");
+console.log("PRYNCE SPORT QA PASS — 119 assertions");
