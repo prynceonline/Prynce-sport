@@ -3,12 +3,12 @@
   "name": "PRYNCE SPORT",
   "short_name": "PRYNCE SPORT",
   "description": "Sports discovery, match centre and authorised sports streaming links.",
-  "start_url": "./player.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#090611",
-  "theme_color": "#160b2c",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "categories": ["sports", "entertainment"],
   "icons": [
     { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }

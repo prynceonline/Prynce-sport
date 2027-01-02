@@ -69,20 +69,86 @@ video?.addEventListener("ended",()=>setStatus("PLAYBACK ENDED · return to the m
 window.addEventListener("beforeunload",()=>{stopHls();if(player)player.destroy();});
 
 const officialFrame=document.getElementById("official-live-frame");
+const sportyPlayFallback=document.getElementById("sporty-play-fallback");
+const sportyPlayMessage=document.getElementById("sporty-play-message");
+const sportyPlayButton=document.getElementById("sporty-play-button");
+let sportyYoutubePlayer=null;
+let sportyMode="highlights";
+let youtubeApiPromise=null;
+function ensureYouTubeApi(){
+  if(window.YT&&window.YT.Player)return Promise.resolve();
+  if(youtubeApiPromise)return youtubeApiPromise;
+  youtubeApiPromise=new Promise((resolve,reject)=>{
+    const previous=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=()=>{if(typeof previous==="function")previous();resolve();};
+    const script=document.createElement("script");script.src="https://www.youtube.com/iframe_api";script.onerror=()=>reject(new Error("YouTube player API could not load."));document.head.appendChild(script);
+  });
+  return youtubeApiPromise;
+}
+function startOfficialYoutube(url,mode){
+  sportyMode=mode;
+  if(sportyPlayFallback)sportyPlayFallback.hidden=true;
+  if(!officialFrame)return;
+  if(sportyYoutubePlayer){try{sportyYoutubePlayer.destroy();}catch(_){}sportyYoutubePlayer=null;}
+  officialFrame.hidden=false;
+  const separator=url.includes("?")?"&":"?";
+  officialFrame.src=url+separator+"enablejsapi=1&origin="+encodeURIComponent(window.location.origin);
+  ensureYouTubeApi().then(()=>{
+    sportyYoutubePlayer=new YT.Player(officialFrame,{events:{
+      onReady:(event)=>{event.target.mute();event.target.playVideo();},
+      onStateChange:(event)=>{
+        if(event.data===YT.PlayerState.PLAYING){if(sportyPlayFallback)sportyPlayFallback.hidden=true;setStatus(sportyMode==="live"?"PLAYING · SportyTV live channel video confirmed.":"PLAYING · SportyTV official highlights confirmed.");}
+        else if(event.data===YT.PlayerState.BUFFERING)setStatus("BUFFERING · waiting for SportyTV video data.");
+      },
+      onAutoplayBlocked:()=>{if(sportyPlayMessage)sportyPlayMessage.textContent="Android blocked automatic playback";if(sportyPlayFallback)sportyPlayFallback.hidden=false;setStatus("READY · tap PLAY IN THIS SCREEN to start SportyTV.");},
+      onError:(event)=>{if(sportyPlayMessage)sportyPlayMessage.textContent="This SportyTV video cannot be embedded here";if(sportyPlayFallback)sportyPlayFallback.hidden=false;setStatus("EMBED UNAVAILABLE · SportyTV/YouTube has restricted this video or region. The official app remains available.");}
+    }});
+  }).catch(()=>{if(sportyPlayMessage)sportyPlayMessage.textContent="SportyTV player could not load";if(sportyPlayFallback)sportyPlayFallback.hidden=false;setStatus("YouTube player controls could not load. Use the official SportyTV app.");});
+}
+sportyPlayButton?.addEventListener("click",()=>{if(sportyYoutubePlayer){sportyYoutubePlayer.unMute();sportyYoutubePlayer.playVideo();}else if(sportyMode==="live"){startOfficialYoutube(SPORTY_LIVE_EMBED,"live");}else{startOfficialYoutube("https://www.youtube-nocookie.com/embed/videoseries?list=UUwu87p766uwEyzG1p8dEMlg&autoplay=1&mute=1&playsinline=1&rel=0","highlights");}});
 const channelSubtitle=document.getElementById("channel-subtitle");
 const SPORTY_CHANNEL_ID="UCwu87p766uwEyzG1p8dEMlg";
 const SPORTY_LIVE_EMBED="https://www.youtube-nocookie.com/embed/live_stream?channel="+SPORTY_CHANNEL_ID+"&autoplay=1&mute=1&playsinline=1&rel=0";
+function showSportyHighlights(){
+  stopHls();if(player){player.unload().catch(()=>{});}
+  if(video){video.pause();video.hidden=true;}
+  if(officialFrame){
+    officialFrame.hidden=false;
+    startOfficialYoutube("https://www.youtube-nocookie.com/embed/videoseries?list=UUwu87p766uwEyzG1p8dEMlg&autoplay=1&mute=1&playsinline=1&rel=0","highlights");
+  }
+  if(placeholder)placeholder.hidden=true;
+  if(channelSubtitle)channelSubtitle.textContent="SPORTYTV · OFFICIAL HIGHLIGHTS";
+  setStatus("SPORTYTV OFFICIAL HIGHLIGHTS · playlist requested in the homepage player. Playback depends on YouTube embed and regional availability.");
+  document.querySelectorAll(".channel-choice").forEach((node)=>node.classList.toggle("is-active",node.dataset.channel==="sporty-highlights"));
+}
+function showSportyLiveMatch(detail={}){
+  stopHls();
+  if(player){player.unload().catch(()=>{});}
+  if(video){video.pause();video.hidden=true;}
+  if(officialFrame){
+    officialFrame.hidden=false;
+    startOfficialYoutube(SPORTY_LIVE_EMBED,"live");
+  }
+  if(placeholder)placeholder.hidden=true;
+  if(channelSubtitle)channelSubtitle.textContent="SPORTYTV · OFFICIAL LIVE MATCH CHANNEL";
+  const matchup=[detail.home,detail.away].filter(Boolean).join(" vs ");
+  setStatus((matchup?matchup+" · ":"")+"REQUESTING SPORTYTV'S OFFICIAL LIVE CHANNEL IN THIS PLAYER. Video appears only when SportyTV is broadcasting a public, embeddable event in Ghana; otherwise choose official highlights.");
+  document.querySelectorAll(".channel-choice").forEach((node)=>node.classList.toggle("is-active",node.dataset.channel==="sportytv"));
+  cinemaPlayer?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+window.addEventListener("prynce:play-live-match",(event)=>showSportyLiveMatch(event.detail||{}));
 function showOfficialSportyTV(openOfficial=false){
   stopHls();if(player){player.unload().catch(()=>{});}
   if(video){video.pause();video.hidden=true;}
   if(officialFrame){officialFrame.hidden=true;officialFrame.removeAttribute("src");}
   if(placeholder)placeholder.hidden=false;
   if(channelSubtitle)channelSubtitle.textContent="SPORTYTV · OFFICIAL GHANA LIVE ACCESS";
-  setStatus("SPORTYTV LIVE · use the official SportyTV app or live channel. The embedded YouTube feed is region-blocked in this session, so PRYNCE SPORT will not display a broken player.");
+  setStatus("SPORTYTV LIVE · opening the broadcaster's official live destination. Embedded live playback is not available in this session.");
   document.querySelectorAll(".channel-choice").forEach((node)=>node.classList.toggle("is-active",node.dataset.channel==="sportytv"));
   if(openOfficial)window.open("https://www.youtube.com/@sportytvafrica/live","_blank","noopener,noreferrer");
 }
 document.querySelectorAll('[data-channel="sportytv"]').forEach((button)=>button.addEventListener("click",()=>showOfficialSportyTV(true)));
+document.querySelectorAll('[data-channel="sporty-highlights"]').forEach((button)=>button.addEventListener("click",showSportyHighlights));
 officialPreviewButton?.addEventListener("click",()=>showOfficialSportyTV(true));
 
 const channelSearch=document.getElementById("channel-search");
@@ -91,5 +157,5 @@ const channelChoices=[...document.querySelectorAll(".channel-choice")];
 const channelEmpty=document.createElement("p");channelEmpty.className="channel-filter-empty";channelEmpty.textContent="No broadcaster matches that search. Try another channel name.";channelEmpty.setAttribute("role","status");
 document.querySelector(".channel-switcher-grid")?.after(channelEmpty);
 channelSearch?.addEventListener("input",()=>{const query=channelSearch.value.trim().toLocaleLowerCase();let visible=0;channelChoices.forEach((choice)=>{const match=choice.textContent.toLocaleLowerCase().includes(query);choice.hidden=!match;if(match)visible++;});channelEmpty.classList.toggle("is-visible",visible===0);if(channelFilterStatus)channelFilterStatus.textContent=visible+" of "+channelChoices.length+" official destinations shown. "+(query?"Search results are filtered locally.":"SportyTV is the first destination.");});
-const source=new URLSearchParams(window.location.search).get("src");if(source&&isHttpUrl(source)){if(officialFrame)officialFrame.hidden=true;if(video)video.hidden=false;urlInput.value=source;loadStream(source);}else{showOfficialSportyTV(false);}
+const source=new URLSearchParams(window.location.search).get("src");if(source&&isHttpUrl(source)){if(officialFrame)officialFrame.hidden=true;if(video)video.hidden=false;urlInput.value=source;loadStream(source);}else{showSportyHighlights();}
 const year=document.getElementById("year");if(year)year.textContent=String(new Date().getFullYear());

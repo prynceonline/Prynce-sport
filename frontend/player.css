@@ -156,3 +156,67 @@
 /* PSS · cinema command surface, broadcaster search and mobile control rail */
 .cinema-player{overflow:hidden;border-radius:14px}.cinema-player-top{display:flex;align-items:center;justify-content:space-between;gap:20px}.cinema-player-top>div:first-child{min-width:0}.cinema-player-top h2{font-size:clamp(1.8rem,4vw,3.1rem)}.cinema-screen{border-top:1px solid #ffffff17;border-bottom:1px solid #ffffff17}.cinema-screen-corner{padding:8px 10px;background:linear-gradient(90deg,#08060dc9,#08060d00);border-radius:4px}.channel-switcher{padding:20px}.channel-switcher-heading{align-items:center}.channel-search-label{display:block;margin:14px 0 7px;color:#bba4d2;font-size:.65rem;font-weight:900;letter-spacing:.13em}.channel-search{width:100%;min-height:46px;padding:12px 14px;border:1px solid #59416e;border-radius:7px;background:#0d0913;color:#fff;font:inherit;font-size:.86rem;outline:none}.channel-search:focus{border-color:#c49aff;box-shadow:0 0 0 3px #a56be52b}.channel-search::placeholder{color:#82758e}.channel-choice[hidden]{display:none}.channel-filter-empty{display:none;margin:14px 0;padding:16px;border:1px dashed #62467b;color:#c6b6d3;font-size:.8rem}.channel-filter-empty.is-visible{display:block}.channel-switcher-note{margin-top:16px;padding:13px 14px;border-left:2px solid #9665d4;background:#191121}.cinema-player-bottom .player-status{font-size:.85rem;min-height:54px}.arena-intro{border-bottom:1px solid #ffffff16}.arena-intro-art{box-shadow:12px 12px 0 #5d3b7d}.matchday-guide-grid a{min-height:178px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}.matchday-guide-grid a>strong{margin-top:10px}.provider-card{background:linear-gradient(145deg,#1a1222,#100b17);border:1px solid #3a2a4b}.provider-card img{object-fit:cover}.provider-card-actions a{min-height:40px;display:inline-flex;align-items:center;padding:9px 11px}.player-page .topbar{padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px)}
 @media(max-width:760px){.player-main{width:100%;padding:0 0 30px}.cinema-player{border-radius:0}.cinema-player-top{display:block;padding:17px 16px}.cinema-player-top>div:first-child{width:100%}.cinema-player-top h2{font-size:clamp(1.7rem,8vw,2.3rem)}.cinema-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px;margin-top:14px}.cinema-actions #fullscreen-player{grid-column:1/-1}.cinema-actions .tv-button{min-height:46px;white-space:normal}.cinema-screen{aspect-ratio:16/9;min-height:0}.channel-switcher{padding:17px 14px}.channel-switcher-heading{font-size:.62rem}.channel-switcher-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.channel-choice{min-height:70px}.channel-search{min-height:44px}.cinema-player-bottom .player-status{font-size:.74rem}.arena-intro{margin:0;padding:30px 18px}.arena-intro h1{font-size:clamp(2.6rem,12vw,3.6rem)}.arena-intro-art{min-height:190px}.arena-intro-art img{min-height:190px}.matchday-guide{padding:30px 16px}.matchday-guide-grid a{min-height:142px}.provider-section{padding:30px 16px}.provider-card{border-radius:9px}.provider-card img{height:190px}.provider-card-body{padding:17px}.stream-loader{margin:22px 12px;padding:20px 16px}.player-footer{padding:18px 16px}}
+
+/* PSS broadcaster identity cards — custom text marks, not counterfeit partner logos */
+.channel-switcher-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.channel-choice{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:10px;row-gap:4px;min-height:82px;padding:12px;border:1px solid #49365f;border-radius:9px;background:linear-gradient(145deg,#241832,#100b18);transition:border-color .18s,background .18s,transform .18s}
+.channel-brand-mark{grid-row:1/3;display:grid;place-items:center;width:36px;height:36px;border:1px solid #8d6bb0;background:linear-gradient(135deg,#4b2d69,#21152f);color:#f2e5ff;font-size:10px;font-weight:950;letter-spacing:-.04em}
+.channel-choice b{font-size:.77rem;line-height:1.2;letter-spacing:.035em;overflow-wrap:anywhere}
+.channel-choice small{font-size:.64rem;line-height:1.35}
+.channel-choice:hover,.channel-choice.is-active{transform:translateY(-2px);border-color:#c49aff;background:linear-gradient(145deg,#3a2452,#1a1025);box-shadow:0 8px 24px #0005}
+.provider-card{position:relative}
+.provider-card>img{height:205px;filter:saturate(.9) contrast(1.04)}
+.provider-card-body{position:relative}
+.provider-card-body:before{content:"";display:block;width:34px;height:2px;margin-bottom:2px;background:#a979e8}
+.provider-card-actions a{transition:transform .16s ease,background .16s ease}
+.provider-card-actions a:hover{transform:translateY(-1px);background:#39264b}
+@media(max-width:1000px){.channel-switcher-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.channel-switcher-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.channel-choice{grid-template-columns:32px minmax(0,1fr);min-height:72px;padding:9px}.channel-brand-mark{width:30px;height:30px;font-size:9px}.channel-choice b{font-size:.7rem}.channel-choice small{font-size:.6rem}.provider-card>img{height:185px}}
+@media(prefers-reduced-motion:reduce){.channel-choice,.provider-card-actions a{transition:none}}
+
+/* Remote-first keyboard focus: visible focus ring for TV D-pad and keyboard users */
+.channel-choice:focus-visible,.tv-button:focus-visible,.channel-search:focus-visible{outline:3px solid #e1c4ff;outline-offset:3px;box-shadow:0 0 0 5px #8c58ca55}
+.channel-choice{scroll-margin:12px}
+@media(prefers-reduced-motion:reduce){.channel-choice{transform:none!important}}
+
+
+/* PSL + PSS · image-led broadcaster card rail for the big screen */
+.channel-switcher-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.channel-choice{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-width:0;min-height:158px;padding:13px;overflow:hidden;border:1px solid #49365f;border-radius:5px;background:#17111f;color:#fff;text-align:left;text-decoration:none;isolation:isolate;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.channel-card-art{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.88) contrast(1.08);transition:transform .35s ease}
+.channel-card-shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#08050a25 0%,#08050a52 34%,#08050af2 100%)}
+.channel-brand-mark{position:absolute;top:10px;left:10px;display:grid;place-items:center;min-width:34px;height:29px;padding:0 7px;border:1px solid #ffffff80;background:#100b17d9;color:#fff;font-size:9px;font-weight:950;letter-spacing:-.03em}
+.channel-card-copy{display:grid;gap:5px;width:100%;min-width:0}
+.channel-card-copy b{font-size:clamp(.72rem,1vw,.9rem);font-weight:950;letter-spacing:.035em;line-height:1.2}
+.channel-card-copy small{color:#e0d6e9;font-size:.64rem;line-height:1.35}
+.channel-card-arrow{position:absolute;right:10px;top:10px;color:#fff;font-size:.85rem}
+.channel-choice:hover,.channel-choice.is-active{transform:translateY(-3px);border-color:#d0a6ff;box-shadow:0 12px 28px #0008,0 0 0 1px #d0a6ff55}
+.channel-choice:hover .channel-card-art,.channel-choice.is-active .channel-card-art{transform:scale(1.055)}
+.channel-choice:focus-visible{outline:3px solid #f0dcff;outline-offset:3px;box-shadow:0 0 0 5px #8c58ca55}
+.channel-choice[hidden]{display:none}
+@media(max-width:1050px){.channel-switcher-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.channel-switcher-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.channel-choice{min-height:128px;padding:10px}.channel-brand-mark{top:8px;left:8px;min-width:30px;height:25px;font-size:8px}.channel-card-copy b{font-size:.7rem}.channel-card-copy small{font-size:.59rem}}
+@media(prefers-reduced-motion:reduce){.channel-choice,.channel-card-art{transition:none}.channel-choice:hover,.channel-choice.is-active{transform:none}}
+
+/* Big-screen control desk: high-contrast image cards, keyboard and remote focus. */
+.arena-shortcuts{margin:30px 0 48px;padding:clamp(22px,3.5vw,42px);border:1px solid #ffffff1b;border-radius:22px;background:linear-gradient(135deg,#1b102a,#100b18 65%,#251239)}.arena-shortcuts-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}.arena-shortcuts-head h2{font-size:clamp(1.8rem,4vw,3.1rem);letter-spacing:-.05em;line-height:1;margin:9px 0}.arena-shortcuts-head h2 em{font-style:normal;color:#c99aff}.arena-shortcuts-head p:not(.eyebrow){color:#c6b9d2;max-width:610px;line-height:1.55}.arena-shortcuts-badge{padding:10px 13px;border:1px solid #a879ff80;border-radius:999px;color:#e4d1ff;font-size:.65rem;font-weight:850;letter-spacing:.1em;white-space:nowrap}.arena-shortcuts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.arena-shortcuts-grid>a{position:relative;isolation:isolate;display:flex;min-height:190px;overflow:hidden;border:1px solid #ffffff24;border-radius:14px;color:#fff;text-decoration:none;background:#20152d;transition:transform .2s ease,border-color .2s ease}.arena-shortcuts-grid>a:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#09050a05 8%,#09050a35 38%,#09050af2 100%)}.arena-shortcuts-grid>a img{position:absolute;z-index:-2;width:100%;height:100%;inset:0;object-fit:cover;transition:transform .35s ease}.arena-shortcuts-grid>a span{align-self:end;display:grid;gap:7px;padding:16px}.arena-shortcuts-grid small{color:#dfc5ff;font-size:.62rem;font-weight:850;letter-spacing:.12em}.arena-shortcuts-grid b{font-size:1rem;line-height:1.15}.arena-shortcuts-grid em{font-size:.72rem;color:#e0d6e9;font-style:normal}.arena-shortcuts-grid>a:hover,.arena-shortcuts-grid>a:focus-visible{transform:translateY(-3px);border-color:#d0a6ff}.arena-shortcuts-grid>a:focus-visible{outline:3px solid #f0dcff;outline-offset:4px}@media(max-width:900px){.arena-shortcuts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.arena-shortcuts-head{align-items:start;flex-direction:column}.arena-shortcuts-grid{gap:8px}.arena-shortcuts-grid>a{min-height:155px}.arena-shortcuts-grid b{font-size:.88rem}.arena-shortcuts-grid em{font-size:.65rem}}@media(prefers-reduced-motion:reduce){.arena-shortcuts-grid>a,.arena-shortcuts-grid>a img{transition:none}.arena-shortcuts-grid>a:hover{transform:none}}
+
+/* Remote-friendly destination category controls. */
+.channel-filter-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 15px}.channel-filter-toolbar button{min-height:38px;padding:0 14px;border:1px solid #624b78;border-radius:999px;background:#21152f;color:#e8ddf2;font:inherit;font-size:11px;font-weight:850;cursor:pointer}.channel-filter-toolbar button[aria-pressed=true]{background:#8b55ed;border-color:#c49bff;color:#fff}.channel-filter-toolbar button:focus-visible{outline:3px solid #f0dcff;outline-offset:3px}.channel-filter-empty{display:none;margin:10px 0;padding:18px;border:1px dashed #7e6197;border-radius:12px;color:#e0d6e9}.channel-filter-empty.is-visible{display:block}
+
+
+/* PSS one-touch screen control: make the official SportyTV PLAY action unmistakable. */
+.channel-choice[data-channel="sportytv"] .channel-card-arrow{padding:8px 11px;border:1px solid #ffffffb8;border-radius:999px;background:#fff;color:#241333;font-size:.62rem;font-weight:950;letter-spacing:.06em;box-shadow:0 4px 14px #0006}
+.channel-choice[data-channel="sportytv"]:focus-visible .channel-card-arrow{background:#eadcff;color:#241333}
+
+
+/* PSS · six large destination cards, with comfortable TV-remote focus targets. */
+.arena-shortcuts-grid>a{min-height:205px;border-radius:12px}
+.arena-shortcuts-grid>a:focus-visible{outline:4px solid #f0dcff;outline-offset:4px;box-shadow:0 0 0 7px #8c58ca55}
+@media(max-width:560px){.arena-shortcuts-grid>a{min-height:165px}.arena-shortcuts-grid span{padding:12px}.arena-shortcuts-grid b{font-size:.82rem}.arena-shortcuts-grid em{font-size:.62rem}}
+
+/* PSS mobile player repair: the hidden iframe must never override the HTML hidden state. */
+.cinema-screen #official-live-frame[hidden],.cinema-screen video[hidden],.cinema-screen .video-placeholder[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+@media(max-width:760px){.cinema-screen{aspect-ratio:16/9;min-height:0;height:auto}.cinema-screen .video-container{min-height:0}.cinema-screen #official-live-frame,.cinema-screen video{max-height:100%;object-fit:contain}.cinema-screen-corner{display:none}}
+
+.sporty-play-fallback{position:absolute;z-index:5;inset:auto 14px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px;background:#100b17ee;border:1px solid #9b71d3;text-align:center;color:#fff}.sporty-play-fallback[hidden]{display:none}.sporty-play-fallback a{color:#d8c1f4;font-size:.78rem}.sporty-play-fallback strong{font-size:.95rem}.sporty-play-fallback .tv-button{min-height:44px}
