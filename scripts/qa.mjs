@@ -20,7 +20,7 @@ assert.ok(home.includes('if(!window.YT||!window.YT.Player||player)return;'), "Yo
 assert.ok(home.includes('if(mode==="live")fallbackUsed=false;'), "manual SportyTV live retries must reset the automatic highlights fallback");
 assert.ok(home.includes('id="home-fullscreen"') && home.includes("requestFullscreen"), "viewer must offer a full-screen player control");
 assert.ok(home.includes('id="home-refresh-matches"') && app.includes("prynce:refresh-matches"), "viewer must offer a one-tap live match refresh");
-assert.ok(home.includes("home-live-matches") && home.indexOf("home-live-matches") < home.indexOf("home-tv-switch"), "live games must appear before channel controls");
+assert.ok(home.includes("home-live-matches") && home.indexOf("home-tv-switch") < home.indexOf("home-live-matches"), "channel controls must appear immediately below the player, before live games");
 assert.ok(!home.includes("fan-access-dock") && !home.includes("sports-footer"), "homepage must not show navigation dock or decorative footer");
 assert.ok(!home.includes("home-premium-sports") && !home.includes("home-watch-actions"), "homepage must not show promotional directories");
 assert.equal(count(home, /<section\b/g), 2, "homepage must contain only the player and live-games sections");
