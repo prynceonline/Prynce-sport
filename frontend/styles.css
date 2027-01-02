@@ -204,3 +204,26 @@
 .fixture-availability{margin:18px 0 0;color:#d5cddd;font-size:.78rem;line-height:1.5}
 @media(max-width:640px){.fixture-spotlight{min-height:0;margin:18px 14px 38px;border-radius:19px}.fixture-spotlight-backdrop{background-image:linear-gradient(180deg,rgba(10,7,16,.76),rgba(10,7,16,.9) 58%,rgba(10,7,16,.97)),url("https://static.wixstatic.com/media/b4e436_102a11bfa536427896adc3f275f23bf4~mv2.jpg");background-position:center}.fixture-spotlight-inner{padding:22px 18px}.fixture-spotlight-copy{margin:30px 0 18px}.fixture-matchup{justify-content:space-between;gap:8px;margin:22px 0}.fixture-team{min-width:0;flex:1}.fixture-team b{max-width:120px}.fixture-spotlight-actions{gap:14px}.fixture-watch-cta{width:100%}}
 @media(prefers-reduced-motion:reduce){.fixture-watch-cta{transition:none}}
+
+
+/* Simple fan quick-start: three large, readable routes to sports. */
+.fan-quickstart{padding:24px clamp(16px,5vw,76px) 58px}
+.fan-quickstart-heading{max-width:760px;margin:0 auto 22px;text-align:center}
+.fan-quickstart-heading .eyebrow{margin:0 0 9px}
+.fan-quickstart-heading h2{margin:0;font-size:clamp(1.8rem,4vw,3.15rem);letter-spacing:-.045em}
+.fan-quickstart-heading>p:last-child{margin:9px 0 0;color:var(--muted)}
+.fan-quickstart-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1220px;margin:auto}
+.fan-quick-card{position:relative;isolation:isolate;display:flex;min-height:230px;overflow:hidden;align-items:flex-end;padding:22px;border:1px solid #ffffff22;border-radius:20px;color:#fff;text-decoration:none;background:#21132f;box-shadow:0 15px 35px #0003;transition:transform .18s ease,border-color .18s ease}
+.fan-quick-card:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,rgba(12,7,20,.98),rgba(12,7,20,.5) 55%,rgba(12,7,20,.08))}
+.fan-quick-card>img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
+.fan-quick-card:hover{transform:translateY(-3px);border-color:#c49cff}
+.fan-quick-card:focus-visible{outline:3px solid #f4dcff;outline-offset:4px}
+.fan-quick-icon{position:absolute;top:17px;left:18px;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#fff;color:#21132f;font-size:1.25rem;font-weight:950}
+.fan-quick-copy{display:grid;gap:5px}
+.fan-quick-copy small{color:#d7c1ff;font-size:.68rem;font-weight:900;letter-spacing:.13em}
+.fan-quick-copy b{font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.1}
+.fan-quick-copy em{color:#eee5f6;font-size:.9rem;font-style:normal}
+.fan-quick-arrow{position:absolute;right:19px;bottom:22px;font-size:1.35rem;font-weight:900}
+.fan-quick-note{max-width:900px;margin:18px auto 0;color:var(--muted);font-size:.8rem;line-height:1.6;text-align:center}
+@media(max-width:760px){.fan-quickstart{padding:22px 15px 42px}.fan-quickstart-heading{text-align:left}.fan-quickstart-grid{grid-template-columns:1fr;gap:11px}.fan-quick-card{min-height:150px;padding:18px;border-radius:16px}.fan-quick-icon{top:14px;left:15px;width:38px;height:38px}.fan-quick-copy b{font-size:1.55rem}.fan-quick-arrow{right:17px;bottom:18px}}
+@media(prefers-reduced-motion:reduce){.fan-quick-card{transition:none}.fan-quick-card:hover{transform:none}}
