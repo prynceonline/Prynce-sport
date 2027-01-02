@@ -47,4 +47,4 @@ assert.ok(styles.includes(".team-crest img"), "club crests must have controlled 
 assert.ok(styles.includes("@media(max-width:760px){.match-list"), "match cards must adapt to mobile screens");
 
 assert.ok(credits.includes("CC BY-SA 4.0"), "photography licence credits must remain visible");
-console.log("PRYNCE SPORT QA PASS — 22 assertions");
+console.log("PRYNCE SPORT QA PASS — 25 assertions");
