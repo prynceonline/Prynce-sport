@@ -45,14 +45,14 @@ assert.doesNotThrow(() => new Script(scripts[0][1]), "homepage inline player scr
 console.log("PRYNCE SPORT focused live-screen QA passed.");
 
 assert.ok(home.includes("maxtv:{src:youtube(\"live_stream?channel=\"+maxChannel)"), "MAX TV live must use its verified YouTube channel in the homepage player, not a third-party-blocked webpage iframe");
-assert.ok(home.includes("maxsports:{src:youtube(\"videoseries?list=\"+maxSportsPlaylist)"), "MAX Sports fallback must load the official highlights playlist");
+assert.ok(home.includes("maxsports:{src:youtube(maxSportsVideo)"), "MAX Sports fallback must load the exact verified football match highlight");
 assert.ok(home.includes("if(mode===\"maxtv\")playbackTimer=setTimeout") && home.includes("fallbackToMaxSports"), "MAX TV live must automatically fall back to official sports highlights if no live stream starts");
 assert.ok(home.includes("OPEN VERIFIED MAX TV LIVE") && home.includes("max.com.gh/tv/"), "MAX TV must retain direct links to verified official destinations");
 assert.ok(styles.includes(".sports-home .home-match-matchup b{color:#f2eaff") && styles.includes(".sports-home .home-live-matches h2{color:#fff"), "homepage match text and headings must remain readable on dark backgrounds");
 
 const serviceWorker = await read("frontend/service-worker.js");
-assert.ok(serviceWorker.includes("prynce-sport-shell-v8"), "service worker must refresh the cached homepage after the MAX TV repair");
-assert.ok(home.includes("psl-max-tv-repair-13"), "homepage must bust the stale mobile stylesheet cache");
+assert.ok(serviceWorker.includes("prynce-sport-shell-v9"), "service worker must refresh the cached homepage after the MAX TV repair");
+assert.ok(home.includes("psl-max-tv-repair-14"), "homepage must bust the stale mobile stylesheet cache");
 
 assert.ok(home.includes('maxsports:{src:youtube(maxSportsVideo)') && home.includes('maxSportsVideo="tAVzcXVQ-tA"'), "MAX Sports fallback must play the exact verified football highlight, not an unrestricted mixed-content playlist");
 assert.ok(home.includes("This is a recorded highlight, not a live match."), "MAX Sports fallback must clearly distinguish highlights from live broadcasts");
