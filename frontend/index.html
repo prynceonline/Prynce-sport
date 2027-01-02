@@ -373,7 +373,7 @@
   const script=document.createElement("script");
   script.src="https://www.youtube.com/iframe_api";
   script.dataset.prynceYoutubeApi="true";
-  script.onerror=()=>fallbackToHighlights("YouTube’s player controls could not load.");
+  script.onerror=()=>{const reason="YouTube’s player controls could not load. ";if(currentMode==="live")fallbackToHighlights(reason);else showPoster(reason+"Open the official "+(currentMode==="maxtv"?"Max TV":"SportyTV")+" page below.");};
   document.head.appendChild(script);
  }
  function attachYoutubePlayer(){
