@@ -140,6 +140,10 @@ assert.ok(home.includes('href="https://www.dstv.com/en-gh/news/151987/new-dstv-p
 assert.ok(home.includes("require the relevant active subscription") && home.includes("do not unlock paid channels"), "premium channel access must disclose account and rights restrictions");
 assert.ok(styles.includes(".home-watch-poster") && styles.includes(".home-watch-poster-copy>button:focus-visible") && styles.includes("@media(max-width:640px){.home-watch-poster-copy"), "live preview poster must be responsive and keyboard accessible");
 assert.ok(home.includes('const maxChannel="UCj46FV4TFrJncXCshjBbg3w"'), "homepage must use the verified MAX TV GHANA YouTube channel ID");
+assert.ok(home.includes('const tv3Channel="UC9VSDs4ZXo3sjOoPkmW2iRQ"') && home.includes('tv3:{src:youtube("live_stream?channel="+tv3Channel)'), "homepage must embed the official TV3 Ghana channel live endpoint in the shared player");
+assert.ok(home.includes('data-home-mode="tv3"') && home.includes("TV3 GHANA LIVE · PLAYING"), "TV3 Ghana must be selectable on the homepage and only show playing after YouTube confirms playback");
+assert.ok(home.includes('href="https://3news.com/live/tv3"'), "homepage must retain the official TV3 live page as fallback");
+assert.ok(home.includes('details?id=com.sporty.android"') && home.includes("INSTALL SPORTYTV APP"), "homepage must link to the official SportyTV Android app rather than a third-party APK");
 assert.ok(home.includes('const maxSportsPlaylist="PLyLZF1xlLyAGrWYMAJbDjUnGO26TGDOjN"'), "homepage must use the official MAX TV GHANA Max Sports playlist");
 assert.ok(home.includes('const maxSportsVideo="tAVzcXVQ-tA"') && home.includes('maxsports:{src:youtube(maxSportsVideo)'), "Max Sports mode must start with a verified official football match highlight, not the mixed channel playlist");
 assert.ok(home.includes('function fallbackToMaxSports(reason)') && home.includes('fallbackToMaxSports("No active Max TV live broadcast started in the player.")'), "Max TV live must automatically fall back to Max Sports highlights when no live broadcast starts");
