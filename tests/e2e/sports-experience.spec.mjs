@@ -192,8 +192,8 @@ test.describe("PRYNCE SPORT homepage", () => {
     await expect(page.locator("#home-watch-poster")).toBeHidden();
     await expect(page.locator("#home-watch-state")).toContainText("AUTO-PLAY REQUESTED");
     await expect.poll(() => videoRequests.length).toBeGreaterThan(0);
-    await page.getByRole("button", { name: /MATCH HIGHLIGHTS/ }).click();
-    await expect(frame).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/tDSPqqH0t04/);
+    await page.getByRole("button", { name: /LATEST VIDEOS & HIGHLIGHTS/ }).click();
+    await expect(frame).toHaveAttribute("src", /youtube-nocookie\\.com\\/embed\\/videoseries\\?list=UUwu87p766uwEyzG1p8dEMlg/);
     await expect(page.locator("#home-watch-now")).toBeVisible();
     await expect(page).toHaveURL(/\/$/);
   });
