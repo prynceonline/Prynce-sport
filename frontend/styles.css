@@ -112,13 +112,13 @@
 /* PSS flagship art cards — original PRYNCE SPORT system, inspired by broadcast discovery conventions */
 .sport-launch-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .sport-launch-grid>a.sport-launch-card{position:relative;display:block;min-height:190px;padding:0;overflow:hidden;border:1px solid #5b426f;background:#17111f;isolation:isolate}
-.sport-launch-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .45s ease}
-.sport-launch-overlay{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#08050a12 10%,#08050a38 42%,#08050af2 100%)}
-.sport-launch-content{position:absolute;left:16px;right:38px;bottom:16px;display:grid;gap:6px}
+.sport-launch-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .45s ease}
+.sport-launch-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#08050a12 10%,#08050a38 42%,#08050af2 100%)}
+.sport-launch-content{z-index:2;position:absolute;left:16px;right:38px;bottom:16px;display:grid;gap:6px}
 .sport-launch-content small{font-size:9px;font-weight:900;letter-spacing:.16em;color:#e3caff}
 .sport-launch-content b{font-size:clamp(17px,1.7vw,23px);letter-spacing:-.04em}
 .sport-launch-content em{font-size:10px;font-style:normal;color:#d0c5d8}
-.sport-launch-arrow{position:absolute;right:14px;top:14px;display:grid;place-items:center;width:30px;height:30px;background:#100b17c9;border:1px solid #ffffff55;color:#fff}
+.sport-launch-arrow{z-index:2;position:absolute;right:14px;top:14px;display:grid;place-items:center;width:30px;height:30px;background:#100b17c9;border:1px solid #ffffff55;color:#fff}
 .sport-launch-card:hover .sport-launch-image{transform:scale(1.06)}
 .sport-launch-card:focus-visible{outline:2px solid #d7baff;outline-offset:3px}
 @media(max-width:900px){.sport-launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sport-launch-grid>a.sport-launch-card{min-height:180px}}
