@@ -26,7 +26,7 @@ assert.equal(count(home, /class="sport-launch-image"/g), 5, "all sport cards mus
 assert.ok(home.includes("upload.wikimedia.org/") && !home.includes("thumb.wikimedia.org/"), "homepage sport photography must use the working Wikimedia upload host, not the broken thumb host");
 assert.ok(home.includes("All_Blacks_vs_Argentina_-_10_August_2024.jpg"), "more-sports card must use real rugby match photography");
 assert.ok(!home.includes("Special:FilePath"), "homepage must not rely on redirect-style Commons file paths");
-assert.ok(home.includes("app.js?v=20270102-pss-home-live-match-cards-4"), "homepage must cache-bust the matchday control room renderer");
+assert.ok(home.includes("app.js?v=20270102-pss-official-tv-player-5"), "homepage must cache-bust the matchday control room renderer");
 assert.ok(home.includes('id="fixture-spotlight"'), "homepage must include the image-led fixture spotlight card");
 assert.ok(home.includes('id="home-match-cards"') && home.includes('id="home-match-status"'), "homepage must display match cards and data status directly below the player");
 assert.ok(home.indexOf('<section class="home-live-matches"') > home.indexOf('id="home-sportytv-frame"') && home.indexOf('<section class="home-live-matches"') < home.indexOf('<div class="home-tv-switch"'), "live scores must appear immediately under the homepage video before channel controls");
@@ -164,4 +164,10 @@ assert.ok(home.includes("3news.com/live/tv3") && home.includes("youtube.com/@ado
 assert.ok(home.includes("youtube.com/@JoyPrimeTV/live") && home.includes("youtube.com/@utvghanaonline/live") && home.includes("max.com.gh/tv"), "Ghana TV directory must include verified official public channel destinations");
 assert.ok(home.includes("Ghana National Communications Authority") && home.includes("viewing permissions are confirmed"), "Ghana TV directory must disclose expansion and rights verification limits");
 assert.ok(styles.includes(".ghana-tv-directory{") && styles.includes(".ghana-tv-grid{") && styles.includes("@media(max-width:650px){.ghana-tv-directory"), "Ghana TV directory must have responsive real card markup");
-console.log("PRYNCE SPORT QA PASS — 120 assertions");
+assert.ok(home.includes('data-home-mode="onua"') && home.includes('data-home-mode="joyprime"') && home.includes('data-home-mode="ghone"'), "verified Ghanaian stations must be selectable in the shared homepage player");
+assert.ok(home.includes('const onuaChannel="UCTHR7PQdogwvExbFDuKH3kg"') && home.includes('const joyPrimeChannel="UC9hyY_wWSJnkUKPfrfOP4dQ"') && home.includes('const ghOneChannel="UChdrRtYPXEIDLJgo-b_2YIg"'), "Ghanaian in-player channels must use verified broadcaster YouTube channel IDs");
+assert.ok(home.includes("GTV 24") && home.includes("GTV Life") && home.includes("GTV Govern") && home.includes("Garden City TV") && home.includes("Obonu TV") && home.includes("Agoo TV") && home.includes("Original TV") && home.includes("GHOne TV"), "Ghana TV directory must include the national consortium and GBC digital channels");
+assert.ok(appJs.includes('className = "home-match-play"') && appJs.includes('prynce:play-live-match'), "live match cards must offer a one-tap action into the homepage player without internal navigation");
+assert.ok(home.includes('window.addEventListener("prynce:play-live-match"') && home.includes('loadFeed("live")'), "live match handoff must load the official sports feed in the existing homepage player");
+assert.ok(styles.includes(".home-match-play{") && styles.includes(".home-match-play:focus-visible"), "one-tap live match player controls must be styled and keyboard accessible");
+console.log("PRYNCE SPORT QA PASS — 126 assertions");
