@@ -66,3 +66,30 @@ This repository is the project foundation. Live match feeds, broadcast availabil
 ## Contributing
 
 Use small, reviewable changes. Preserve working features and data. Document provider attribution, coverage, licensing and limitations. Test on mobile as well as desktop before describing a feature as ready.
+
+## PSS flagship homepage and cinema baseline
+
+The current PSS feature branch adds the following interface and quality improvements:
+
+- Four image-led sport discovery cards for football, basketball, tennis and rugby / additional sports, using attributed Wikimedia Commons photographs.
+- Fixture cards render team crests supplied by the selected match-data source, with initials fallback when a crest is missing, and link to the official broadcaster directory.
+- The current built-in OpenLigaDB fixture adapter is football-focused. Basketball and tennis are shown as discovery destinations until their own supported data feeds are integrated.
+- The cinema broadcaster grid supports keyboard / Android TV directional navigation and visible focus states.
+- The video element uses `preload="none"`; video is requested only after a user action.
+- Shaka Player and HLS.js remain available for compatible, authorised HLS / DASH sources.
+
+### Quality checks
+
+Run locally with Node.js 24 or later:
+
+```sh
+node --check frontend/app.js
+node --check frontend/player.js
+node scripts/qa.mjs
+```
+
+The dependency-free QA script checks homepage artwork, broadcaster and provider-card counts, unique IDs, attribution, team-crest rendering, safe DOM construction, responsive styles, player support and TV remote navigation. GitHub Actions runs the same checks on branch pushes and pull requests.
+
+### Broadcast rights
+
+PRYNCE SPORT links to or plays broadcasts only where the broadcaster or rights holder authorises access. It does not bypass subscriptions, DRM, logins, geographic restrictions or other access controls. A broadcaster page loading is not proof that live video playback has started.
